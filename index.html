@@ -527,7 +527,14 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
 .coinbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .coinbar input{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit;min-width:150px}
 .coinbar code{font-size:1.1em;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.1)}
-.coinbar #mintList{flex:1 1 100%}
+.coinbar #mintList{flex:1 1 100%;margin-top:14px}
+.mlhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mlrow{display:grid;gap:2px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:8px}
+.mlrow .c{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mlrow code{font-size:1.05em;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.1)}
+.mlrow small{color:var(--muted);overflow-wrap:anywhere}
+.memq{width:100%;max-width:420px;border:2px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 14px;color:var(--ink);font:inherit;margin:0 0 12px}
+.memq:focus{outline:3px solid var(--cyan);outline-offset:2px}
 
 /* team + offenders */
 .rulemain{min-width:0}
@@ -547,6 +554,120 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
 .offdel{justify-self:start}
 @media (max-width:900px){
 }
+/* แถบเมนูบน: โลโก้ เมนู ปุ่มบัญชี อยู่แถวเดียวกัน */
+.band .in{max-width:1420px;flex-wrap:nowrap;gap:8px 14px}
+.brand{flex:none;margin-right:22px}
+.tabs{justify-content:flex-start}
+.tabs a{font-size:14px;padding-left:11px;padding-right:11px}
+.tabs a .li{margin-right:5px}
+.acctwrap,.editbtn{flex:none;margin-bottom:6px}
+.acctwrap{margin-left:auto;position:relative}
+.acctbtn{margin:0}
+.acctwrap + .editbtn{margin-left:0}
+@media (max-width:1420px){
+  .band .in{flex-wrap:wrap;row-gap:4px}
+  .tabs{order:3;flex:1 1 100%;justify-content:flex-start}
+}
+/* ===== ปุ่มบัญชี + เมนูบัญชี ===== */
+.acctbtn .av{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;overflow:hidden}
+.acctbtn.on .av{width:28px;height:28px;margin-left:-8px;border:2px solid #14122E;background:var(--surface2)}
+.acctbtn .av img{width:100%;height:100%;object-fit:cover;display:block}
+.acctbtn .chev{flex:none;transition:transform .15s}
+.acctbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.amenu{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:6px 6px 0 var(--accent),0 20px 50px rgba(0,0,0,.45)}
+.amenu .mtop{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--surface2)}
+.amenu .mtop img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid var(--ink);flex:none;background:var(--bg)}
+.amenu .mtop .who{min-width:0;flex:1}
+.amenu .mtop .who small{display:block;color:var(--yellow);font-family:var(--font-hand);font-size:13px}
+.amenu .mtop .who b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amenu .rk{flex:none;font-size:12px;font-weight:800;border:2px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--cyan);white-space:nowrap}
+.amenu .mcoin{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--yellow) 12%,var(--surface));border:2px solid color-mix(in srgb,var(--yellow) 40%,var(--line))}
+.amenu .mcoin b{font-family:var(--font-display);font-size:20px;color:var(--yellow)}
+.amenu .mcoin span{color:var(--muted);font-size:13px;display:block}
+.amenu .ml{margin:14px 2px 8px;font-size:13px;color:var(--muted);font-weight:600}
+.amenu .mtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.amenu .mtile{position:relative;display:block;min-height:76px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:700}
+.amenu .mtile .li{position:absolute;right:10px;bottom:10px;color:var(--tc,var(--cyan))}
+.amenu .mtile:hover,.amenu .mrowl:hover{border-color:var(--tc,var(--purple));transform:translate(-1px,-1px)}
+.amenu .mrows{display:grid;gap:6px}
+.amenu .mrowl{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.amenu .mrowl .li{color:var(--purple)}
+.amenu .mrowl .ar{margin-left:auto;color:var(--muted)}
+.amenu .mrowl.out{margin-top:10px}
+.amenu .mrowl.out .li{color:var(--accent)}
+.amenu a:focus-visible,.amenu button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.dcbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#5865F2;color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
+.dcbtn:hover{background:#4752C4;border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--yellow)}
+.oldlogin{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.oldlogin summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px}
+.loginov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(8,6,24,.86);color:var(--ink);font-family:var(--font-display);font-size:20px;font-weight:700}
+
+/* ===== หน้าโปรไฟล์ ===== */
+.pfbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;padding:14px 18px;border:2px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:4px 4px 0 var(--accent);margin-bottom:18px}
+.pfico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--cyan) 22%,var(--surface));color:var(--cyan);border:2px solid var(--line)}
+.pft{min-width:0;flex:1}
+.pft h2{margin:0;font-family:var(--font-display);font-size:26px;line-height:1.2;overflow-wrap:anywhere}
+.pfnav{display:flex;flex-wrap:wrap;gap:8px}
+.pfnav a{padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.pfnav a:hover{border-color:var(--purple)}
+.pfnav a[aria-selected="true"]{background:var(--yellow);color:#14122E;border-color:var(--ink);box-shadow:3px 3px 0 var(--accent)}
+.pfgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.pfcard{border:2px solid var(--line);border-radius:20px;background:var(--surface);padding:18px;min-width:0}
+.pfme .top{display:flex;gap:16px;align-items:center}
+.pfme img{width:96px;height:96px;border-radius:22px;object-fit:cover;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--accent);flex:none;background:var(--bg);transform:rotate(-3deg)}
+.pfme .nm{min-width:0}
+.pfme .nm small{display:block;color:var(--yellow);font-family:var(--font-hand);font-size:14px}
+.pfme .nm b{display:block;font-family:var(--font-display);font-size:30px;line-height:1.15;overflow-wrap:anywhere}
+.pfme .nm span{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.pfme .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.pfme .chips .chip{font-weight:700}
+.pfme .chips .chip.c1{color:var(--cyan)}.pfme .chips .chip.c2{color:var(--yellow)}
+.pfme .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pfstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pfstat{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pfstat .h{display:flex;align-items:center;gap:8px;color:var(--sc,var(--cyan));font-weight:700;font-size:13px}
+.pfstat .h .i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc,var(--cyan)) 20%,var(--surface))}
+.pfstat .v{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1.2;margin-top:10px;overflow-wrap:anywhere}
+.pfstat .d{color:var(--muted);font-size:13px}
+.topup{display:flex;flex-wrap:wrap;gap:10px}
+.topup input{flex:1 1 220px;min-width:0;border:2px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 14px;color:var(--ink);font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.topup input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.pflist{display:grid;gap:8px}
+.pfrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--surface)}
+.pfrow .k{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--kc,var(--cyan)) 20%,var(--surface2));color:var(--kc,var(--cyan))}
+.pfrow .t b{display:block;overflow-wrap:anywhere}
+.pfrow .t small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.pfrow .amt{font-family:var(--font-display);font-weight:800;font-size:18px;white-space:nowrap;text-align:right}
+.pfrow .amt.plus{color:var(--ok)}.pfrow .amt.minus{color:var(--bad)}
+.pfrow .its{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:6px}
+.pfrow .its .gi{display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--c) 60%,var(--line));border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.pfrow .its .gi .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pfwallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.wcard{position:relative;border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface) 70%);padding:14px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.wcard .ic{font-size:30px;line-height:1;min-height:36px;display:flex;align-items:center}
+.wcard b{font-family:var(--font-display);font-size:17px;overflow-wrap:anywhere}
+.wcard .tr{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:800;color:var(--c);border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));border-radius:999px;padding:0 9px}
+.wcard .cnt{position:absolute;top:10px;right:10px;font-family:var(--font-display);font-weight:800;background:var(--ink);color:#14122E;border-radius:999px;padding:0 9px;font-size:14px}
+.wcard small{color:var(--muted);font-size:12px}
+.pfseg{flex-wrap:wrap}
+@media (max-width:980px){.pfgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pfstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pfme .nm b{font-size:24px}.pfme img{width:76px;height:76px}.pfrow{grid-template-columns:auto minmax(0,1fr)}.pfrow .amt{grid-column:2;text-align:left}.acctbtn.on .n{max-width:90px}}
+@media (prefers-reduced-motion:reduce){.acctbtn .chev{transition:none}.amenu .mtile:hover,.amenu .mrowl:hover{transform:none}}
+/* ตารางสิทธิ์ */
+.pwrap{overflow-x:auto;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
+.ptable{border-collapse:collapse;width:100%;min-width:560px}
+.ptable th,.ptable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+.ptable th{position:sticky;top:0;background:var(--surface2);font-weight:600;font-size:13px;white-space:nowrap}
+.ptable th .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
+.ptable th small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.ptable .pl{text-align:left;font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--surface);z-index:1}
+.ptable th.pl{background:var(--surface2);z-index:2}
+.ptable tr.pg td{text-align:left;background:color-mix(in srgb,var(--yellow) 10%,var(--surface));padding:10px 14px}
+.ptable tr.pg b{color:var(--yellow);margin-right:10px}.ptable tr.pg small{color:var(--muted)}
+.ptable input{width:20px;height:20px;accent-color:var(--cyan);cursor:pointer}
+.ptable input:disabled{opacity:.45;cursor:not-allowed}
+.ptable tbody tr:not(.pg):hover td{background:color-mix(in srgb,var(--cyan) 7%,var(--surface))}
+body.editing [data-sitepath]:not([contenteditable]){outline:none!important;background:none!important;cursor:auto}
 </style>
 
 <header class="band">
@@ -563,31 +684,13 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
       <a href="#apply" data-tab="apply" role="tab">สมัครทีมงาน</a>
       <a href="#admin" data-tab="admin" role="tab" hidden>หลังบ้าน <span id="appCount" class="chip" hidden></span></a>
     </nav>
-    <button class="acctbtn" type="button" id="acctBtn" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="n" id="acctLabel">ลงทะเบียน</span><span class="cn" id="acctCoins" hidden></span></button>
+    <div class="acctwrap">
+    <button class="acctbtn" type="button" id="acctBtn" aria-haspopup="true" aria-expanded="false"><span class="av" id="acctAv"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2A19.7 19.7 0 0 0 6.1 21l1.3-2a12.7 12.7 0 0 1-2-.9l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 .9l1.3 2a19.6 19.6 0 0 0 6-2.8c.5-5.2-.8-9.7-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></span><span class="n" id="acctLabel">เข้าสู่ระบบ</span><span class="cn" id="acctCoins" hidden></span><svg class="chev" id="acctChev" hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="amenu" id="acctMenu" hidden></div>
+    </div>
     <label class="editbtn" id="editWrap" hidden><input type="checkbox" id="editToggle" aria-label="โหมดแก้ไข"><span class="eoff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>แก้ไขเว็บ</span><span class="eon">✓ เสร็จแล้ว</span></label>
   </div>
 </header>
-<div class="modal" id="acctModal" hidden role="dialog" aria-modal="true" aria-labelledby="acctTitle">
-  <div class="box">
-    <div class="mh"><h2 id="acctTitle">ลงทะเบียน</h2><button class="btn sm" type="button" id="acctX" aria-label="ปิดหน้าต่าง">✕</button></div>
-    <form id="authForm" novalidate hidden>
-      <p class="note" style="margin:0">สมัครหรือเข้าสู่ระบบด้วยอีเมล เพื่อลงทะเบียนและสมัครทีมงาน LA101</p>
-      <div class="mfield"><label for="auMail">อีเมล</label><input type="email" id="auMail" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
-      <div class="mfield"><label for="auName">ชื่อ Discord (ต้องกรอกตอนสมัครสมาชิกใหม่)</label><input type="text" id="auName" maxlength="60" autocomplete="off" placeholder="เช่น night_la101"></div>
-      <div class="mfield"><label for="auPass">รหัสผ่าน (อย่างน้อย 6 ตัว)</label><input type="password" id="auPass" maxlength="100" autocomplete="current-password"></div>
-      <p class="mmsg" id="auMsg" role="alert" hidden></p>
-      <div class="rfoot"><button class="btn pri" type="submit" id="auIn">เข้าสู่ระบบ</button><button class="btn" type="button" id="auUp">สมัครสมาชิกใหม่</button><button class="btn" type="button" id="auReset">ลืมรหัสผ่าน</button></div>
-    </form>
-    <form id="acctForm" novalidate>
-      <p class="note" id="acctLead" style="margin:0">กรอกชื่อ Discord และอีเมลเพื่อลงทะเบียนกับ LA101 ทุกคนที่ลงทะเบียนจะได้ยศ สมาชิก MEMBER ข้อมูลนี้เห็นเฉพาะแอดมิน</p>
-      <div class="mfield"><label for="acName">ชื่อ Discord</label><input type="text" id="acName" maxlength="60" autocomplete="off" placeholder="เช่น night_la101"></div>
-      <div class="mfield"><label for="acMail">อีเมล</label><input type="email" id="acMail" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
-      <p class="mmsg" id="acMsg" role="alert" hidden></p>
-      <div class="rfoot"><button class="btn pri" type="submit" id="acSave">ลงทะเบียน</button><button class="btn" type="button" id="acCancel" hidden>ยกเลิกการแก้</button><button class="btn" type="button" id="acOut">ออกจากระบบ</button></div>
-    </form>
-    <div id="acctView" hidden></div>
-  </div>
-</div>
 <div class="editbar" id="editBar" hidden role="region" aria-label="โหมดแก้ไข">
   <div class="in ebin">
     <span class="ebpill"><i class="ebdot"></i>โหมดแก้ไข</span>
@@ -761,6 +864,46 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
   <div class="newsgrid" id="newsList"></div>
 </section>
 
+<!-- โปรไฟล์ -->
+<section data-view="profile" hidden>
+  <div class="pfbar">
+    <span class="pfico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+    <div class="pft"><div class="eyebrow">หน้าโปรไฟล์</div><h2 id="pfTitle">โปรไฟล์</h2></div>
+    <div class="pfnav" id="pfNav" role="tablist" aria-label="เมนูโปรไฟล์">
+      <a href="#profile/topup" data-pf="topup" role="tab">เติมเงิน</a>
+      <a href="#profile/wallet" data-pf="wallet" role="tab">กระเป๋ายศ</a>
+      <a href="#profile/history" data-pf="history" role="tab">ประวัติ</a>
+    </div>
+  </div>
+  <div class="empty" id="pfEmpty" hidden></div>
+  <div id="pfBody" hidden>
+    <div class="pfgrid">
+      <div class="pfcard pfme" id="pfMe"></div>
+      <div class="pfstats" id="pfStats"></div>
+    </div>
+    <div class="pfpanel" id="pfTopup" hidden>
+      <h3 class="sub">เติมเงิน</h3>
+      <div class="pfcard">
+        <p class="note" style="margin:0 0 10px">กรอกโค้ดที่ได้จากทีมงานเพื่อรับเหรียญ ทุกครั้งที่ใช้โค้ดจะถูกบันทึกในประวัติพร้อมวันเวลาจากเซิร์ฟเวอร์</p>
+        <div class="topup"><input type="text" id="pfCode" maxlength="20" autocomplete="off" placeholder="เช่น LA-ABCD-2345" aria-label="โค้ดรับเหรียญ"><button class="btn pri" type="button" id="pfRedeem">รับเหรียญ</button></div>
+      </div>
+      <h3 class="sub">ประวัติการเติมล่าสุด</h3>
+      <div class="pflist" id="pfTopupList"></div>
+    </div>
+    <div class="pfpanel" id="pfWallet" hidden>
+      <h3 class="sub">กระเป๋ายศ</h3>
+      <p class="note" style="margin:-4px 0 14px">ยศและของรางวัลทั้งหมดที่คุณได้จากการเปิดกล่องสุ่ม</p>
+      <div class="pfwallet" id="pfWalletList"></div>
+    </div>
+    <div class="pfpanel" id="pfHistory" hidden>
+      <h3 class="sub">ประวัติ</h3>
+      <div class="seg pfseg" id="pfHistSeg" role="group" aria-label="ประเภทประวัติ"><button type="button" data-h="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-h="code" aria-pressed="false">กรอกโค้ด</button><button type="button" data-h="crate" aria-pressed="false">ซื้อกล่องสุ่ม</button></div>
+      <p class="note" style="margin:10px 0 14px">ใช้เป็นหลักฐานได้ ทุกรายการมีเลขอ้างอิงและเวลาจากเซิร์ฟเวอร์ แก้ไขหรือลบไม่ได้ ถ้ามีปัญหาให้แคปหน้านี้ส่งทีมงานพร้อมเลขอ้างอิง</p>
+      <div class="pflist" id="pfHistList"></div>
+    </div>
+  </div>
+</section>
+
 <!-- หลังบ้าน -->
 <section data-view="admin" hidden>
   <div class="admhead">
@@ -785,18 +928,23 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
     <div id="postList"></div>
   </div>
   <div data-pane="staff" hidden>
-    <p class="note" style="margin:0 0 14px">ทุกคนที่ลงทะเบียนจะได้ยศ สมาชิก MEMBER อัตโนมัติ (ดูข้อมูลบนเว็บได้อย่างเดียว เข้าหลังบ้านหรือแก้ไขไม่ได้) ถ้าจะให้เป็นทีมงาน เลือกยศแล้วกดแต่งตั้ง ชื่อ Discord กับยศจะแสดงบนหน้าแรก อีเมลเห็นเฉพาะแอดมิน การให้สิทธิ์เข้าหลังบ้านจริงทำที่เมนู Share ของ claude.ai โดยเชิญอีเมลเป็น Editor ตารางนี้ไม่ได้ให้สิทธิ์ให้อัตโนมัติ</p>
-    <div id="memList"></div>
-    <details class="editor" id="staffManual" style="margin-top:18px">
-      <summary style="cursor:pointer;font-weight:700">เพิ่มทีมงานด้วยตัวเอง (กรณีไม่ได้ลงทะเบียนเอง)</summary>
+    <p class="note" style="margin:0 0 14px">รายชื่อทีมงานที่แสดงบนหน้าแรก เพิ่มชื่อและเลือกยศได้ที่นี่ แก้ชื่อหรือยศแล้วระบบบันทึกให้ทันที</p>
+    <div class="editor" id="staffManual" style="margin-top:0">
+      <b>เพิ่มทีมงาน</b>
       <div class="sform"><input type="text" id="sfName" maxlength="60" placeholder="ชื่อ Discord" aria-label="ชื่อ Discord"><input type="text" id="sfEmail" maxlength="120" placeholder="อีเมล (ไม่ใส่ก็ได้)" aria-label="อีเมล" inputmode="email"><select id="sfRole" aria-label="ยศ"></select><button class="btn pri" type="button" id="sfAdd">เพิ่ม</button></div>
-    </details>
+    </div>
     <div id="staffList" style="margin-top:18px"></div>
   </div>
+  <div data-pane="members" hidden>
+    <p class="note" style="margin:0 0 14px">ทุกคนที่เข้าสู่ระบบด้วย Discord จะขึ้นที่นี่และได้ยศ สมาชิก MEMBER อัตโนมัติ (ดูข้อมูลบนเว็บได้อย่างเดียว) ชื่อ Discord และอีเมลมาจากบัญชี Discord ของคนนั้น ถ้าจะให้เป็นทีมงาน เลือกยศแล้วกดแต่งตั้ง อีเมลเห็นเฉพาะแอดมิน</p>
+    <input type="search" id="memQ" class="memq" placeholder="ค้นหาชื่อ Discord หรืออีเมล" aria-label="ค้นหาสมาชิก">
+    <div id="memList"></div>
+  </div>
   <div data-pane="roles" hidden><div class="editor" id="rolesEditor" hidden style="margin-top:0"></div></div>
+  <div data-pane="perms" id="pane-perms" hidden></div>
   <div data-pane="settings" id="pane-settings" hidden></div>
   <div data-pane="coins" id="pane-coins" hidden>
-    <p class="note" style="margin:0 0 14px">สร้างโค้ดรับเหรียญได้เฉพาะยศสูงสุดและรองสูงสุด ส่งโค้ดให้สมาชิกไปกรอกที่หน้ากล่องสุ่ม ถ้าใส่อีเมลผู้รับ โค้ดนี้จะใช้ได้เฉพาะอีเมลนั้น</p>
+    <p class="note" style="margin:0 0 14px">สร้างโค้ดรับเหรียญได้เฉพาะยศสูงสุดและรองสูงสุด ส่งโค้ดให้สมาชิกไปกรอกที่หน้าเติมเงิน ถ้าใส่อีเมลผู้รับ โค้ดนี้จะใช้ได้เฉพาะอีเมล Discord นั้น ทุกโค้ดที่สร้างจะถูกบันทึกว่าใครเป็นคนสร้าง</p>
   <div class="coinbar" id="mintBox" hidden><b>สร้างโค้ดเหรียญ</b><input type="number" id="mintAmt" min="1" max="1000000" placeholder="จำนวนเหรียญ" aria-label="จำนวนเหรียญ"><input type="email" id="mintMail" maxlength="120" placeholder="อีเมลผู้รับ (ไม่ใส่ก็ได้ ใครก็ใช้โค้ดได้)" aria-label="อีเมลผู้รับ (ไม่ใส่ก็ได้ ใครก็ใช้โค้ดได้)"><button class="btn pri" type="button" id="mintBtn">สร้างโค้ด</button><code id="mintOut" hidden></code><div id="mintList"></div></div>
   </div>
 </section>
@@ -816,10 +964,44 @@ var FIREBASE_CONFIG={
   messagingSenderId:"494609025225",
   appId:"1:494609025225:web:c954aab47556a9f739a518"
 };
+/* ===== Discord Login: ใส่ Client ID (จาก Discord Developer Portal) และลิงก์ Worker (ตัวกลาง) ===== */
+var LA_DISCORD={
+  clientId:"1577302624414470295",
+  worker:"https://la101-login.la101-center.workers.dev",
+  redirect:"https://la101center-gif.github.io/LA-101CENTER/",
+  scope:"identify email"
+};
+window.LA_DISCORD_READY=!/ใส่/.test(LA_DISCORD.clientId+LA_DISCORD.worker);
+window.LA_DISCORD_GO=function(){
+  if(!window.LA_DISCORD_READY)return false;
+  var b=new Uint8Array(16);crypto.getRandomValues(b);
+  var st=Array.prototype.map.call(b,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+  try{sessionStorage.setItem('la_dc_state',st);sessionStorage.setItem('la_dc_back',location.hash||'#profile')}catch(e){}
+  location.href='https://discord.com/oauth2/authorize?'+new URLSearchParams({client_id:LA_DISCORD.clientId,response_type:'code',redirect_uri:LA_DISCORD.redirect,scope:LA_DISCORD.scope,state:st,prompt:'none'}).toString();
+  return true};
 (function(){
   if(!window.firebase||/ใส่/.test(FIREBASE_CONFIG.apiKey))return;
   firebase.initializeApp(FIREBASE_CONFIG);
   var auth=firebase.auth(),fdb=firebase.firestore();
+  /* กลับมาจากหน้าอนุญาตของ Discord */
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('code')||qs.has('error')){
+    var ss=function(k){try{return sessionStorage.getItem(k)}catch(e){return null}};
+    var back=ss('la_dc_back')||'#profile',clean=location.pathname;
+    var fail=function(m){try{sessionStorage.setItem('la_login_msg',m)}catch(e){}location.replace(clean+'#home')};
+    if(qs.has('error')){fail('ยกเลิกการเข้าสู่ระบบด้วย Discord');return}
+    if(!qs.get('state')||qs.get('state')!==ss('la_dc_state')){fail('เข้าสู่ระบบไม่สำเร็จ ลองกดเข้าสู่ระบบอีกครั้ง');return}
+    try{sessionStorage.removeItem('la_dc_state')}catch(e){}
+    var ov=document.createElement('div');ov.className='loginov';ov.textContent='กำลังเข้าสู่ระบบด้วย Discord...';
+    document.addEventListener('DOMContentLoaded',function(){document.body.append(ov)});
+    fetch(LA_DISCORD.worker,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:qs.get('code')})})
+      .then(function(r){return r.json()})
+      .then(function(d){if(!d||!d.token)throw d;
+        try{sessionStorage.setItem('la_dc_profile',JSON.stringify(d.profile||{}))}catch(e){}
+        return auth.signInWithCustomToken(d.token)})
+      .then(function(){location.replace(clean+back)})
+      .catch(function(){fail('เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง')});
+    window.claude=null;return}
   var ready=new Promise(function(res){var off=auth.onAuthStateChanged(function(u){off();res(u)})});
   window.LA_AUTH={auth:auth,ready:ready};
   /* ทำให้โค้ดเดิมของหน้าเว็บ (window.claude.use) ใช้ Firebase แทน */
@@ -858,18 +1040,34 @@ function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(t
 var db=null,user=null,canEdit=false,uid=null,editMode=false;
 var isOwner=false,myRank=99,myPerms={},adminStarted=false,startAdmin=function(){};
 /* สิทธิ์ที่ตั้งให้แต่ละยศได้ (เจ้าของเว็บ = มีเอกสาร admins/<uid> มีครบทุกสิทธิ์) */
-var BASE_PERMS=[['content','แก้ไขเนื้อหาเว็บ (เอกสาร กฎ ข้อความหน้าเว็บ)'],['crates','จัดการกล่องสุ่ม'],['posts','ประกาศและอีเวนต์'],['apps','ดูใบสมัครและจัดตารางนัด'],['members','อนุมัติสมาชิกและให้ยศ (ยศที่ต่ำกว่าเท่านั้น)'],['roles','แก้ไขยศและสิทธิ์ (ยศที่ต่ำกว่าเท่านั้น)'],['settings','ตั้งค่าเว็บ']];
-var PERMS=BASE_PERMS.slice(),customPerms=[];
-function rebuildPerms(){PERMS=BASE_PERMS.concat(customPerms.map(function(x){return [x.key,x.label]}))}
+/* ===== ระบบสิทธิ์: ตั้งรายหน้า + รายแท็บหลังบ้าน (เก็บใน site/perms แก้ได้เฉพาะเจ้าของเว็บ/ยศสูงสุด/รองสูงสุด) ===== */
+var PAGE_PERMS=[['e:home','หน้าหลัก'],['e:info','ข้อมูล (เอกสาร)'],['e:rules','กฎ'],['e:offenders','ผู้กระทำผิด'],['e:team','ทีมงาน'],['e:news','ประกาศ'],['e:crates','กล่องสุ่ม'],['e:apply','สมัครทีมงาน']];
+var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:coins','โค้ดเหรียญ']];
+var ALL_PERMS=PAGE_PERMS.concat(ADMIN_PERMS);
+var LEGACY_MAP={content:['e:home','e:info','e:rules','e:offenders','e:team','e:news','e:apply'],crates:['e:crates'],posts:['a:posts'],apps:['a:apps','a:schedule'],members:['a:staff','a:members'],roles:['a:roles'],settings:['a:settings']};
+var permDoc=null,customPerms=[];
+function rebuildPerms(){}
+function legacyPerms(r,idx){var o={},p=(r&&r.perms)||{};
+  Object.keys(LEGACY_MAP).forEach(function(k){if(p[k])LEGACY_MAP[k].forEach(function(x){o[x]=true})});
+  if(Object.keys(o).some(function(k){return k.indexOf('a:')===0}))o['a:overview']=true;
+  if(idx<=1){o['a:coins']=true;o['a:overview']=true}
+  return o}
+function permsOfRole(code){var idx=roles.findIndex(function(r){return r.code===code});
+  if(permDoc&&permDoc[code])return permDoc[code];
+  return idx<0?{}:legacyPerms(roles[idx],idx)}
 function can(p){return isOwner||!!myPerms[p]}
+function isTop2(){return isOwner||myRank<=1}
+function anyPerm(pre){return isOwner||Object.keys(myPerms).some(function(k){return k.indexOf(pre)===0&&myPerms[k]})}
+function viewPerm(v){return 'e:'+v}
+function canEditView(v){return can(viewPerm(v))}
 function rankOf(c){var i=roles.findIndex(function(r){return r.code===c});return i<0?99:i}
-function canAdmin(){return canEdit||canMint()}
-function tabOk(t){return t==='overview'||t==='coins'&&canMint()||t!=='coins'&&(t==='apps'||t==='schedule'?can('apps'):t==='staff'?can('members'):can(t))}
+function canAdmin(){return isOwner||anyPerm('a:')||isTop2()}
+function tabOk(t){return t==='perms'?isTop2():can('a:'+t)}
 function recalc(){
   var was=canEdit+'|'+myRank+'|'+Object.keys(myPerms).join(),st=uid?staffById(uid):null;
   var idx=st?rankOf(st.role):99;
-  myRank=isOwner?-1:idx;myPerms=(!isOwner&&idx<99&&roles[idx].perms)||{};
-  canEdit=isOwner||PERMS.some(function(x){return myPerms[x[0]]});
+  myRank=isOwner?-1:idx;myPerms=(!isOwner&&idx<99)?permsOfRole(roles[idx].code):{};
+  canEdit=isOwner||ALL_PERMS.some(function(x){return myPerms[x[0]]})||isTop2();
   if(canEdit&&db&&!adminStarted){adminStarted=true;startAdmin()}
   if(was!==canEdit+'|'+myRank+'|'+Object.keys(myPerms).join())applyRole();
   startMint();renderCoins()}
@@ -925,11 +1123,12 @@ function renderSite(){
     if(el===document.activeElement)return;
     var v=getPath(site,el.getAttribute('data-sitepath'));
     if(typeof v==='string')el.textContent=v})}
+function sitepathView(el){var v=el.closest('[data-view]');return v?v.dataset.view:'home'}
 function applyEditableSite(){
   document.querySelectorAll('[data-sitepath]').forEach(function(el){
-    if(editMode)el.contentEditable=PT;else el.removeAttribute('contenteditable')})}
+    if(editMode&&canEditView(sitepathView(el)))el.contentEditable=PT;else el.removeAttribute('contenteditable')})}
 async function saveSite(){
-  if(!db||!can('content'))return;
+  if(!db||!anyPerm('e:'))return;
   if(siteSaving){sitePending=true;return}
   siteSaving=true;
   edStat('กำลังบันทึก...');try{await db.doc('site/main').set(clone(site));edStat('บันทึกแล้ว ✓')}catch(e){edStat('บันทึกไม่สำเร็จ');toast('บันทึกข้อความไม่สำเร็จ')}
@@ -937,14 +1136,14 @@ async function saveSite(){
   if(sitePending){sitePending=false;saveSite()}}
 document.addEventListener('focusout',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-sitepath]'):null;
-  if(!el||!editMode)return;
+  if(!el||!editMode||!canEditView(sitepathView(el)))return;
   var p=el.getAttribute('data-sitepath'),v=el.textContent.trim(),cur=getPath(site,p);
   if(!v){el.textContent=cur||'';return}
   if(v!==cur){setPath(site,p,v);saveSite()}});
 document.addEventListener('keydown',function(e){
-  if(e.key==='Enter'&&editMode&&e.target.closest&&e.target.closest('[data-sitepath]')){e.preventDefault();e.target.blur()}});
+  if(e.key==='Enter'&&editMode&&e.target.closest&&e.target.closest('[data-sitepath][contenteditable]')){e.preventDefault();e.target.blur()}});
 document.addEventListener('paste',function(e){
-  if(editMode&&e.target.closest&&e.target.closest('[data-sitepath]')){
+  if(editMode&&e.target.closest&&e.target.closest('[data-sitepath][contenteditable]')){
     e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' '))}});
 function onSite(s){
   if(s.exists){var o=s.data()||{};Object.keys(o).forEach(function(k){if(k in DEFAULT_SITE&&o[k]!=null)site[k]=o[k]})}
@@ -968,12 +1167,12 @@ function renderHome(){
       h('p',{'data-sitepath':'cards.'+i+'.desc'}),
       h('span',{class:'go',text:'เข้าไปดู →'}));
     a.querySelector('.ico').innerHTML=ICON[c.to]||ICON.info;
-    a.addEventListener('click',function(e){if(editMode)e.preventDefault()});
+    a.addEventListener('click',function(e){if(editMode&&canEditView('home'))e.preventDefault()});
     g.append(a)});
   if(canAdmin()){
     var ap=h('a',{class:'navcard',href:'#admin'},h('span',{class:'ico'}),h('h3',{text:'หลังบ้าน'}),h('p',{text:'ใบสมัคร ตารางนัด ประกาศ และตั้งค่า (เฉพาะทีมงาน)'}),h('span',{class:'go',text:'เข้าไปดู →'}));
     ap.querySelector('.ico').innerHTML=ICON.admin;
-    ap.addEventListener('click',function(e){if(editMode)e.preventDefault()});
+    ap.addEventListener('click',function(e){if(editMode&&canEditView('home'))e.preventDefault()});
     g.append(ap)}
   var hp=$('homePages');hp.replaceChildren();
   if(!pages.length)hp.append(h('li',null,h('div',{class:'rowlink'},h('span',{class:'nm',text:db?(pagesLoaded?'ยังไม่มีหน้าข้อมูล':'กำลังโหลด...'):'เปิดผ่านลิงก์ที่แชร์เพื่อดูข้อมูล'}))));
@@ -992,15 +1191,18 @@ function renderHomeRoles(){
       r.open?null:h('span',{class:'lock',text:'ปิดรับ'}))))})}
 
 /* ---------- routing ---------- */
-var ROUTES=['home','info','rules','offenders','team','news','apply','crates','admin'];
+var ROUTES=['home','info','rules','offenders','team','news','apply','crates','admin','profile'];
 function route(){
-  var r=location.hash.slice(1);
+  var r=location.hash.slice(1),sub='';
+  if(r.indexOf('profile/')===0){sub=r.slice(8);r='profile'}
   if(r==='applicants')r='admin';
   if(ROUTES.indexOf(r)<0||(r==='admin'&&!canAdmin()))r='home';
   document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==r});
   document.querySelectorAll('[data-tab]').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===r))});
   if(r==='info'){fit();if(needReflow){needReflow=false;reflow()}}
   if(r==='admin')showAdminTab(adminTab);
+  if(r==='profile'){pfSub=sub||pfSub||'wallet';renderProfile()}
+  closeMenu();
   refreshEditBar(r);
 }
 window.addEventListener('hashchange',route);
@@ -1059,7 +1261,7 @@ function sheetData(){return sheetList().map(function(sh,i){return {h:clean(bodyO
 function makeSheet(html,pb){
   var sb=h('div',{class:'sbody',spellcheck:'false','aria-label':'เนื้อหาเอกสาร'});
   sb.innerHTML=clean(html||'');
-  sb.contentEditable=editMode?'true':'false';
+  sb.contentEditable=infoEdit()?'true':'false';
   var del=h('button',{type:'button',class:'sdel',text:'ลบหน้านี้'});
   var sh=h('div',{class:'sheet'},del,sb,h('div',{class:'pno'}));
   if(pb)sh.dataset.pb='1';
@@ -1125,7 +1327,7 @@ function renumber(){
   L.forEach(function(sh,i){
     if(i===0)delete sh.dataset.pb;
     sh.querySelector('.pno').textContent='หน้า '+(i+1)+' / '+L.length;
-    sh.querySelector('.sdel').hidden=!(editMode&&L.length>1)})}
+    sh.querySelector('.sdel').hidden=!(infoEdit()&&L.length>1)})}
 function fit(){
   var w=stageEl.clientWidth;if(!w)return;
   var s=Math.min(1,w/PAGE_W),off=Math.max(0,(w-PAGE_W*s)/2);
@@ -1135,7 +1337,7 @@ function reflow(){
   if(reflowing)return;
   if(!stageEl.clientWidth){needReflow=true;return}
   reflowing=true;
-  var saved=editMode?saveSel():null,moved=false,guard=0,i,j;
+  var saved=infoEdit()?saveSel():null,moved=false,guard=0,i,j;
   sheetList().forEach(function(sh){norm(bodyOf(sh))});
   for(i=0;i<sheetList().length&&guard<600;i++){
     var sh=sheetList()[i],sb=bodyOf(sh);
@@ -1213,15 +1415,15 @@ function renderSidebar(){
   pages.forEach(function(p){
     box.append(h('button',{type:'button',class:'pg','aria-current':String(p.id===curId),text:p.title||'ไม่มีชื่อ',onclick:function(){selectPage(p.id)}}))});
   if(!pagesLoaded&&db)box.append(h('div',{class:'note',text:'กำลังโหลด...'}));
-  if(can('content')&&editMode&&db)box.append(h('button',{type:'button',class:'btn add',text:'+ เพิ่มเอกสาร',onclick:addPage}));
+  if(infoEdit()&&db)box.append(h('button',{type:'button',class:'btn add',text:'+ เพิ่มเอกสาร',onclick:addPage}));
 }
 function refreshDocsUI(){
   var showDoc=!stageEl.hidden;
   titleEl.hidden=!showDoc;
-  $('toolbar').hidden=!(editMode&&showDoc);
-  $('dochead').hidden=!editMode;
-  $('docfoot').hidden=!(editMode&&showDoc);
-  if(!editMode)$('linkrow').hidden=true;
+  $('toolbar').hidden=!(infoEdit()&&showDoc);
+  $('dochead').hidden=!infoEdit();
+  $('docfoot').hidden=!(infoEdit()&&showDoc);
+  if(!infoEdit())$('linkrow').hidden=true;
 }
 function showEmpty(){
   var e=$('pempty');e.replaceChildren();
@@ -1231,7 +1433,7 @@ function showEmpty(){
     e.append(h('b',{text:'ยังเปิดข้อมูลไม่ได้'}),'เปิดหน้านี้ผ่านลิงก์ที่ทีมงานแชร์ให้ และเข้าสู่ระบบก่อน แล้วข้อมูลจะแสดงที่นี่');
   }else if(!pagesLoaded){
     e.append(h('b',{text:'กำลังโหลดข้อมูล'}),'รอสักครู่');
-  }else if(canEdit){
+  }else if(can('e:info')){
     e.append(h('b',{text:'ยังไม่มีเอกสาร'}),'สร้างเอกสารแรกของศูนย์ข้อมูลได้เลย ',h('div',{style:'margin-top:12px'},h('button',{type:'button',class:'btn pri',text:'สร้างเอกสารแรก',onclick:addPage})));
   }else{
     e.append(h('b',{text:'ยังไม่มีเอกสาร'}),'ทีมงานกำลังเตรียมเนื้อหา');
@@ -1279,7 +1481,7 @@ function onPages(snap){
 
 /* saving */
 function schedule(){
-  if(!canEdit||!editMode)return;
+  if(!infoEdit())return;
   dirty=true;edits++;setStatus('กำลังพิมพ์...');
   clearTimeout(saveTimer);saveTimer=setTimeout(flush,1200)}
 function flushNow(){
@@ -1287,7 +1489,7 @@ function flushNow(){
   if(!dirty)return Promise.resolve();
   return flush()}
 async function flush(){
-  if(!db||!canEdit||!curId||shownId!==curId)return;
+  if(!db||!can('e:info')||!curId||shownId!==curId)return;
   if(saving){pendingSave=true;return}
   saving=true;
   var id=curId,mark=edits;
@@ -1320,7 +1522,7 @@ sheetsEl.addEventListener('input',onInput);
 sheetsEl.addEventListener('mousedown',function(){pendingSize=null});
 sheetsEl.addEventListener('drop',function(e){e.preventDefault()});
 sheetsEl.addEventListener('paste',function(e){
-  if(!editMode)return;
+  if(!infoEdit())return;
   e.preventDefault();
   var t=((e.clipboardData||window.clipboardData).getData('text/plain')||'').replace(/\r/g,'');
   var lines=t.split('\n');
@@ -1335,7 +1537,7 @@ function atStart(sb){
   var pre=document.createRange();pre.selectNodeContents(sb);pre.setEnd(r.startContainer,r.startOffset);
   return pre.toString()===''}
 sheetsEl.addEventListener('keydown',function(e){
-  if(!editMode)return;
+  if(!infoEdit())return;
   if(/^(Arrow|Home|End|Page)/.test(e.key))pendingSize=null;
   if(e.key!=='Backspace')return;
   var sb=e.target.closest?e.target.closest('.sbody'):null;if(!sb)return;
@@ -1433,11 +1635,12 @@ var EDHINT={
   crates:'✎ เลือกกล่องด้านบน แล้วแก้ชื่อ ระดับ สี และ % ในฟอร์มด้านล่าง · กด + เพิ่มกล่อง เพื่อสร้างใหม่'};
 function refreshEditBar(r){
   r=r||location.hash.slice(1)||'home';
-  var show=editMode&&r!=='admin'&&!!EDHINT[r];
+  var show=editMode&&r!=='admin'&&r!=='profile';
   $('editBar').hidden=!show;
-  $('ebJump').hidden=!(show&&r==='crates');
-  if(show)$('ebHint').textContent=EDHINT[r];
-  if(show)edStat(r==='rules'?'กดบันทึกทีละหมวด · รายชื่อผู้กระทำผิดบันทึกทันที':'บันทึกอัตโนมัติ');
+  var okv=show&&canEditView(r==='applicants'?'admin':r.split('/')[0]);
+  $('ebJump').hidden=!(okv&&r==='crates');
+  if(show)$('ebHint').textContent=okv?(EDHINT[r]||'✎ แก้ไขหน้านี้ได้'):'🔒 ยศของคุณไม่มีสิทธิ์แก้ไขหน้านี้';
+  if(okv)edStat(r==='rules'?'กดบันทึกทีละหมวด · รายชื่อผู้กระทำผิดบันทึกทันที':'บันทึกอัตโนมัติ');
   setEbh()}
 function setEbh(){var b=$('editBar');document.documentElement.style.setProperty('--ebh',(!b.hidden&&editMode?b.offsetHeight:0)+'px')}
 window.addEventListener('resize',setEbh);
@@ -1446,9 +1649,9 @@ function setEdit(on){
   editMode=!!on&&canEdit;
   $('editToggle').checked=editMode;
   document.body.classList.toggle('editing',editMode);
-  sheetList().forEach(function(sh){bodyOf(sh).contentEditable=editMode?'true':'false'});
+  sheetList().forEach(function(sh){bodyOf(sh).contentEditable=infoEdit()?'true':'false'});
   renumber();
-  titleEl.readOnly=!editMode;
+  titleEl.readOnly=!infoEdit();
   refreshDocsUI();
   applyEditableSite();
   renderSidebar();
@@ -1469,7 +1672,9 @@ function ruleStr(v,n){return String(v==null?'':v).slice(0,n)}
 function onRuleCats(snap){
   ruleCats=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;if(!Array.isArray(o.items))o.items=[];return o}).sort(function(a,b){return (a.order||0)-(b.order||0)});
   renderRules()}
-function ruleEditing(){return !!(editMode&&can('content')&&db)}
+function ruleEditing(){return !!(editMode&&can('e:rules')&&db)}
+function offEditing(){return !!(editMode&&can('e:offenders')&&db)}
+function infoEdit(){return !!(editMode&&can('e:info'))}
 function renderRules(){
   var box=$('ruleList');if(!box)return;
   if(ruleEditing()){var ae=document.activeElement;if(ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;renderRuleEditors(box)}else renderRuleView(box);
@@ -1569,7 +1774,7 @@ function fillOffPen(){
 function renderOffenders(){
   var box=$('offList');if(!box||!offenders)return;
   fillOffPen();
-  var ed=ruleEditing();
+  var ed=offEditing();
   $('offForm').hidden=!ed;
   box.replaceChildren();
   if(!offenders.length){box.append(h('p',{class:'note',style:'margin:6px 0 0',text:db?(ed?'ยังไม่มีรายชื่อ กรอกฟอร์มด้านบนเพื่อเพิ่ม':'ยังไม่มีผู้กระทำผิดที่ถูกลงโทษ'):'เปิดผ่านลิงก์ที่แชร์เพื่อดูข้อมูล'}));return}
@@ -1588,7 +1793,7 @@ function renderOffenders(){
       el.append(b)}
     box.append(el)})}
 async function addOffender(){
-  if(!db||!ruleEditing())return;
+  if(!db||!offEditing())return;
   var name=ruleStr($('offName').value,60).trim();
   if(!name){toast('กรอกชื่อผู้กระทำผิดก่อน');$('offName').focus();return}
   var pen=PEN[$('offPen').value]?$('offPen').value:'warn';
@@ -1605,90 +1810,70 @@ $('offName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preven
 $('ruleQ').addEventListener('input',renderRules);
 $('ruleAll').addEventListener('click',function(){ruleOpenAll=!ruleOpenAll;this.textContent=ruleOpenAll?'ย่อทั้งหมด':'ขยายทั้งหมด';renderRules()});
 
-/* ---------- account / register ---------- */
-var acctEdit=false,acctOpener=null;
+/* ---------- account / Discord login / account menu ---------- */
+var menuOpen=false,AV_DEFAULT=$('acctAv').innerHTML;
+ICON.coin='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>';
+ICON.wallet='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 6.3 6.6.6-5 4.5 1.5 6.6L12 16.6 6 20l1.5-6.6-5-4.5 6.6-.6z"/></svg>';
+ICON.history='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
+ICON.user='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+ICON.logout='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>';
+ICON.box=ICON.crates;
+function fmtN(n){return (+n||0).toLocaleString('th-TH')}
+function authUser(){var a=window.LA_AUTH;return (a&&a.auth.currentUser)||null}
+function myName(){var u=authUser();return (u&&u.displayName)||(myMember&&myMember.discord)||'บัญชีของฉัน'}
+function avatarSrc(){var u=authUser(),p=u&&u.photoURL;if(/^https:\/\/[^\s"'<>]+$/.test(p||''))return p;
+  var t=(myName().trim().charAt(0)||'L').toUpperCase().replace(/[<>&"']/g,'');
+  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#292766"/><text x="32" y="42" font-size="30" font-family="sans-serif" font-weight="700" fill="#41E3D3" text-anchor="middle">'+t+'</text></svg>')}
+function avImg(){return h('img',{src:avatarSrc(),alt:'',referrerpolicy:'no-referrer',loading:'lazy'})}
+function myStatus(){var st=uid?staffById(uid):null,r=st&&roleOf(st.role);return st?{code:r?r.code:st.role,label:'ทีมงาน · '+(r?r.code+' · '+r.name:st.role)}:{code:'MEMBER',label:'สมาชิก · MEMBER'}}
+function pfVisible(){var v=document.querySelector('[data-view="profile"]');return v&&!v.hidden}
 function renderAcct(){
   var b=$('acctBtn');if(!b)return;
-  var st=uid?staffById(uid):null;
-  $('acctLabel').textContent=myMember?(myMember.discord||'บัญชีของฉัน'):'ลงทะเบียน';
-  b.classList.toggle('on',!!myMember);
-  if(!$('acctModal').hidden)renderAcctModal()}
-function renderAcctModal(){
-  var reg=!!myMember&&!acctEdit,form=$('acctForm'),view=$('acctView');
-  $('authForm').hidden=!!uid;
-  if(!uid){form.hidden=true;view.hidden=true;$('acctTitle').textContent='เข้าสู่ระบบ / สมัครสมาชิก';return}
-  $('acctTitle').textContent=reg?'บัญชีของฉัน':(myMember?'แก้ไขข้อมูล':'ลงทะเบียน');
-  form.hidden=reg;view.hidden=!reg;$('acCancel').hidden=!myMember;
-  $('acSave').textContent=myMember?'บันทึก':'ลงทะเบียน';
-  if(reg){
-    view.replaceChildren();
-    var st=staffById(uid),r=st&&roleOf(st.role);
-    view.append(
-      h('div',{class:'mrow'},h('span',{text:'ชื่อ Discord'}),h('b',{text:myMember.discord||'-'})),
-      h('div',{class:'mrow'},h('span',{text:'อีเมล'}),h('b',{text:myMember.email||'-'})),
-      h('div',{class:'mrow'},h('span',{text:'สถานะ'}),h('b',{text:st?('ทีมงาน · '+(r?r.code+' · '+r.name:st.role)):'สมาชิก · MEMBER'})),
-      h('div',{class:'mrow'},h('span',{text:'เหรียญ'}),h('b',{id:'acctCoinRow',text:coins.toLocaleString('th-TH')+' เหรียญ'})),
-      h('p',{class:'note',text:st?'ข้อมูลนี้เห็นเฉพาะแอดมิน':'ยศสมาชิกดูข้อมูลบนเว็บได้อย่างเดียว ถ้าต้องการเป็นทีมงานให้สมัครที่แท็บ สมัครทีมงาน ข้อมูลนี้เห็นเฉพาะแอดมิน'}));
-    var foot=h('div',{class:'rfoot'});
-    foot.append(h('button',{type:'button',class:'btn',text:'แก้ไขข้อมูล',onclick:function(){acctEdit=true;$('acctForm').dataset.filled='';renderAcctModal();$('acName').focus()}}));
-    foot.append(armBtn('ลบข้อมูลของฉัน','กดอีกครั้งเพื่อลบ',async function(){await db.doc('members/'+uid).delete();acctEdit=false;toast('ลบข้อมูลของคุณแล้ว');renderAcctModal()},'danger'));
-    foot.append(h('button',{type:'button',class:'btn',text:'ออกจากระบบ',onclick:doSignOut}));
-    view.append(foot)}
-  else if(!form.dataset.filled){
-    $('acName').value=(myMember&&myMember.discord)||'';$('acMail').value=(myMember&&myMember.email)||authEmail();form.dataset.filled='1';showAcMsg('')}}
-function showAcMsg(t){var m=$('acMsg');m.textContent=t;m.hidden=!t}
+  var on=!!uid;
+  b.classList.toggle('on',on);
+  $('acctLabel').textContent=on?myName():'เข้าสู่ระบบ';
+  var av=$('acctAv');if(on)av.replaceChildren(avImg());else av.innerHTML=AV_DEFAULT;
+  $('acctChev').toggleAttribute('hidden',!on);
+  b.setAttribute('aria-haspopup',on?'true':'dialog');
+  if(menuOpen)renderMenu();
+  if(pfVisible())renderProfile()}
+function menuTile(t,href,icon,color){var a=h('a',{class:'mtile',href:href,style:'--tc:'+color},t);a.append(ic(icon,20));return a}
+function menuRow(t,href,icon,fn,cls){var e=h(href?'a':'button',{class:'mrowl'+(cls?' '+cls:''),href:href||null,type:href?null:'button',onclick:fn||null});e.append(ic(icon,18),h('span',{text:t}),h('span',{class:'ar','aria-hidden':'true',text:'›'}));return e}
+function renderMenu(){
+  var m=$('acctMenu');if(!m)return;m.replaceChildren();
+  var st=myStatus();
+  m.append(h('div',{class:'mtop'},avImg(),h('div',{class:'who'},h('small',{text:'ศูนย์บัญชี'}),h('b',{text:myName()})),h('span',{class:'rk',text:st.code})));
+  if(coinsOk)m.append(h('div',{class:'mcoin'},h('div',null,h('span',{text:'เหรียญคงเหลือ'}),h('b',{text:'🪙 '+fmtN(coins)})),h('a',{class:'btn sm',href:'#profile/topup',text:'+ เติมเงิน'})));
+  m.append(h('div',{class:'ml',text:'ทางลัด'}),
+    h('div',{class:'mtiles'},menuTile('กล่องสุ่ม','#crates','box','var(--pink)'),menuTile('เติมเงิน','#profile/topup','coin','var(--yellow)'),menuTile('กระเป๋ายศ','#profile/wallet','wallet','var(--cyan)'),menuTile('ประวัติ','#profile/history','history','var(--purple)')),
+    h('div',{class:'ml',text:'บัญชีและประวัติ'}));
+  var rows=h('div',{class:'mrows'});
+  rows.append(menuRow('โปรไฟล์','#profile','user'));
+  rows.append(menuRow('ประวัติการกรอกโค้ด','#profile/history-code','coin'),menuRow('ประวัติการซื้อกล่องสุ่ม','#profile/history-crate','box'));
+  m.append(rows,menuRow('ออกจากระบบ',null,'logout',doSignOut,'out'))}
+function openMenu(){menuOpen=true;renderMenu();$('acctMenu').hidden=false;$('acctBtn').setAttribute('aria-expanded','true');var f=$('acctMenu').querySelector('a,button');if(f)f.focus()}
+function closeMenu(){if(!menuOpen)return;menuOpen=false;$('acctMenu').hidden=true;$('acctBtn').setAttribute('aria-expanded','false')}
+document.addEventListener('mousedown',function(e){if(menuOpen&&!e.target.closest('.acctwrap'))closeMenu()});
+document.addEventListener('keydown',function(e){if(menuOpen&&e.key==='Escape'){closeMenu();$('acctBtn').focus()}});
+$('acctMenu').addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&a.getAttribute('href')===location.hash){closeMenu();route()}});
 function openAcct(){
-  acctOpener=document.activeElement;acctEdit=false;$('acctForm').dataset.filled='';
-  $('acctModal').hidden=false;renderAcctModal();
-  var f=!uid?$('auMail'):($('acctForm').hidden?$('acctModal').querySelector('#acctView .rfoot button'):$('acName'));if(f)f.focus()}
-function closeAcct(){$('acctModal').hidden=true;acctEdit=false;if(acctOpener&&acctOpener.focus)acctOpener.focus()}
-$('acctBtn').addEventListener('click',openAcct);
-$('acctX').addEventListener('click',closeAcct);
-$('acctModal').addEventListener('mousedown',function(e){if(e.target===this)closeAcct()});
-$('acCancel').addEventListener('click',function(){acctEdit=false;$('acctForm').dataset.filled='';renderAcctModal()});
-document.addEventListener('keydown',function(e){
-  var md=$('acctModal');if(md.hidden)return;
-  if(e.key==='Escape'){e.preventDefault();closeAcct();return}
-  if(e.key!=='Tab')return;
-  var f=[].slice.call(md.querySelectorAll('button,input,select,textarea,[href]')).filter(function(x){return !x.disabled&&x.offsetParent!==null});
-  if(!f.length)return;var first=f[0],last=f[f.length-1];
-  if(!md.contains(document.activeElement)){e.preventDefault();first.focus();return}
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
-$('acctForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-  var name=$('acName').value.trim(),mail=$('acMail').value.trim();
-  if(!name)return showAcMsg('กรอกชื่อ Discord ก่อน');
-  if(!mail)return showAcMsg('กรอกอีเมลก่อน');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return showAcMsg('อีเมลไม่ถูกต้อง ตรวจตัวสะกดอีกครั้ง');
-  if(!db||!uid)return showAcMsg('บัญชีนี้ลงทะเบียนในหน้านี้ไม่ได้ ติดต่อแอดมินทาง Discord เพื่อขอสิทธิ์');
-  showAcMsg('');$('acSave').disabled=true;
-  try{
-    await db.doc('members/'+uid).set({discord:name.slice(0,60),email:mail.slice(0,120),created:(myMember&&myMember.created)||Date.now(),updated:Date.now()});
-    acctEdit=false;$('acctForm').dataset.filled='';toast(myMember?'บันทึกแล้ว':'ลงทะเบียนแล้ว คุณได้ยศ สมาชิก MEMBER');renderAcctModal();var fb=$('acctView').querySelector('button');if(fb)fb.focus()}
-  catch(err){var c=err&&err.code;showAcMsg(c==='not_granted'||c==='revoked'||c==='invalid_argument'?'บัญชีนี้ลงทะเบียนในหน้านี้ไม่ได้ ติดต่อแอดมินเพื่อขอสิทธิ์':'ลงทะเบียนไม่สำเร็จ ลองใหม่อีกครั้ง')}
-  $('acSave').disabled=false});
-
-/* ---------- Firebase Auth (อีเมล + รหัสผ่าน) ---------- */
+  if(uid){if(menuOpen)closeMenu();else openMenu();return}
+  if(!window.LA_DISCORD_GO||!window.LA_DISCORD_GO())toast('ยังไม่ได้ตั้งค่า Discord Login (ใส่ Client ID และลิงก์ Worker ในไฟล์)')}
+$('acctBtn').addEventListener('click',function(){openAcct()});
+(function(){var m=null;try{m=sessionStorage.getItem('la_login_msg');sessionStorage.removeItem('la_login_msg')}catch(e){}if(m)setTimeout(function(){toast(m)},400)})();
+/* หลังเข้าสู่ระบบด้วย Discord: สร้าง/อัปเดตข้อมูลสมาชิกให้อัตโนมัติ (ชื่อ Discord + อีเมล มาจาก Discord) */
+var dcProfile=null,memberSynced=false;try{dcProfile=JSON.parse(sessionStorage.getItem('la_dc_profile')||'null')}catch(e){}
+async function syncDiscordMember(){
+  if(memberSynced||!db||!uid)return;memberSynced=true;
+  var p=dcProfile||{};dcProfile=null;try{sessionStorage.removeItem('la_dc_profile')}catch(e){}
+  var name=String(p.username||''),u=authUser();
+  if(!name&&u){try{var tr=await u.getIdTokenResult();name=String((tr.claims&&tr.claims.discordName)||'')}catch(e){}}
+  name=name.slice(0,60);var mail=String(p.email||authEmail()||(myMember&&myMember.email)||'').slice(0,120);
+  if(!name)return;
+  if(myMember&&myMember.discord===name&&(myMember.email||'')===mail)return;
+  db.doc('members/'+uid).set({discord:name,email:mail,created:(myMember&&myMember.created)||Date.now(),updated:Date.now()}).then(function(){if(!myMember)toast('เข้าสู่ระบบแล้ว คุณได้ยศ สมาชิก MEMBER')}).catch(function(){})}
 function authEmail(){var a=window.LA_AUTH,u=a&&a.auth.currentUser;return (u&&u.email)||''}
-function auMsg(t){var m=$('auMsg');m.textContent=t;m.hidden=!t}
-function auErr(e){var c=(e&&e.code)||'';return ({'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้สมัครไว้แล้ว ลองกดเข้าสู่ระบบแทน','auth/weak-password':'รหัสผ่านสั้นเกินไป ต้องมีอย่างน้อย 6 ตัว','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบอีเมลนี้ ลองกดสมัครสมาชิกใหม่','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่','auth/network-request-failed':'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่','auth/operation-not-allowed':'ยังไม่ได้เปิด Email/Password ใน Firebase Console'})[c]||'ไม่สำเร็จ ลองใหม่อีกครั้ง'}
 function doSignOut(){var a=window.LA_AUTH;if(!a)return;a.auth.signOut().then(function(){location.reload()})}
-function auRun(kind){
-  var a=window.LA_AUTH;if(!a)return auMsg('ยังไม่ได้ใส่ FIREBASE_CONFIG ในไฟล์');
-  var m=$('auMail').value.trim(),p=$('auPass').value;
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return auMsg('อีเมลไม่ถูกต้อง ตรวจตัวสะกดอีกครั้ง');
-  if(kind==='reset'){a.auth.sendPasswordResetEmail(m).then(function(){auMsg('');toast('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว (ดูในสแปมด้วย)')}).catch(function(e){auMsg(auErr(e))});return}
-  if(p.length<6)return auMsg('รหัสผ่านต้องมีอย่างน้อย 6 ตัว');
-  var dn=$('auName').value.trim();
-  if(kind==='up'&&!dn)return auMsg('กรอกชื่อ Discord ก่อนสมัครสมาชิก');
-  auMsg('');$('auIn').disabled=$('auUp').disabled=true;
-  var go=kind==='up'?a.auth.createUserWithEmailAndPassword(m,p).then(function(c){var now=Date.now();return firebase.firestore().doc('members/'+c.user.uid).set({discord:dn.slice(0,60),email:m.slice(0,120),created:now,updated:now}).catch(function(){})}):a.auth.signInWithEmailAndPassword(m,p);
-  go.then(function(){location.reload()}).catch(function(e){auMsg(auErr(e));$('auIn').disabled=$('auUp').disabled=false})}
-$('authForm').addEventListener('submit',function(e){e.preventDefault();auRun('in')});
-$('auUp').addEventListener('click',function(){auRun('up')});
-$('auReset').addEventListener('click',function(){auRun('reset')});
-$('acOut').addEventListener('click',doSignOut);
 
 /* ---------- staff roster ---------- */
 var staff=[],staffPriv={},members=[],myMember=null;
@@ -1757,28 +1942,38 @@ function renderStaffAdmin(){
   var ae=document.activeElement;
   if(ae&&(box.contains(ae)||mb.contains(ae))&&/^(INPUT|SELECT)$/.test(ae.tagName))return;
   mb.replaceChildren();box.replaceChildren();
-  mb.append(h('h3',{text:'สมาชิกที่ลงทะเบียน ('+members.length+')',style:'margin:0 0 6px'}));
-  if(!members.length)mb.append(h('p',{class:'note',text:'ยังไม่มีใครลงทะเบียน คนที่กดปุ่ม "ลงทะเบียน" มุมขวาบนของเว็บจะขึ้นที่นี่'}));
-  members.forEach(function(m){mb.append(memberRow(m))});
-  var mids={};members.forEach(function(m){mids[m.id]=1});
-  var manual=staff.filter(function(x){return !mids[x.id]});
-  if(!manual.length)return;
-  box.append(h('h3',{text:'ทีมงานที่เพิ่มเอง ('+manual.length+')',style:'margin:0 0 6px'}));
-  manual.forEach(function(x){
+  /* แท็บ สมาชิก */
+  var q=(($('memQ')&&$('memQ').value)||'').trim().toLowerCase();
+  var shown=members.filter(function(m){return !q||String(m.discord||'').toLowerCase().indexOf(q)>=0||String(m.email||'').toLowerCase().indexOf(q)>=0});
+  mb.append(h('h3',{text:'สมาชิกที่เข้าสู่ระบบ ('+members.length+')',style:'margin:0 0 6px'}));
+  if(!members.length)mb.append(h('p',{class:'note',text:'ยังไม่มีใครเข้าสู่ระบบ คนที่กดปุ่ม "เข้าสู่ระบบ" มุมขวาบนของเว็บจะขึ้นที่นี่'}));
+  else if(!shown.length)mb.append(h('p',{class:'note',text:'ไม่พบสมาชิกที่ค้นหา'}));
+  shown.forEach(function(m){mb.append(memberRow(m))});
+  /* แท็บ ทีมงาน: ชื่อ + ยศ ของทีมงานทุกคน */
+  box.append(h('h3',{text:'รายชื่อทีมงาน ('+staff.length+')',style:'margin:0 0 6px'}));
+  if(!staff.length){box.append(h('p',{class:'note',text:'ยังไม่มีทีมงาน เพิ่มชื่อด้านบน หรือแต่งตั้งจากแท็บ สมาชิก'}));return}
+  var order={};roles.forEach(function(r,i){order[r.code]=i});
+  staff.slice().sort(function(a,b){return (order[a.role]==null?99:order[a.role])-(order[b.role]==null?99:order[b.role])}).forEach(function(x){
+    var locked=rankOf(x.role)<=myRank&&!isOwner;
+    var mem=members.find(function(m){return m.id===x.id});
     var nm=h('input',{type:'text',maxlength:60,value:x.name||'','aria-label':'ชื่อ Discord'});
     nm.addEventListener('blur',function(){
       var v=nm.value.trim();if(!v||v===x.name)return;
       db.doc('staff/'+x.id).set(Object.assign(staffData(x),{name:v})).then(function(){toast('บันทึกชื่อแล้ว')}).catch(function(){toast('บันทึกไม่สำเร็จ')})});
-    var em=h('input',{type:'text',maxlength:120,value:(staffPriv[x.id]&&staffPriv[x.id].email)||'',placeholder:'อีเมล (เห็นเฉพาะแอดมิน)','aria-label':'อีเมล',inputmode:'email'});
-    em.addEventListener('blur',function(){
-      var v=em.value.trim(),old=(staffPriv[x.id]&&staffPriv[x.id].email)||'';if(v===old)return;
-      if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast('อีเมลไม่ถูกต้อง');em.value=old;return}
-      var pr=v?db.doc('staffpriv/'+x.id).set({email:v}):db.doc('staffpriv/'+x.id).delete();
-      pr.then(function(){toast('บันทึกอีเมลแล้ว')}).catch(function(){toast('บันทึกไม่สำเร็จ')})});
+    var em;
+    if(mem)em=h('span',{class:'note',style:'align-self:center;overflow-wrap:anywhere',text:(mem.email||'ไม่มีอีเมล')+' · บัญชี Discord'});
+    else{
+      em=h('input',{type:'text',maxlength:120,value:(staffPriv[x.id]&&staffPriv[x.id].email)||'',placeholder:'อีเมล (เห็นเฉพาะแอดมิน)','aria-label':'อีเมล',inputmode:'email'});
+      em.addEventListener('blur',function(){
+        var v=em.value.trim(),old=(staffPriv[x.id]&&staffPriv[x.id].email)||'';if(v===old)return;
+        if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast('อีเมลไม่ถูกต้อง');em.value=old;return}
+        var pr=v?db.doc('staffpriv/'+x.id).set({email:v}):db.doc('staffpriv/'+x.id).delete();
+        pr.then(function(){toast('บันทึกอีเมลแล้ว')}).catch(function(){toast('บันทึกไม่สำเร็จ')})})}
     var rs=roleSelect(x.role,'ยศของ '+(x.name||''));
     rs.addEventListener('change',function(){
       db.doc('staff/'+x.id).set(Object.assign(staffData(x),{role:rs.value})).then(function(){toast('เปลี่ยนยศแล้ว')}).catch(function(){toast('เปลี่ยนยศไม่สำเร็จ')})});
-    var del=armBtn('ลบ','กดอีกครั้งเพื่อลบ',async function(){await db.doc('staff/'+x.id).delete();try{await db.doc('staffpriv/'+x.id).delete()}catch(e){}toast('ลบออกจากรายชื่อแล้ว')});
+    var del=armBtn(mem?'ถอนสิทธิ์':'ลบ','กดอีกครั้งเพื่อยืนยัน',async function(){await db.doc('staff/'+x.id).delete();try{await db.doc('staffpriv/'+x.id).delete()}catch(e){}toast(mem?'ถอนสิทธิ์แล้ว กลับเป็นสมาชิก MEMBER':'ลบออกจากรายชื่อแล้ว')});
+    if(locked){nm.disabled=true;rs.disabled=true;if(em.tagName==='INPUT')em.disabled=true;del.disabled=true}
     box.append(h('div',{class:'srow2'},nm,em,rs,del))})}
 async function addStaff(){
   var name=$('sfName').value.trim(),email=$('sfEmail').value.trim(),role=$('sfRole').value;
@@ -1790,6 +1985,7 @@ async function addStaff(){
     $('sfName').value='';$('sfEmail').value='';blurRules();renderStaffAdmin();toast('เพิ่มทีมงานแล้ว')}
   catch(e){toast('เพิ่มไม่สำเร็จ')}}
 $('sfAdd').addEventListener('click',addStaff);
+$('memQ').addEventListener('input',renderStaffAdmin);
 $('sfName').addEventListener('keydown',function(e){if(e.key==='Enter')addStaff()});
 
 /* ---------- roles ---------- */
@@ -1816,18 +2012,14 @@ function renderRoleGrid(){
         h('span',{class:'rt2'},h('b',{text:r.code}),' ',r.name,r.desc?h('small',{text:r.desc}):null,r.open?null:h('small',{text:'ไม่เปิดรับสมัคร'})))))})}
 function renderRolesEditor(){
   var box=$('rolesEditor');
-  box.hidden=!(can('roles')&&db);
+  box.hidden=!(can('a:roles')&&db);
   if(box.hidden)return;
   if(box.contains(document.activeElement))return;
   if(!rolesDirty||!rolesDraft)rolesDraft=clone(roles);
   box.replaceChildren(
     h('h3',{text:'แก้ไขตำแหน่งทีมงาน'}),
     h('p',{class:'note',text:'ชื่อ สี คำอธิบาย และเปิด/ปิดรับสมัครของแต่ละตำแหน่ง ตำแหน่งที่ปิดรับจะกดเลือกไม่ได้ในใบสมัคร'}));
-  var cl=h('div',{class:'rmeta'},h('b',{text:'สิทธิ์ที่สร้างเอง'}));
-  customPerms.forEach(function(p,i){cl.append(h('span',{class:'chip',text:p.label}),h('button',{type:'button',class:'btn sm danger',text:'ลบ',onclick:function(){blurRules();customPerms.splice(i,1);rebuildPerms();rolesDirty=true;renderRolesEditor()}}))});
-  var ni=h('input',{type:'text',maxlength:40,placeholder:'ชื่อสิทธิ์ใหม่ เช่น จัดอีเวนต์','aria-label':'ชื่อสิทธิ์ใหม่'});
-  cl.append(ni,h('button',{type:'button',class:'btn sm',text:'+ เพิ่มสิทธิ์',onclick:function(){var v=ni.value.trim();if(!v)return;blurRules();customPerms.push({key:'x'+uid5(),label:v.slice(0,40)});rebuildPerms();rolesDirty=true;renderRolesEditor()}}));
-  box.append(cl);
+  box.append(h('p',{class:'note',style:'margin:-4px 0 12px',text:isTop2()?'ตั้งสิทธิ์ว่าแต่ละยศแก้หน้าไหน หรือเห็นแท็บหลังบ้านไหนได้ ที่แท็บ "สิทธิ์"':'สิทธิ์ของแต่ละยศ ตั้งได้เฉพาะเจ้าของเว็บ ยศสูงสุด และรองสูงสุด'}));
   rolesDraft.forEach(function(r,i){
     var lk=!isOwner&&i<=myRank;r.perms=r.perms||{};
     var col=h('input',{type:'color',value:safeColor(r.color),'aria-label':'สี'});
@@ -1842,14 +2034,9 @@ function renderRolesEditor(){
     ds.addEventListener('input',function(){r.desc=ds.value;rolesDirty=true});
     op.addEventListener('change',function(){r.open=op.checked;rolesDirty=true});
     if(lk)[col,code,nm,ds,op,del].forEach(function(x){x.disabled=true});
-    var cnt=function(){return PERMS.filter(function(p){return r.perms[p[0]]}).length};
-    var sm=h('summary',{text:'สิทธิ์ของยศนี้ ('+cnt()+')'}),grid=h('div',{class:'permgrid'});
-    PERMS.forEach(function(p){var c=h('input',{type:'checkbox'});c.checked=!!r.perms[p[0]];c.disabled=lk||!can(p[0])||(p[0]==='coins'&&r.code!=='AD'&&r.code!=='CEO');
-      c.addEventListener('change',function(){r.perms[p[0]]=c.checked;rolesDirty=true;sm.textContent='สิทธิ์ของยศนี้ ('+cnt()+')'});
-      grid.append(h('label',{class:'mini'},c,' '+p[1]))});
     var mv=function(d){return h('button',{type:'button',class:'btn sm',text:d<0?'▲':'▼','aria-label':d<0?'เลื่อนขึ้น':'เลื่อนลง',onclick:function(){moveRole(i,d)}})};
     box.append(h('div',{class:'erow role'+(lk?' locked':'')},col,code,nm,ds,h('label',{class:'mini'},op,'เปิดรับ'),del),
-      h('div',{class:'rmeta'},mv(-1),mv(1),h('span',{class:'note',text:'ลำดับที่ '+(i+1)+(i===0?' · สูงสุด':'')+(lk?' · สูงกว่าหรือเท่ากับคุณ แก้ไม่ได้':'')}),h('details',{},sm,grid)))});
+      h('div',{class:'rmeta'},mv(-1),mv(1),h('span',{class:'note',text:'ลำดับที่ '+(i+1)+(i===0?' · สูงสุด':'')+(lk?' · สูงกว่าหรือเท่ากับคุณ แก้ไม่ได้':'')})))});
   box.append(h('div',{class:'ebar'},
     h('button',{type:'button',class:'btn',text:'+ เพิ่มตำแหน่ง',onclick:function(){rolesDraft.push({code:'NEW',name:'ตำแหน่งใหม่',desc:'',color:'#FF2D55',open:true});rolesDirty=true;renderRolesEditor()}}),
     h('button',{type:'button',class:'btn pri',text:'บันทึกตำแหน่ง',onclick:saveRoles}),
@@ -1865,13 +2052,51 @@ async function saveRoles(){
     var r=rolesDraft[i],code=(r.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),name=(r.name||'').trim();
     if(!code||!name){toast('ทุกตำแหน่งต้องมีรหัสและชื่อ');return}
     if(seen[code]){toast('รหัสตำแหน่ง '+code+' ซ้ำกัน');return}
-    seen[code]=1;var pm={};PERMS.forEach(function(p){if(r.perms&&r.perms[p[0]]&&(p[0]!=='coins'||code==='AD'||code==='CEO'))pm[p[0]]=true});
+    seen[code]=1;var pm=clone(r.perms||{});
     list.push({code:code,name:name.slice(0,40),desc:(r.desc||'').trim().slice(0,120),color:safeColor(r.color),open:!!r.open,perms:pm});pmap[code]=Object.assign({rank:i},pm)}
   if(!list.length){toast('ต้องมีอย่างน้อย 1 ตำแหน่ง');return}
   if(!isOwner)for(var k=0;k<=myRank;k++)if(!list[k]||list[k].code!==roles[k].code){toast('แก้หรือย้ายยศที่สูงกว่าหรือเท่ากับคุณไม่ได้');return}
-  try{await db.doc('site/roles').set({list:list,perms:pmap,customPerms:customPerms});rolesDirty=false;toast('บันทึกตำแหน่งแล้ว')}
+  try{await db.doc('site/roles').set({list:list,perms:pmap,customPerms:customPerms});
+    if(isTop2()&&permDoc){var np={};list.forEach(function(r,i){np[r.code]=Object.assign({},permDoc[r.code]||legacyPerms(r,i),{rank:i})});await db.doc('site/perms').set({roles:np,updated:Date.now()})}rolesDirty=false;toast('บันทึกตำแหน่งแล้ว')}
   catch(e){toast('บันทึกไม่สำเร็จ')}
 }
+/* ---------- ตารางสิทธิ์ (เฉพาะเจ้าของเว็บ / ยศสูงสุด / รองสูงสุด) ---------- */
+var permDraft=null,permDirty=false;
+function canEditCol(i){return isOwner||myRank===0||(myRank===1&&i>1)}
+function renderPermMatrix(){
+  var box=$('pane-perms');if(!box||box.hidden&&adminTab!=='perms')return;
+  if(!isTop2()){box.replaceChildren(h('div',{class:'empty'},h('b',{text:'เฉพาะเจ้าของเว็บ ยศสูงสุด และรองสูงสุด'}),'ยศของคุณตั้งค่าสิทธิ์ไม่ได้'));return}
+  if(!permDirty||!permDraft){permDraft={};roles.forEach(function(r){permDraft[r.code]=Object.assign({},permsOfRole(r.code))})}
+  var tbl=h('table',{class:'ptable'}),thr=h('tr',null,h('th',{class:'pl',text:'สิทธิ์'}));
+  roles.forEach(function(r,i){thr.append(h('th',{style:'--c:'+safeColor(r.color),title:r.name},h('span',{class:'dot'}),h('b',{text:r.code}),h('small',{text:i===0?'สูงสุด':i===1?'รองสูงสุด':'ลำดับ '+(i+1)})))});
+  tbl.append(h('thead',null,thr));
+  var tb=h('tbody');
+  function group(t,d,list){
+    tb.append(h('tr',{class:'pg'},h('td',{colspan:String(roles.length+1)},h('b',{text:t}),h('small',{text:d}))));
+    list.forEach(function(p){
+      var tr=h('tr',null,h('td',{class:'pl',text:p[1]}));
+      roles.forEach(function(r,i){
+        var c=h('input',{type:'checkbox','aria-label':(p[0].charAt(0)==='a'?'หลังบ้าน ':'แก้ไข ')+p[1]+' · '+r.code});c.checked=!!(permDraft[r.code]&&permDraft[r.code][p[0]]);
+        c.disabled=!canEditCol(i);
+        c.addEventListener('change',function(){permDraft[r.code]=permDraft[r.code]||{};permDraft[r.code][p[0]]=c.checked;permDirty=true;bar.hidden=false});
+        tr.append(h('td',{class:'pc'},c))});
+      tb.append(tr)})}
+  group('แก้ไขหน้าเว็บ','ไม่ติ๊ก = เปิดโหมดแก้ไขแล้วจะไม่เห็นส่วนแก้ของหน้านั้น',PAGE_PERMS);
+  group('หลังบ้าน','ไม่ติ๊ก = มองไม่เห็นแท็บนั้นเลย',ADMIN_PERMS);
+  tbl.append(tb);
+  var bar=h('div',{class:'ebar',hidden:!permDirty},
+    h('button',{type:'button',class:'btn pri',text:'บันทึกสิทธิ์',onclick:savePerms}),
+    h('button',{type:'button',class:'btn',text:'ยกเลิกการแก้',onclick:function(){permDirty=false;renderPermMatrix()}}));
+  box.replaceChildren(
+    h('p',{class:'note',style:'margin:0 0 6px',text:'ติ๊กว่าแต่ละยศแก้ไขหน้าไหน และเห็นแท็บหลังบ้านไหนได้ เจ้าของเว็บมีสิทธิ์ทุกอย่างเสมอ'}),
+    h('p',{class:'note',style:'margin:0 0 14px',text:isOwner||myRank===0?'คุณแก้สิทธิ์ได้ทุกยศ':'รองสูงสุดแก้สิทธิ์ได้เฉพาะยศที่ต่ำกว่าตัวเอง'}),
+    h('div',{class:'pwrap'},tbl),bar)}
+async function savePerms(){
+  if(!isTop2()){toast('ไม่มีสิทธิ์');return}
+  var np={};
+  roles.forEach(function(r,i){var o={rank:i};var src=canEditCol(i)?(permDraft[r.code]||{}):permsOfRole(r.code);ALL_PERMS.forEach(function(p){if(src[p[0]])o[p[0]]=true});np[r.code]=o});
+  try{await db.doc('site/perms').set({roles:np,updated:Date.now(),by:uid});permDirty=false;toast('บันทึกสิทธิ์แล้ว')}
+  catch(e){toast('บันทึกไม่สำเร็จ')}}
 function onRoles(s){
   if(s.exists){var o=s.data();if(o&&Array.isArray(o.list)&&o.list.length)roles=o.list.filter(function(r){return r&&r.code&&r.name})}
   renderRoleGrid();renderHomeRoles();renderStaffPub();fillStaffRoles();renderRolesEditor();fillRoleSel();renderApps();
@@ -2027,7 +2252,7 @@ function renderHeroAct(){
   var box=$('heroAct');if(!box)return;box.replaceChildren();
   var u=safeUrl(settings.discordUrl);
   if(u)box.append(h('a',{class:'btn pri big',href:u,target:'_blank',rel:'noopener noreferrer'},ic('discord',20),'เข้าร่วมดิสคอร์ด'));
-  else if(can('settings'))box.append(h('a',{class:'btn',href:'#admin',onclick:function(){adminTab='settings'}},ic('admin',18),'ตั้งลิงก์ดิสคอร์ดที่หลังบ้าน'));
+  else if(can('a:settings'))box.append(h('a',{class:'btn',href:'#admin',onclick:function(){adminTab='settings'}},ic('admin',18),'ตั้งลิงก์ดิสคอร์ดที่หลังบ้าน'));
   box.append(h('a',{class:'btn'+(u?'':' pri big'),href:'#apply'},ic('apply',20),'สมัครทีมงาน'))}
 function onSettings(s){
   if(s.exists){
@@ -2054,7 +2279,7 @@ function renderApplyState(){
 
 /* ---------- admin (back office) ---------- */
 var apps=[],reviews={},notes={},adminTab='overview',appFilter='all',appQuery='',appRole='',appsStale=false,postEdit=null;
-var ADM_TABS=[['overview','ภาพรวม'],['apps','ใบสมัคร'],['staff','ทีมงาน'],['schedule','ตารางนัด'],['posts','ประกาศ'],['roles','ตำแหน่ง'],['settings','ตั้งค่า'],['coins','โค้ดเหรียญ']];
+var ADM_TABS=[['overview','ภาพรวม'],['apps','ใบสมัคร'],['staff','ทีมงาน'],['members','สมาชิก'],['schedule','ตารางนัด'],['posts','ประกาศ'],['roles','ตำแหน่ง'],['perms','สิทธิ์'],['settings','ตั้งค่า'],['coins','โค้ดเหรียญ']];
 var FILTERS=[['all','ทั้งหมด'],['new','รอพิจารณา'],['booked','นัดแล้ว'],['pass','ผ่าน'],['fail','ไม่ผ่าน']];
 function appStatus(a){return (reviews[a.id]&&reviews[a.id].status)||'new'}
 var adminGot=false;
@@ -2092,12 +2317,14 @@ function buildAdmin(){
   fillRoleSel();
   $('appList').addEventListener('focusout',function(){setTimeout(function(){if(appsStale&&!$('appList').contains(document.activeElement))renderApps()},150)})}
 function showAdminTab(t){
-  if(!tabOk(t))t='overview';
+  if(!tabOk(t)){var f=ADM_TABS.find(function(x){return tabOk(x[0])});t=f?f[0]:'overview'}
   adminTab=t;
   document.querySelectorAll('.admtab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===t))});
   document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t});
   if(t==='roles')renderRolesEditor();
+  if(t==='perms')renderPermMatrix();
   if(t==='staff'){fillStaffRoles();renderStaffAdmin()}
+  if(t==='members')renderStaffAdmin();
   if(t==='settings')renderAdminSettings(true);
   if(t==='posts')renderPostList();
   if(t==='schedule')renderAdminSchedule();
@@ -2291,19 +2518,49 @@ async function saveSettings(){
 /* ---------- coins ---------- */
 var coins=0,codes=[],mintSub=false,coinsOk=true,FV=function(){return firebase.firestore.FieldValue};
 function myRoleCode(){var s=uid?staffById(uid):null;return s?s.role:''}
-function canMint(){return isOwner||myRank<=1}
+function canMint(){return can('a:coins')}
 function iconEl(v,s){v=(v||'').trim();if(/^https:\/\/[^\s"'<>]+$/i.test(v)){var im=document.createElement('img');im.src=v;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.style.cssText='width:'+(s||36)+'px;height:'+(s||36)+'px;object-fit:contain;vertical-align:middle';return im}return document.createTextNode(v||'★')}
 function iconClean(v){v=(v||'').trim();return /^https:\/\//i.test(v)?v.slice(0,300):v.slice(0,4)}
-function renderCodes(){var l=$('mintList');if(!l)return;l.replaceChildren();codes.forEach(function(c){l.append(h('div',{class:'note',text:c.id+' · '+c.amount+' เหรียญ · '+(c.email||'ใครก็ใช้ได้')+' · '+(c.used?'ใช้แล้ว':'ยังไม่ใช้')}))})}
-function updCoinPill(){var a=$('acctCoins');if(a){a.hidden=!(db&&uid&&myMember&&coinsOk);a.textContent='🪙 '+coins.toLocaleString('th-TH')}var r=$('acctCoinRow');if(r)r.textContent=coins.toLocaleString('th-TH')+' เหรียญ'}
-function renderCoins(){updCoinPill();if(!$('coinBox'))return;$('coinBal').textContent=coins.toLocaleString('th-TH');$('coinBox').hidden=!(db&&uid&&coinsOk);$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());renderCodes()}
-function startMint(){if(mintSub||!db||!uid||!canMint())return;mintSub=true;db.collection('coincodes').orderBy('created','desc').limit(20).onSnapshot(function(s){codes=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});renderCodes()},function(e){if(e&&e.code==='permission-denied'){coinsOk=false;renderCoins()}else mintSub=false})}
+var mintLogs=[],mintState='';
+function renderCodes(){var l=$('mintList');if(!l)return;l.replaceChildren();
+  var head=h('div',{class:'mlhead'},h('h3',{text:'ประวัติการสร้างโค้ด',style:'margin:0'}),h('button',{type:'button',class:'btn sm',text:'รีเฟรช',onclick:function(){mintSub=false;startMint()}}));
+  l.append(head,h('p',{class:'note',style:'margin:4px 0 10px',text:'บันทึกโดยเซิร์ฟเวอร์ทุกครั้งที่มีคนสร้างโค้ด ชื่อ Discord และอีเมลของคนสร้างมาจากบัญชี Discord ที่ใช้เข้าสู่ระบบ แก้ไขหรือลบไม่ได้'}));
+  if(mintState){l.append(h('p',{class:'note',text:mintState}));return}
+  if(!mintLogs.length){l.append(h('p',{class:'note',text:'ยังไม่มีการสร้างโค้ด'}));return}
+  mintLogs.forEach(function(c){
+    var t=c.at?new Date(c.at).toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+    l.append(h('div',{class:'mlrow'},
+      h('div',{class:'c'},h('code',{text:c.code}),h('b',{text:fmtN(c.amount)+' เหรียญ'}),h('span',{class:'chip',style:c.used?'color:var(--muted)':'color:var(--ok)',text:c.used?'ใช้แล้ว':'ยังไม่ใช้'})),
+      h('small',{text:'สร้างโดย '+(c.byName||'-')+' ('+(c.byEmail||'ไม่มีอีเมล')+') · '+t}),
+      h('small',{text:'ผู้รับ: '+(c.forEmail||'ใครก็ใช้ได้')+(c.used&&c.usedAt?' · ใช้เมื่อ '+new Date(c.usedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+' · อ้างอิง '+c.id})))})}
+function updCoinPill(){var a=$('acctCoins');if(a){a.hidden=!(db&&uid&&coinsOk);a.textContent='🪙 '+coins.toLocaleString('th-TH')}var r=$('acctCoinRow');if(r)r.textContent=coins.toLocaleString('th-TH')+' เหรียญ'}
+function renderCoins(){updCoinPill();if(!$('coinBox'))return;$('coinBal').textContent=coins.toLocaleString('th-TH');$('coinBox').hidden=!(db&&uid&&coinsOk);$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());renderCodes();if(menuOpen)renderMenu();if(pfVisible())renderProfile()}
+async function startMint(){if(mintSub||!db||!uid||!canMint())return;mintSub=true;
+  if(!SERVER()){mintState='ต้องตั้งค่า Worker ก่อนจึงจะสร้างและดูโค้ดได้';renderCodes();return}
+  mintState='กำลังโหลด...';renderCodes();
+  try{var d=await workerCall('/mintlog',{});if(d.ok){mintLogs=d.logs||[];mintState=''}else mintState=d.error==='no_permission'?'บัญชีนี้ไม่มีสิทธิ์ดูโค้ด':'โหลดประวัติไม่สำเร็จ'}
+  catch(e){mintState='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้';mintSub=false}
+  renderCodes()}
 function genCode(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(8),s='';crypto.getRandomValues(b);b.forEach(function(x){s+=A[x%A.length]});return 'LA-'+s.slice(0,4)+'-'+s.slice(4)}
 function updCost(){var c=curCrate();if(c)$('openBtn').textContent='เปิดกล่อง'+((+c.cost||0)>0?' · '+(c.cost*mult)+' เหรียญ':'')}
-$('redeemBtn').addEventListener('click',async function(){
-  var code=$('redeemIn').value.trim().toUpperCase();
+function SERVER(){return !!window.LA_DISCORD_READY}
+async function workerCall(path,body){
+  var u=authUser();if(!u)return {ok:false,error:'not_signed_in'};
+  body.idToken=await u.getIdToken();
+  var r=await fetch(String(window.LA_DISCORD.worker).replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  var d={};try{d=await r.json()}catch(e){}
+  return d||{}}
+async function redeemCode(inp,btn){
+  var code=inp.value.trim().toUpperCase();
   if(!uid){openAcct();return}if(!code){toast('กรอกโค้ดก่อน');return}
-  var ref=db.doc('coincodes/'+code),btn=$('redeemBtn');btn.disabled=true;
+  if(!/^[A-Z0-9-]{4,20}$/.test(code)){toast('ไม่พบโค้ดนี้');return}
+  if(SERVER()){btn.disabled=true;
+    try{var d=await workerCall('/redeem',{code:code});
+      if(d.ok){inp.value='';toast('ได้รับ '+fmtN(d.amount)+' เหรียญ · อ้างอิง '+d.ref)}
+      else toast(({no_code:'ไม่พบโค้ดนี้',used:'โค้ดนี้ถูกใช้แล้ว',wrong_email:'โค้ดนี้เป็นของอีเมลอื่น',not_signed_in:'เข้าสู่ระบบใหม่อีกครั้ง',busy:'ระบบไม่ว่าง ลองใหม่อีกครั้ง'})[d.error]||'ใช้โค้ดไม่สำเร็จ ลองใหม่อีกครั้ง')}
+    catch(e){toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง')}
+    finally{btn.disabled=false}return}
+  var ref=db.doc('coincodes/'+code);btn.disabled=true;
   try{
     var sn=await ref.get();if(!sn.exists){toast('ไม่พบโค้ดนี้');return}
     var d=sn.data();if(d.used){toast('โค้ดนี้ถูกใช้แล้ว');return}
@@ -2311,20 +2568,95 @@ $('redeemBtn').addEventListener('click',async function(){
     var amt=+d.amount||0;
     var b=db.batch();b.update(ref,{used:true,usedBy:uid,usedAt:Date.now()});
     b.set(db.doc('wallets/'+uid),{coins:FV().increment(amt),updated:Date.now(),lastCode:code},{merge:true});
-    await b.commit();$('redeemIn').value='';toast('ได้รับ '+amt+' เหรียญ')}
+    await b.commit();inp.value='';toast('ได้รับ '+fmtN(amt)+' เหรียญ');
+    addLog({type:'code',code:code,amount:amt})}
   catch(e){
     if(e&&e.code==='permission-denied')toast('ใช้โค้ดไม่ได้ โค้ดอาจไม่ใช่ของอีเมลนี้ หรือกฎ Firestore ยังไม่รองรับระบบเหรียญ');
     else toast('ใช้โค้ดไม่สำเร็จ ลองใหม่อีกครั้ง')}
-  finally{btn.disabled=false}});
+  finally{btn.disabled=false}}
+$('redeemBtn').addEventListener('click',function(){redeemCode($('redeemIn'),this)});
+$('pfRedeem').addEventListener('click',function(){redeemCode($('pfCode'),this)});
+$('pfCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeemCode(this,$('pfRedeem'))}});
+
+/* ---------- ประวัติ (หลักฐาน) : wallets/{uid}/logs ---------- */
+var logs=[],logsLoaded=false,logsOk=true,pfSub='wallet',histFilter='all';
+function addLog(o){
+  if(!db||!uid)return Promise.resolve();
+  o.at=firebase.firestore.FieldValue.serverTimestamp();o.uid=uid;
+  return db.collection('wallets').doc(uid).collection('logs').add(o).catch(function(){toast('บันทึกประวัติไม่สำเร็จ (ต้องเพิ่มกฎ Firestore สำหรับประวัติ)')})}
+function onLogs(snap){logsLoaded=true;logsOk=true;logs=snap.docs.map(function(d){var o=d.data({serverTimestamps:'estimate'})||{};o.id=d.id;return o});if(pfVisible())renderProfile()}
+function logTime(l){var t=l.at&&l.at.toDate?l.at.toDate():null;return t?t.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'กำลังบันทึก...'}
+function dateTH(ms){return ms?new Date(ms).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'-'}
+function walletItems(){
+  var m={},out=[];
+  logs.forEach(function(l){if(l.type!=='crate'||!Array.isArray(l.items))return;
+    l.items.forEach(function(it){var k=(it.n||'')+'|'+(it.tier||'');
+      if(!m[k]){m[k]={n:it.n||'-',icon:it.icon||'',tier:it.tier||'',color:it.color||'#8F98C4',crate:l.crate||'',count:0,first:l.at};out.push(m[k])}
+      m[k].count++;m[k].first=l.at})});
+  return out}
+function pfStat(label,val,desc,icon,color){var i=h('span',{class:'i'});i.append(ic(icon,16));return h('div',{class:'pfstat',style:'--sc:'+color},h('div',{class:'h'},i,label),h('div',{class:'v',text:val}),h('div',{class:'d',text:desc}))}
+function logRow(l){
+  if(l.type==='code'){
+    return h('div',{class:'pfrow',style:'--kc:var(--yellow)'},h('span',{class:'k','aria-hidden':'true',text:'🪙'}),
+      h('div',{class:'t'},h('b',{text:'กรอกโค้ด '+(l.code||'')}),h('small',{text:logMeta(l)})),
+      h('span',{class:'amt plus',text:'+'+fmtN(l.amount)}))}
+  var its=h('div',{class:'its'});
+  (l.items||[]).forEach(function(it){its.append(h('span',{class:'gi',style:'--c:'+safeColor(it.color,'#8F98C4')},h('span',{class:'dot'}),it.icon&&!/^https:/i.test(it.icon)?it.icon+' ':'',(it.n||'-')+(it.tier?' · '+it.tier:'')))});
+  return h('div',{class:'pfrow',style:'--kc:var(--pink)'},h('span',{class:'k','aria-hidden':'true',text:'🎁'}),
+    h('div',{class:'t'},h('b',{text:'ซื้อกล่อง '+(l.crate||'')+' x'+(l.mult||1)}),h('small',{text:logMeta(l)})),
+    h('span',{class:'amt minus',text:'-'+fmtN(l.cost)}),its)}
+function logMeta(l){return logTime(l)+' · อ้างอิง '+l.id+(l.after!=null?' · คงเหลือ '+fmtN(l.after):'')+(l.v==='server'?' · ✓ ยืนยันโดยเซิร์ฟเวอร์':'')}
+function emptyBox(t,d){return h('div',{class:'empty',style:'padding:24px 4px'},h('b',{text:t}),d)}
+function renderProfile(){
+  var body=$('pfBody'),em=$('pfEmpty');if(!body)return;
+  var sub=pfSub;if(sub.indexOf('history')===0){if(sub==='history-code')histFilter='code';else if(sub==='history-crate')histFilter='crate';sub='history'}
+  if(['topup','wallet','history'].indexOf(sub)<0)sub='wallet';
+  document.querySelectorAll('#pfNav a').forEach(function(a){a.setAttribute('aria-selected',String(a.dataset.pf===sub))});
+  if(!uid||!db){body.hidden=true;em.hidden=false;$('pfTitle').textContent='โปรไฟล์';
+    em.replaceChildren(h('b',{text:'เข้าสู่ระบบก่อนดูโปรไฟล์'}),'เข้าสู่ระบบด้วย Discord เพื่อดูเหรียญ กระเป๋ายศ และประวัติของคุณ ',h('div',{style:'margin-top:14px'},h('button',{type:'button',class:'btn dcbtn',style:'width:auto;display:inline-flex',text:'เข้าสู่ระบบด้วย Discord',onclick:function(){openAcct()}})));return}
+  em.hidden=true;body.hidden=false;$('pfTitle').textContent=myName();
+  var st=myStatus(),u=authUser();
+  var since=(myMember&&myMember.created)||(u&&u.metadata&&Date.parse(u.metadata.creationTime))||0;
+  var me=$('pfMe');me.replaceChildren(
+    h('div',{class:'top'},avImg(),h('div',{class:'nm'},h('small',{text:'บัญชีผู้ใช้'}),h('b',{text:myName()}),myMember&&myMember.discord?h('span',{text:'@'+myMember.discord}):null,authEmail()?h('span',{text:authEmail()}):null)),
+    h('div',{class:'chips'},h('span',{class:'chip c1',text:st.label}),coinsOk?h('span',{class:'chip c2',text:'🪙 '+fmtN(coins)+' เหรียญ'}):null),
+    h('div',{class:'note',text:'สมาชิกตั้งแต่ '+dateTH(since)}),
+    h('div',{class:'acts'},h('a',{class:'btn pri',href:'#profile/topup',text:'เติมเงิน'}),h('button',{type:'button',class:'btn',text:'ออกจากระบบ',onclick:doSignOut})));
+  var topup=0,nCode=0,spent=0,opened=0;
+  logs.forEach(function(l){if(l.type==='code'){topup+=+l.amount||0;nCode++}else if(l.type==='crate'){spent+=+l.cost||0;opened+=+l.mult||1}});
+  var wi=walletItems(),total=0;wi.forEach(function(x){total+=x.count});
+  $('pfStats').replaceChildren(
+    pfStat('สมาชิกตั้งแต่',dateTH(since),'วันเริ่มต้นของบัญชีนี้','wallet','var(--purple)'),
+    pfStat('เหรียญคงเหลือ',coinsOk?fmtN(coins):'-','ใช้เปิดกล่องสุ่ม','coin','var(--yellow)'),
+    pfStat('เติมสะสม',fmtN(topup),nCode+' โค้ด','coin','var(--cyan)'),
+    pfStat('เปิดกล่องแล้ว',fmtN(opened),'ครั้ง','box','var(--pink)'),
+    pfStat('ใช้เหรียญไป',fmtN(spent),'จากการซื้อกล่องสุ่ม','history','var(--accent)'),
+    pfStat('ยศที่มี',fmtN(wi.length),'รวม '+fmtN(total)+' ชิ้น','wallet','var(--ok)'));
+  $('pfTopup').hidden=sub!=='topup';$('pfWallet').hidden=sub!=='wallet';$('pfHistory').hidden=sub!=='history';
+  var note=!logsOk?emptyBox('ยังดูประวัติไม่ได้','ทีมงานต้องเพิ่มกฎ Firestore สำหรับประวัติก่อน'):(!logsLoaded?emptyBox('กำลังโหลด...',''):null);
+  if(sub==='topup'){var tl=$('pfTopupList');tl.replaceChildren();if(note)tl.append(note);else{var cs=logs.filter(function(l){return l.type==='code'}).slice(0,10);if(!cs.length)tl.append(emptyBox('ยังไม่เคยเติมเหรียญ','กรอกโค้ดด้านบนเพื่อรับเหรียญ'));cs.forEach(function(l){tl.append(logRow(l))})}}
+  if(sub==='wallet'){var wl=$('pfWalletList');wl.replaceChildren();if(note)wl.append(note);else if(!wi.length)wl.append(emptyBox('กระเป๋ายังว่าง','ยศที่ได้จากการเปิดกล่องสุ่มจะมาอยู่ที่นี่'));
+    var tierRank={};crates.forEach(function(c){(c.tiers||[]).forEach(function(t,i){if(tierRank[t.name]==null||i>tierRank[t.name])tierRank[t.name]=i})});
+    wi.slice().sort(function(a,b){return (tierRank[b.tier]||0)-(tierRank[a.tier]||0)||b.count-a.count}).forEach(function(x){
+      var icn=h('div',{class:'ic'});icn.append(iconEl(x.icon,36));
+      wl.append(h('div',{class:'wcard',style:'--c:'+safeColor(x.color,'#8F98C4')},x.count>1?h('span',{class:'cnt',text:'x'+x.count}):null,icn,h('b',{text:x.n}),x.tier?h('span',{class:'tr',text:x.tier}):null,h('small',{text:'จากกล่อง '+(x.crate||'-')+' · ได้ครั้งแรก '+(x.first&&x.first.toDate?x.first.toDate().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'-')})))})}
+  if(sub==='history'){
+    document.querySelectorAll('#pfHistSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.h===histFilter))});
+    var hl=$('pfHistList');hl.replaceChildren();if(note)hl.append(note);else{var ls=logs.filter(function(l){return histFilter==='all'||l.type===histFilter});if(!ls.length)hl.append(emptyBox('ยังไม่มีประวัติ',histFilter==='crate'?'ประวัติจะขึ้นเมื่อคุณซื้อกล่องสุ่มด้วยเหรียญ':'ประวัติจะขึ้นเมื่อคุณกรอกโค้ดหรือซื้อกล่องสุ่ม'));ls.forEach(function(l){hl.append(logRow(l))})}}}
+$('pfHistSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;histFilter=b.dataset.h;renderProfile()});
+$('pfNav').addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 $('mintBtn').addEventListener('click',async function(){
-  var amt=Math.floor(+$('mintAmt').value),em=$('mintMail').value.trim().toLowerCase();
+  var amt=Math.floor(+$('mintAmt').value),em=$('mintMail').value.trim().toLowerCase(),btn=this;
   if(!(amt>0&&amt<=1000000)){toast('ใส่จำนวนเหรียญ 1–1,000,000');return}
   if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('อีเมลผู้รับไม่ถูกต้อง (หรือเว้นว่างไว้)');return}
   if(!canMint()){toast('เฉพาะยศสูงสุดและรองสูงสุดเท่านั้น');return}
-  var code=genCode();
-  try{await db.doc('coincodes/'+code).set({amount:amt,email:em,by:uid,byEmail:authEmail().toLowerCase(),created:Date.now(),used:false});
-    $('mintOut').textContent=code;$('mintOut').hidden=false;toast(em?'สร้างโค้ดแล้ว ส่งให้ '+em:'สร้างโค้ดแล้ว')}
-  catch(e){toast(e&&e.code==='permission-denied'?'สร้างไม่สำเร็จ ไม่มีสิทธิ์ หรือกฎ Firestore ยังไม่รองรับระบบเหรียญ':'สร้างไม่สำเร็จ เน็ตหลุด')}});
+  if(!SERVER()){toast('ต้องตั้งค่า Worker ก่อนจึงจะสร้างโค้ดได้');return}
+  btn.disabled=true;
+  try{var d=await workerCall('/mint',{amount:amt,email:em});
+    if(d.ok){$('mintOut').textContent=d.code;$('mintOut').hidden=false;$('mintAmt').value='';$('mintMail').value='';toast(em?'สร้างโค้ดแล้ว ใช้ได้เฉพาะ '+em:'สร้างโค้ดแล้ว');mintSub=false;startMint()}
+    else toast(({no_permission:'บัญชีนี้ไม่มีสิทธิ์สร้างโค้ด',bad_amount:'จำนวนเหรียญไม่ถูกต้อง',bad_email:'อีเมลผู้รับไม่ถูกต้อง',not_signed_in:'เข้าสู่ระบบใหม่อีกครั้ง'})[d.error]||'สร้างไม่สำเร็จ ลองใหม่อีกครั้ง')}
+  catch(e){toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง')}
+  finally{btn.disabled=false}});
 /* ---------- crates ---------- */
 var crates=[],curCrateId=null,mult=1,fast=false,opening=false,cratesLoaded=false;
 var draft=null,draftId=null,draftDirty=false;
@@ -2360,7 +2692,7 @@ function renderCrates(){
       c.tag?h('span',{class:'cp',text:c.tag}):null);
     b.querySelector('.cthumb').innerHTML=crateSvg(c.color).replace('<svg ','<svg width="34" height="34" ');
     tabs.append(b)});
-  if(can('crates')&&editMode&&db)tabs.append(h('button',{type:'button',class:'ctab add',text:'+ เพิ่มกล่อง',onclick:addCrate}));
+  if(can('e:crates')&&editMode&&db)tabs.append(h('button',{type:'button',class:'ctab add',text:'+ เพิ่มกล่อง',onclick:addCrate}));
   var c=curCrate(),empty=$('cempty');
   $('cpanel').hidden=!c;$('catalog').parentNode.querySelector('.sub').hidden=!c;
   empty.hidden=!!c;
@@ -2368,7 +2700,7 @@ function renderCrates(){
     empty.replaceChildren();
     if(!db)empty.append(h('b',{text:'ยังเปิดกล่องไม่ได้'}),'เปิดหน้านี้ผ่านลิงก์ที่ทีมงานแชร์ให้ แล้วเข้าสู่ระบบก่อน');
     else if(!cratesLoaded)empty.append(h('b',{text:'กำลังโหลดกล่อง'}),'รอสักครู่');
-    else if(canEdit)empty.append(h('b',{text:'ยังไม่มีกล่อง'}),'เปิดโหมดแก้ไข แล้วกด "+ เพิ่มกล่อง" เพื่อสร้างกล่องแรก');
+    else if(can('e:crates'))empty.append(h('b',{text:'ยังไม่มีกล่อง'}),'เปิดโหมดแก้ไข แล้วกด "+ เพิ่มกล่อง" เพื่อสร้างกล่องแรก');
     else empty.append(h('b',{text:'ยังไม่มีกล่อง'}),'ทีมงานกำลังเตรียมของรางวัล');
     $('catalog').replaceChildren();$('crateEditor').hidden=true;
     return}
@@ -2405,13 +2737,17 @@ async function openCrate(){
   var c=curCrate();if(!c)return;
   var total=totalP(c);if(total<=0||!c.items.length)return;
   opening=true;$('openBtn').disabled=true;$('cres').hidden=true;
-  var cost=Math.max(0,+c.cost||0)*mult;
+  var cost=Math.max(0,+c.cost||0)*mult,preset=null;
   if(cost>0){
     var fail=function(m){toast(m);opening=false;$('openBtn').disabled=false};
     if(!uid){openAcct();return fail('เข้าสู่ระบบก่อนเปิดกล่อง')}
     if(!coinsOk)return fail('ระบบเหรียญยังไม่เปิดใช้งาน (ต้องอัปเดตกฎ Firestore)');
     if(coins<cost)return fail('เหรียญไม่พอ ต้องใช้ '+cost+' เหรียญ');
-    try{await db.doc('wallets/'+uid).update({coins:FV().increment(-cost),updated:Date.now()})}catch(e){return fail('หักเหรียญไม่สำเร็จ ลองใหม่')}}
+    if(SERVER()){
+      var sr;try{sr=await workerCall('/open',{crateId:c.id,mult:mult})}catch(e){return fail('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง')}
+      if(!sr.ok)return fail(({not_enough:'เหรียญไม่พอ ต้องใช้ '+cost+' เหรียญ',not_signed_in:'เข้าสู่ระบบใหม่อีกครั้ง',no_crate:'ไม่พบกล่องนี้',empty_crate:'กล่องนี้ยังไม่มีของ',busy:'ระบบไม่ว่าง ลองใหม่อีกครั้ง'})[sr.error]||'เปิดกล่องไม่สำเร็จ ลองใหม่');
+      preset=(sr.won||[]).map(function(w){return (c.items[w.index]&&c.items[w.index].n===(w.item&&w.item.n))?c.items[w.index]:w.item})}
+    else{try{await db.doc('wallets/'+uid).update({coins:FV().increment(-cost),updated:Date.now()})}catch(e){return fail('หักเหรียญไม่สำเร็จ ลองใหม่')}}}
   var tm=tierMap(c),n=mult;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dur=reduce?600:(fast?1500:5200);
@@ -2419,12 +2755,13 @@ async function openCrate(){
   box.classList.toggle('compact',n>1);
   var reels=[],won=[];
   for(var i=0;i<n;i++){
-    var winner=pickItem(c,total),W=38+Math.floor(rand()*8),strip=h('div',{class:'strip'});
+    var winner=preset&&preset[i]?preset[i]:pickItem(c,total),W=38+Math.floor(rand()*8),strip=h('div',{class:'strip'});
     for(var k=0;k<52;k++){
       var it=k===W?winner:pickItem(c,total);
       strip.append(tileEl(it,c,tm,Math.max(0,+it.p||0)/total*100))}
     var reel=h('div',{class:'reel'},strip,h('div',{class:'mark'}));
     box.append(reel);reels.push({reel:reel,strip:strip,W:W,winner:winner});won.push(winner)}
+  if(cost>0&&!preset)addLog({type:'crate',crateId:c.id,crate:String(c.name||'กล่อง').slice(0,40),mult:n,cost:cost,items:won.map(function(it){var t=tm[it.t]||{};return {n:String(it.n||'').slice(0,60),icon:iconClean(it.icon),tier:String(t.name||'').slice(0,30),color:safeColor(t.color,'#8F98C4')}})});
   void box.offsetWidth;
   reels.forEach(function(r){
     var first=r.strip.firstChild,tw=first.getBoundingClientRect().width;
@@ -2460,7 +2797,7 @@ function editorTotal(){
   else{el.className='etotal warn';el.textContent='รวม '+r+'% ไม่ถึง/เกิน 100% ระบบจะคำนวณอัตราจริงเป็นสัดส่วนให้ หรือกด "ปรับให้รวม 100%"'}}
 function renderCrateEditor(){
   var box=$('crateEditor'),c=curCrate();
-  box.hidden=!(c&&editMode&&can('crates')&&db);
+  box.hidden=!(c&&editMode&&can('e:crates')&&db);
   if(box.hidden)return;
   if(box.contains(document.activeElement))return;
   if(draftId!==c.id||!draftDirty){draft={name:c.name||'',tag:c.tag||'',color:safeColor(c.color),cost:+c.cost||0,tiers:clone(c.tiers),items:clone(c.items)};draftId=c.id;draftDirty=false}
@@ -2536,9 +2873,9 @@ async function saveCrate(){
 /* ---------- boot ---------- */
 function applyRole(){
   document.querySelector('[data-tab="admin"]').hidden=!canAdmin();
-  $('editWrap').hidden=!((can('content')||can('crates'))&&db);
+  $('editWrap').hidden=!(anyPerm('e:')&&db);
   document.querySelectorAll('.admtab').forEach(function(b){b.hidden=!tabOk(b.dataset.t)});
-  renderHome();renderSidebar();renderCrates();route();
+  renderHome();renderSidebar();renderCrates();renderAcct();route();
 }
 function initial(){
   decorateTabs();buildAdmin();$('newPost').addEventListener('click',function(){openPostForm(null)});
@@ -2564,14 +2901,16 @@ async function boot(){
   db.doc('site/roles').onSnapshot(function(s){var o=(s.exists&&s.data())||{};customPerms=Array.isArray(o.customPerms)?o.customPerms.filter(function(p){return p&&p.key&&p.label}):[];rebuildPerms();onRoles(s);recalc()},function(){});
   db.collection('posts').onSnapshot(onPosts,function(){});
   db.doc('site/settings').onSnapshot(onSettings,function(){});
+  db.doc('site/perms').onSnapshot(function(s){var o=s.exists?(s.data()||{}):{};permDoc=o.roles&&typeof o.roles==='object'?o.roles:null;recalc();if(!permDirty)renderPermMatrix();applyRole()},function(){});
   if(uid){
     db.doc('applications/'+uid).onSnapshot(function(s){myApp=s.exists?s.data():null;renderApplyState()},function(){});
-    db.doc('members/'+uid).onSnapshot(function(s){myMember=s.exists?s.data():null;renderAcct();updCoinPill()},function(){});
+    db.doc('members/'+uid).onSnapshot(function(s){myMember=s.exists?s.data():null;renderAcct();updCoinPill();syncDiscordMember()},function(){syncDiscordMember()});
+    db.collection('wallets').doc(uid).collection('logs').orderBy('at','desc').limit(300).onSnapshot(onLogs,function(){logsOk=false;logsLoaded=true;if(pfVisible())renderProfile()});
     db.doc('review/'+uid).onSnapshot(function(s){myReview=s.exists?s.data():null;renderApplyState()},function(){});
   }
   startAdmin=function(){
-    if(can('apps')){db.collection('applications').onSnapshot(onApps,onAppsErr);db.collection('review').onSnapshot(onReviews,function(){});db.collection('adminnotes').onSnapshot(onNotes,function(){});setTimeout(function(){if(!adminGot)loadAdminOnce()},5000)}
-    if(can('members')){db.collection('staffpriv').onSnapshot(onStaffPriv,function(){});db.collection('members').onSnapshot(onMembers,function(){})}
+    if(can('a:apps')||can('a:schedule')){db.collection('applications').onSnapshot(onApps,onAppsErr);db.collection('review').onSnapshot(onReviews,function(){});db.collection('adminnotes').onSnapshot(onNotes,function(){});setTimeout(function(){if(!adminGot)loadAdminOnce()},5000)}
+    if(can('a:members')||can('a:staff')){db.collection('staffpriv').onSnapshot(onStaffPriv,function(){});db.collection('members').onSnapshot(onMembers,function(){})}
   };
   recalc();
   if(uid)db.doc('wallets/'+uid).onSnapshot(function(s){coinsOk=true;coins=s.exists?(+s.data().coins||0):0;renderCoins()},function(e){if(e&&e.code==='permission-denied'){coinsOk=false;coins=0;renderCoins()}});
