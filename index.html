@@ -668,6 +668,21 @@ body.editing .sheet{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 60%,tra
 .ptable input:disabled{opacity:.45;cursor:not-allowed}
 .ptable tbody tr:not(.pg):hover td{background:color-mix(in srgb,var(--cyan) 7%,var(--surface))}
 body.editing [data-sitepath]:not([contenteditable]){outline:none!important;background:none!important;cursor:auto}
+/* โลโก้หน้าแรกลอยขึ้นลง (หยุดเองถ้าเครื่องตั้งลดภาพเคลื่อนไหว) */
+@keyframes heroFloat{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-10px)}}
+.hero img{animation:heroFloat 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}}
+/* ประกาศสำคัญ */
+.ptag.imp{background:var(--accent);color:#fff;border-color:var(--accent)}
+.post.important{border-color:var(--accent);box-shadow:5px 5px 0 var(--yellow)}
+.homeann .post{margin-top:12px}
+.homeann .more{display:inline-block;margin-top:12px}
+.improw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.improw select{border:2px solid var(--line);background:var(--surface2);border-radius:10px;padding:7px 10px;color:var(--ink);font:inherit}
+.ownerbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:10px 12px;border:2px dashed color-mix(in srgb,var(--bad) 50%,var(--line));border-radius:14px}
+.ownerbar small{color:var(--muted)}
+.pfrow .del{grid-column:3;justify-self:end}
+.mlrow .del{justify-self:start;margin-top:4px}
 </style>
 
 <header class="band">
@@ -725,13 +740,11 @@ body.editing [data-sitepath]:not([contenteditable]){outline:none!important;backg
   <h2 class="sec" data-sitepath="navTitle"></h2>
   <p class="lead" data-sitepath="navLead"></p>
   <div class="navgrid" id="navGrid"></div>
-  <h2 class="sec" data-sitepath="newsHomeTitle"></h2>
-  <div class="newsgrid" id="homeNews"></div>
-  <p style="margin:6px 0 40px"><a class="more" href="#news">ดูประกาศทั้งหมด →</a></p>
   <div class="homecols">
-    <div>
-      <h2 class="sec" data-sitepath="pagesTitle"></h2>
-      <ul id="homePages"></ul>
+    <div class="homeann">
+      <h2 class="sec" id="homeAnnTitle">ประกาศสำคัญ</h2>
+      <div id="homeNews"></div>
+      <a class="more" href="#news">ดูประกาศทั้งหมด →</a>
     </div>
     <div>
       <h2 class="sec" data-sitepath="rolesTitle"></h2>
@@ -826,7 +839,6 @@ body.editing [data-sitepath]:not([contenteditable]){outline:none!important;backg
       <p class="note" id="openNote" style="margin:0"></p>
     </div>
   </div>
-  <div class="coinbar" id="coinBox" hidden><b>เหรียญของคุณ: <span id="coinBal">0</span></b><input type="text" id="redeemIn" maxlength="20" autocomplete="off" placeholder="กรอกโค้ดรับเหรียญ" aria-label="โค้ดรับเหรียญ"><button class="btn" type="button" id="redeemBtn">รับเหรียญ</button></div>
   <div class="reels" id="reels" aria-live="polite"></div>
   <div class="cres" id="cres" hidden></div>
   <h3 class="sub">ของในกล่อง</h3>
@@ -868,7 +880,7 @@ body.editing [data-sitepath]:not([contenteditable]){outline:none!important;backg
 <section data-view="profile" hidden>
   <div class="pfbar">
     <span class="pfico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
-    <div class="pft"><div class="eyebrow">หน้าโปรไฟล์</div><h2 id="pfTitle">โปรไฟล์</h2></div>
+    <div class="pft"><div class="eyebrow">หน้าโปรไฟล์</div><h2 id="prTitle">โปรไฟล์</h2></div>
     <div class="pfnav" id="pfNav" role="tablist" aria-label="เมนูโปรไฟล์">
       <a href="#profile/topup" data-pf="topup" role="tab">เติมเงิน</a>
       <a href="#profile/wallet" data-pf="wallet" role="tab">กระเป๋ายศ</a>
@@ -876,7 +888,7 @@ body.editing [data-sitepath]:not([contenteditable]){outline:none!important;backg
     </div>
   </div>
   <div class="empty" id="pfEmpty" hidden></div>
-  <div id="pfBody" hidden>
+  <div id="prBody" hidden>
     <div class="pfgrid">
       <div class="pfcard pfme" id="pfMe"></div>
       <div class="pfstats" id="pfStats"></div>
@@ -1174,9 +1186,6 @@ function renderHome(){
     ap.querySelector('.ico').innerHTML=ICON.admin;
     ap.addEventListener('click',function(e){if(editMode&&canEditView('home'))e.preventDefault()});
     g.append(ap)}
-  var hp=$('homePages');hp.replaceChildren();
-  if(!pages.length)hp.append(h('li',null,h('div',{class:'rowlink'},h('span',{class:'nm',text:db?(pagesLoaded?'ยังไม่มีหน้าข้อมูล':'กำลังโหลด...'):'เปิดผ่านลิงก์ที่แชร์เพื่อดูข้อมูล'}))));
-  pages.forEach(function(p){hp.append(h('li',null,h('button',{type:'button',class:'rowlink',onclick:function(){gotoPage(p.id)}},h('span',{class:'nm',style:'color:var(--ink)',text:p.title||'ไม่มีชื่อ'}),h('span',{class:'note',text:'เปิดอ่าน →'}))))});
   renderHomeRoles();renderStaffPub();
   renderHeroAct();renderNewsHome();renderTicker();
   renderSite();applyEditableSite();
@@ -2210,12 +2219,13 @@ function fmtEvent(str){
   var m=DT_RE.exec(str||'');if(!m)return '';
   return fmtDay(new Date(Date.UTC(+m[1],+m[2]-1,+m[3])),{weekday:'long',day:'numeric',month:'long'})+' เวลา '+m[4]+':'+m[5]+' น.'}
 function slotMs(key){var p=key.split('_'),d=p[0].split('-').map(Number);return Date.UTC(d[0],d[1]-1,d[2],+p[1],0)-7*3600000}
-function sortedPosts(){return posts.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||(b.created||0)-(a.created||0)})}
+function sortedPosts(){return posts.slice().sort(function(a,b){return (b.important?1:0)-(a.important?1:0)||(b.pinned?1:0)-(a.pinned?1:0)||(b.created||0)-(a.created||0)})}
+function importantPost(){return posts.filter(function(p){return p.important}).sort(function(a,b){return (b.created||0)-(a.created||0)})[0]||null}
 function postCard(p){
   var k=KIND[p.kind]||KIND.news;
   var ev=p.kind==='event'&&p.eventAt,past=ev&&bkkMs(p.eventAt)<Date.now();
-  return h('article',{class:'post'+(p.pinned?' pinned':''),style:'--c:'+k.c},
-    h('div',{class:'ptags'},h('span',{class:'ptag',text:k.name}),p.pinned?h('span',{class:'ptag pin',text:'ปักหมุด'}):null,past?h('span',{class:'ptag past',text:'ผ่านไปแล้ว'}):null),
+  return h('article',{class:'post'+(p.pinned?' pinned':'')+(p.important?' important':''),style:'--c:'+k.c},
+    h('div',{class:'ptags'},p.important?h('span',{class:'ptag imp',text:'สำคัญ'}):null,h('span',{class:'ptag',text:k.name}),p.pinned?h('span',{class:'ptag pin',text:'ปักหมุด'}):null,past?h('span',{class:'ptag past',text:'ผ่านไปแล้ว'}):null),
     h('h3',{text:p.title||'ไม่มีหัวข้อ'}),
     ev?h('div',{class:'pwhen',text:fmtEvent(p.eventAt)}):null,
     p.body?h('p',{text:p.body}):null)}
@@ -2226,9 +2236,10 @@ function renderNews(){
   L.forEach(function(p){box.append(postCard(p))})}
 function renderNewsHome(){
   var box=$('homeNews');if(!box)return;box.replaceChildren();
-  var L=sortedPosts().slice(0,3);
-  if(!L.length){box.append(h('p',{class:'note',text:db?'ยังไม่มีประกาศ':'เปิดผ่านลิงก์ที่แชร์เพื่อดูประกาศ'}));return}
-  L.forEach(function(p){box.append(postCard(p))})}
+  var imp=importantPost(),p=imp||sortedPosts()[0];
+  $('homeAnnTitle').textContent=imp?'ประกาศสำคัญ':'ประกาศล่าสุด';
+  if(!p){box.append(h('p',{class:'note',style:'margin-top:12px',text:db?'ยังไม่มีประกาศ':'เปิดผ่านลิงก์ที่แชร์เพื่อดูประกาศ'}));return}
+  box.append(postCard(p))}
 function renderTicker(){
   var t=$('ticker'),tr=$('tickTrack'),tr2=$('tickTrack2');if(!t||!tr||!tr2)return;
   var A=[],B=[];
@@ -2456,7 +2467,7 @@ function renderPostList(){
     box.append(h('div',{class:'prow'},postCard(p),h('div',{class:'ctl2'},h('button',{type:'button',class:'btn sm',text:'แก้ไข',onclick:function(){openPostForm(p)}}),del)))})}
 function closePostForm(){postEdit=null;var f=$('postForm');f.hidden=true;f.replaceChildren()}
 function openPostForm(p){
-  postEdit=p?clone(p):{kind:'news',title:'',body:'',pinned:false,eventAt:''};
+  postEdit=p?clone(p):{kind:'news',title:'',body:'',pinned:false,eventAt:'',important:false};
   var e=postEdit,f=$('postForm');f.hidden=false;f.replaceChildren();
   var kind=h('select',{id:'pfKind'});
   Object.keys(KIND).forEach(function(k){var o=h('option',{value:k,text:KIND[k].name});if(e.kind===k)o.selected=true;kind.append(o)});
@@ -2465,6 +2476,10 @@ function openPostForm(p){
   var whenWrap=h('div',{class:'field'},h('label',{for:'pfWhen',text:'วันและเวลาอีเวนต์ (เวลาไทย)'}),when);
   var body=h('textarea',{id:'pfBody',maxlength:1500,placeholder:'รายละเอียด'});body.value=e.body||'';
   var pin=h('input',{type:'checkbox',id:'pfPin'});pin.checked=!!e.pinned;
+  var lvl=h('select',{id:'pfLevel'},h('option',{value:'normal',text:'ธรรมดา'}),h('option',{value:'important',text:'สำคัญ (ขึ้นหน้าหลัก)'}));lvl.value=e.important?'important':'normal';
+  var curImp=importantPost(),impNote=h('small',{class:'note'});
+  function syncImp(){impNote.textContent=lvl.value==='important'&&curImp&&curImp.id!==e.id?'ประกาศสำคัญมีได้แค่อันเดียว "'+(curImp.title||'')+'" จะถูกเปลี่ยนเป็นธรรมดาอัตโนมัติ':''}
+  lvl.addEventListener('change',syncImp);syncImp();
   function sync(){whenWrap.hidden=kind.value!=='event'}
   kind.addEventListener('change',sync);sync();
   f.append(h('h3',{text:e.id?'แก้ไขประกาศ':'เขียนประกาศใหม่'}),
@@ -2472,17 +2487,20 @@ function openPostForm(p){
     h('div',{class:'field'},h('label',{for:'pfTitle',text:'หัวข้อ'}),title),
     whenWrap,
     h('div',{class:'field'},h('label',{for:'pfBody',text:'รายละเอียด'}),body),
+    h('div',{class:'field'},h('label',{for:'pfLevel',text:'ระดับ'}),h('div',{class:'improw'},lvl,impNote)),
     h('label',{class:'mini2'},pin,'ปักหมุดไว้บนสุด'),
     h('div',{class:'ebar'},h('button',{type:'button',class:'btn pri',text:'บันทึกประกาศ',onclick:savePost}),h('button',{type:'button',class:'btn',text:'ยกเลิก',onclick:closePostForm})));
   title.focus()}
 async function savePost(){
-  var kind=$('pfKind').value,title=$('pfTitle').value.trim(),when=$('pfWhen').value,body=$('pfBody').value.trim(),pin=$('pfPin').checked;
+  var kind=$('pfKind').value,title=$('pfTitle').value.trim(),when=$('pfWhen').value,body=$('pfBody').value.trim(),pin=$('pfPin').checked,imp=$('pfLevel').value==='important';
   if(!title){toast('ใส่หัวข้อก่อน');return}
   if(kind==='event'&&!DT_RE.test(when)){toast('ใส่วันและเวลาของอีเวนต์');return}
-  var data={kind:kind,title:title.slice(0,80),body:body.slice(0,1500),pinned:pin,eventAt:kind==='event'?when:''};
+  var data={kind:kind,title:title.slice(0,80),body:body.slice(0,1500),pinned:pin,eventAt:kind==='event'?when:'',important:imp};
   try{
-    if(postEdit&&postEdit.id)await db.doc('posts/'+postEdit.id).update(data);
-    else{data.created=Date.now();await db.collection('posts').add(data)}
+    var b=db.batch(),ref=postEdit&&postEdit.id?db.doc('posts/'+postEdit.id):db.collection('posts').doc();
+    if(postEdit&&postEdit.id)b.update(ref,data);else{data.created=Date.now();b.set(ref,data)}
+    if(imp)posts.forEach(function(x){if(x.important&&x.id!==ref.id)b.update(db.doc('posts/'+x.id),{important:false})});
+    await b.commit();
     toast('บันทึกประกาศแล้ว');closePostForm();
   }catch(e){toast('บันทึกไม่สำเร็จ')}}
 
@@ -2524,17 +2542,19 @@ function iconClean(v){v=(v||'').trim();return /^https:\/\//i.test(v)?v.slice(0,3
 var mintLogs=[],mintState='';
 function renderCodes(){var l=$('mintList');if(!l)return;l.replaceChildren();
   var head=h('div',{class:'mlhead'},h('h3',{text:'ประวัติการสร้างโค้ด',style:'margin:0'}),h('button',{type:'button',class:'btn sm',text:'รีเฟรช',onclick:function(){mintSub=false;startMint()}}));
-  l.append(head,h('p',{class:'note',style:'margin:4px 0 10px',text:'บันทึกโดยเซิร์ฟเวอร์ทุกครั้งที่มีคนสร้างโค้ด ชื่อ Discord และอีเมลของคนสร้างมาจากบัญชี Discord ที่ใช้เข้าสู่ระบบ แก้ไขหรือลบไม่ได้'}));
+  l.append(head,h('p',{class:'note',style:'margin:4px 0 10px',text:'บันทึกโดยเซิร์ฟเวอร์ทุกครั้งที่มีคนสร้างโค้ด ชื่อ Discord และอีเมลของคนสร้างมาจากบัญชี Discord ที่ใช้เข้าสู่ระบบ แก้ไขไม่ได้ ลบได้เฉพาะเจ้าของเว็บ'}));
   if(mintState){l.append(h('p',{class:'note',text:mintState}));return}
   if(!mintLogs.length){l.append(h('p',{class:'note',text:'ยังไม่มีการสร้างโค้ด'}));return}
+  if(isOwner)l.append(h('div',{class:'ownerbar'},armBtn('ลบประวัติการสร้างโค้ดทั้งหมด ('+mintLogs.length+')','กดอีกครั้งเพื่อลบถาวร',async function(){var ps=[];mintLogs.forEach(function(c){ps.push('mintlogs/'+c.id);if(c.code)ps.push('coincodes/'+c.code)});await deleteDocs(ps);toast('ลบแล้ว');mintSub=false;startMint()}),h('small',{text:'เฉพาะเจ้าของเว็บ · โค้ดที่ยังไม่ถูกใช้จะใช้ไม่ได้อีก · เหรียญที่ผู้เล่นได้ไปแล้วไม่ถูกหักคืน'})));
   mintLogs.forEach(function(c){
     var t=c.at?new Date(c.at).toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
     l.append(h('div',{class:'mlrow'},
       h('div',{class:'c'},h('code',{text:c.code}),h('b',{text:fmtN(c.amount)+' เหรียญ'}),h('span',{class:'chip',style:c.used?'color:var(--muted)':'color:var(--ok)',text:c.used?'ใช้แล้ว':'ยังไม่ใช้'})),
       h('small',{text:'สร้างโดย '+(c.byName||'-')+' ('+(c.byEmail||'ไม่มีอีเมล')+') · '+t}),
-      h('small',{text:'ผู้รับ: '+(c.forEmail||'ใครก็ใช้ได้')+(c.used&&c.usedAt?' · ใช้เมื่อ '+new Date(c.usedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+' · อ้างอิง '+c.id})))})}
+      h('small',{text:'ผู้รับ: '+(c.forEmail||'ใครก็ใช้ได้')+(c.used&&c.usedAt?' · ใช้เมื่อ '+new Date(c.usedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+' · อ้างอิง '+c.id}),
+      isOwner?(function(){var b=armBtn(c.used?'ลบประวัตินี้':'ลบ (ยกเลิกโค้ด)','กดอีกครั้งเพื่อลบ',async function(){await deleteDocs(['mintlogs/'+c.id].concat(c.code?['coincodes/'+c.code]:[]));toast('ลบแล้ว');mintSub=false;startMint()});b.classList.add('del');return b})():null))})}
 function updCoinPill(){var a=$('acctCoins');if(a){a.hidden=!(db&&uid&&coinsOk);a.textContent='🪙 '+coins.toLocaleString('th-TH')}var r=$('acctCoinRow');if(r)r.textContent=coins.toLocaleString('th-TH')+' เหรียญ'}
-function renderCoins(){updCoinPill();if(!$('coinBox'))return;$('coinBal').textContent=coins.toLocaleString('th-TH');$('coinBox').hidden=!(db&&uid&&coinsOk);$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());renderCodes();if(menuOpen)renderMenu();if(pfVisible())renderProfile()}
+function renderCoins(){updCoinPill();$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());renderCodes();if(menuOpen)renderMenu();if(pfVisible())renderProfile()}
 async function startMint(){if(mintSub||!db||!uid||!canMint())return;mintSub=true;
   if(!SERVER()){mintState='ต้องตั้งค่า Worker ก่อนจึงจะสร้างและดูโค้ดได้';renderCodes();return}
   mintState='กำลังโหลด...';renderCodes();
@@ -2574,7 +2594,6 @@ async function redeemCode(inp,btn){
     if(e&&e.code==='permission-denied')toast('ใช้โค้ดไม่ได้ โค้ดอาจไม่ใช่ของอีเมลนี้ หรือกฎ Firestore ยังไม่รองรับระบบเหรียญ');
     else toast('ใช้โค้ดไม่สำเร็จ ลองใหม่อีกครั้ง')}
   finally{btn.disabled=false}}
-$('redeemBtn').addEventListener('click',function(){redeemCode($('redeemIn'),this)});
 $('pfRedeem').addEventListener('click',function(){redeemCode($('pfCode'),this)});
 $('pfCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();redeemCode(this,$('pfRedeem'))}});
 
@@ -2595,26 +2614,30 @@ function walletItems(){
       m[k].count++;m[k].first=l.at})});
   return out}
 function pfStat(label,val,desc,icon,color){var i=h('span',{class:'i'});i.append(ic(icon,16));return h('div',{class:'pfstat',style:'--sc:'+color},h('div',{class:'h'},i,label),h('div',{class:'v',text:val}),h('div',{class:'d',text:desc}))}
+/* เจ้าของเว็บ (มีชื่อใน admins ของ Firebase) ลบประวัติของตัวเองได้ */
+function delLogBtn(l){return isOwner?armBtn('ลบ','กดอีกครั้งเพื่อลบ',async function(){await db.doc('wallets/'+uid+'/logs/'+l.id).delete();toast('ลบประวัติแล้ว')}):null}
+async function deleteDocs(paths){for(var i=0;i<paths.length;i+=400){var b=db.batch();paths.slice(i,i+400).forEach(function(p){b.delete(db.doc(p))});await b.commit()}}
 function logRow(l){
+  var del=delLogBtn(l);if(del)del.classList.add('del');
   if(l.type==='code'){
     return h('div',{class:'pfrow',style:'--kc:var(--yellow)'},h('span',{class:'k','aria-hidden':'true',text:'🪙'}),
       h('div',{class:'t'},h('b',{text:'กรอกโค้ด '+(l.code||'')}),h('small',{text:logMeta(l)})),
-      h('span',{class:'amt plus',text:'+'+fmtN(l.amount)}))}
+      h('span',{class:'amt plus',text:'+'+fmtN(l.amount)}),del)}
   var its=h('div',{class:'its'});
   (l.items||[]).forEach(function(it){its.append(h('span',{class:'gi',style:'--c:'+safeColor(it.color,'#8F98C4')},h('span',{class:'dot'}),it.icon&&!/^https:/i.test(it.icon)?it.icon+' ':'',(it.n||'-')+(it.tier?' · '+it.tier:'')))});
   return h('div',{class:'pfrow',style:'--kc:var(--pink)'},h('span',{class:'k','aria-hidden':'true',text:'🎁'}),
     h('div',{class:'t'},h('b',{text:'ซื้อกล่อง '+(l.crate||'')+' x'+(l.mult||1)}),h('small',{text:logMeta(l)})),
-    h('span',{class:'amt minus',text:'-'+fmtN(l.cost)}),its)}
+    h('span',{class:'amt minus',text:'-'+fmtN(l.cost)}),its,del)}
 function logMeta(l){return logTime(l)+' · อ้างอิง '+l.id+(l.after!=null?' · คงเหลือ '+fmtN(l.after):'')+(l.v==='server'?' · ✓ ยืนยันโดยเซิร์ฟเวอร์':'')}
 function emptyBox(t,d){return h('div',{class:'empty',style:'padding:24px 4px'},h('b',{text:t}),d)}
 function renderProfile(){
-  var body=$('pfBody'),em=$('pfEmpty');if(!body)return;
+  var body=$('prBody'),em=$('pfEmpty');if(!body)return;
   var sub=pfSub;if(sub.indexOf('history')===0){if(sub==='history-code')histFilter='code';else if(sub==='history-crate')histFilter='crate';sub='history'}
   if(['topup','wallet','history'].indexOf(sub)<0)sub='wallet';
   document.querySelectorAll('#pfNav a').forEach(function(a){a.setAttribute('aria-selected',String(a.dataset.pf===sub))});
-  if(!uid||!db){body.hidden=true;em.hidden=false;$('pfTitle').textContent='โปรไฟล์';
+  if(!uid||!db){body.hidden=true;em.hidden=false;$('prTitle').textContent='โปรไฟล์';
     em.replaceChildren(h('b',{text:'เข้าสู่ระบบก่อนดูโปรไฟล์'}),'เข้าสู่ระบบด้วย Discord เพื่อดูเหรียญ กระเป๋ายศ และประวัติของคุณ ',h('div',{style:'margin-top:14px'},h('button',{type:'button',class:'btn dcbtn',style:'width:auto;display:inline-flex',text:'เข้าสู่ระบบด้วย Discord',onclick:function(){openAcct()}})));return}
-  em.hidden=true;body.hidden=false;$('pfTitle').textContent=myName();
+  em.hidden=true;body.hidden=false;$('prTitle').textContent=myName();
   var st=myStatus(),u=authUser();
   var since=(myMember&&myMember.created)||(u&&u.metadata&&Date.parse(u.metadata.creationTime))||0;
   var me=$('pfMe');me.replaceChildren(
@@ -2642,7 +2665,8 @@ function renderProfile(){
       wl.append(h('div',{class:'wcard',style:'--c:'+safeColor(x.color,'#8F98C4')},x.count>1?h('span',{class:'cnt',text:'x'+x.count}):null,icn,h('b',{text:x.n}),x.tier?h('span',{class:'tr',text:x.tier}):null,h('small',{text:'จากกล่อง '+(x.crate||'-')+' · ได้ครั้งแรก '+(x.first&&x.first.toDate?x.first.toDate().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'-')})))})}
   if(sub==='history'){
     document.querySelectorAll('#pfHistSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.h===histFilter))});
-    var hl=$('pfHistList');hl.replaceChildren();if(note)hl.append(note);else{var ls=logs.filter(function(l){return histFilter==='all'||l.type===histFilter});if(!ls.length)hl.append(emptyBox('ยังไม่มีประวัติ',histFilter==='crate'?'ประวัติจะขึ้นเมื่อคุณซื้อกล่องสุ่มด้วยเหรียญ':'ประวัติจะขึ้นเมื่อคุณกรอกโค้ดหรือซื้อกล่องสุ่ม'));ls.forEach(function(l){hl.append(logRow(l))})}}}
+    var hl=$('pfHistList');hl.replaceChildren();if(note)hl.append(note);else{var ls=logs.filter(function(l){return histFilter==='all'||l.type===histFilter});
+      if(isOwner&&ls.length)hl.append(h('div',{class:'ownerbar'},armBtn('ลบประวัติที่แสดงอยู่ทั้งหมด ('+ls.length+')','กดอีกครั้งเพื่อลบถาวร',async function(){await deleteDocs(ls.map(function(l){return 'wallets/'+uid+'/logs/'+l.id}));toast('ลบประวัติแล้ว')}),h('small',{text:'เฉพาะเจ้าของเว็บ · ลบแล้วกู้คืนไม่ได้ · ยศในกระเป๋าที่มาจากประวัติที่ลบจะหายไปด้วย'})));if(!ls.length)hl.append(emptyBox('ยังไม่มีประวัติ',histFilter==='crate'?'ประวัติจะขึ้นเมื่อคุณซื้อกล่องสุ่มด้วยเหรียญ':'ประวัติจะขึ้นเมื่อคุณกรอกโค้ดหรือซื้อกล่องสุ่ม'));ls.forEach(function(l){hl.append(logRow(l))})}}}
 $('pfHistSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;histFilter=b.dataset.h;renderProfile()});
 $('pfNav').addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 $('mintBtn').addEventListener('click',async function(){
