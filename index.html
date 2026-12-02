@@ -695,6 +695,13 @@ body.editing [data-sitepath]:not([contenteditable]){outline:none!important;backg
 .hsstats small{color:var(--muted);font-size:12px}.hsstats b{font-size:17px}
 .hssec{margin-top:12px}.hssec h3{font-size:15px;margin:0 0 8px}
 .hswal{display:flex;flex-wrap:wrap;gap:6px}
+.hsfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.hsfilter input{min-height:40px;border:2px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);padding:6px 12px;font:inherit}
+.hsfilter input[type=search]{flex:1 1 240px;min-width:0}
+.hsdates{display:flex;align-items:center;gap:6px;flex:0 1 auto}
+.hsdates input{color-scheme:dark;width:150px}
+.hscnt{margin:4px 0 10px}
+.hslist .pfrow{margin-bottom:8px}
 .hswal .gi{display:inline-flex;align-items:center;gap:6px;border:2px solid color-mix(in srgb,var(--c) 60%,var(--line));border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}.hswal .gi .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .hssec .pfrow{margin-bottom:8px}
 @media (max-width:520px){.hsstats{grid-template-columns:1fr}}
@@ -1098,7 +1105,7 @@ var isOwner=false,myRank=99,myPerms={},adminStarted=false,startAdmin=function(){
 /* สิทธิ์ที่ตั้งให้แต่ละยศได้ (เจ้าของเว็บ = มีเอกสาร admins/<uid> มีครบทุกสิทธิ์) */
 /* ===== ระบบสิทธิ์: ตั้งรายหน้า + รายแท็บหลังบ้าน (เก็บใน site/perms แก้ได้เฉพาะเจ้าของเว็บ/ยศสูงสุด/รองสูงสุด) ===== */
 var PAGE_PERMS=[['e:home','หน้าหลัก'],['e:info','ข้อมูล (เอกสาร)'],['e:rules','กฎ'],['e:offenders','ผู้กระทำผิด'],['e:team','ทีมงาน'],['e:news','ประกาศ'],['e:crates','กล่องสุ่ม'],['e:apply','สมัครทีมงาน']];
-var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:coins','โค้ดเหรียญ'],['a:history','ดูประวัติสมาชิก'],['a:perms','แก้ตารางสิทธิ์']];
+var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:appoint','แต่งตั้ง/ถอนทีมงาน'],['a:history','ดูประวัติสมาชิก'],['a:coins','โค้ดเหรียญ'],['a:perms','แก้ตารางสิทธิ์']];
 var ALL_PERMS=PAGE_PERMS.concat(ADMIN_PERMS);
 var LEGACY_MAP={content:['e:home','e:info','e:rules','e:offenders','e:team','e:news','e:apply'],crates:['e:crates'],posts:['a:posts'],apps:['a:apps','a:schedule'],members:['a:staff','a:members'],roles:['a:roles'],settings:['a:settings']};
 var permDoc=null,customPerms=[];
@@ -1119,13 +1126,18 @@ function canEditView(v){return can(viewPerm(v))}
 function rankOf(c){var i=roles.findIndex(function(r){return r.code===c});return i<0?99:i}
 function canAdmin(){return isOwner||anyPerm('a:')||isTop2()}
 function canPermsTab(){return isTop2()||can('a:perms')}
-function tabOk(t){return t==='perms'?canPermsTab():can('a:'+t)}
+/* 3 กลุ่มหลักเห็นรายชื่อสมาชิก และแต่งตั้ง/ถอนทีมงานได้เสมอ ยศอื่นต้องติ๊กในตารางสิทธิ์ */
+function canMembers(){return isTop2()||can('a:members')}
+function canAppoint(){return isTop2()||can('a:appoint')}
+/* แต่งตั้ง/ถอน/เปลี่ยนยศ ได้เฉพาะยศที่ต่ำกว่าตัวเอง */
+function canAppointRole(code){return canAppoint()&&(isOwner||rankOf(code)>myRank)}
+function tabOk(t){return t==='perms'?canPermsTab():t==='members'?canMembers():can('a:'+t)}
 function recalc(){
   var was=canEdit+'|'+myRank+'|'+Object.keys(myPerms).join(),st=uid?staffById(uid):null;
   var idx=st?rankOf(st.role):99;
   myRank=isOwner?-1:idx;myPerms=(!isOwner&&idx<99)?permsOfRole(roles[idx].code):{};
   canEdit=isOwner||ALL_PERMS.some(function(x){return myPerms[x[0]]})||isTop2();
-  if(canEdit&&db&&!adminStarted){adminStarted=true;startAdmin()}
+  if(canEdit&&db){adminStarted=true;startAdmin()}
   if(was!==canEdit+'|'+myRank+'|'+Object.keys(myPerms).join())applyRole();
   startMint();renderCoins()}
 var pad=function(n){return String(n).padStart(2,'0')};
@@ -1937,32 +1949,61 @@ function closeHist(){$('histModal').hidden=true;hsSeq++;if(hsOpener&&hsOpener.fo
 $('hsX').addEventListener('click',closeHist);
 $('histModal').addEventListener('mousedown',function(e){if(e.target===this)closeHist()});
 document.addEventListener('keydown',function(e){var md=$('histModal');if(!md.hidden&&e.key==='Escape'){e.preventDefault();closeHist()}});
+var hsData=null,hsTab='all';
 async function openHist(m){
   if(!db||!can('a:history')){toast('ไม่มีสิทธิ์ดูประวัติสมาชิก');return}
-  hsOpener=document.activeElement;var seq=++hsSeq,body=$('hsBody');
+  hsOpener=document.activeElement;var seq=++hsSeq,body=$('hsBody');hsData=null;hsTab='all';
   $('hsTitle').textContent='ประวัติของ '+(m.discord||'สมาชิก');
   body.replaceChildren(h('p',{class:'note',text:'กำลังโหลด...'}));
   $('histModal').hidden=false;$('hsX').focus();
   try{
-    var r=await Promise.all([db.doc('wallets/'+m.id).get(),db.collection('wallets').doc(m.id).collection('logs').orderBy('at','desc').limit(300).get()]);
+    var r=await Promise.all([db.doc('wallets/'+m.id).get(),db.collection('wallets').doc(m.id).collection('logs').orderBy('at','desc').limit(500).get()]);
     if(seq!==hsSeq)return;
     var w=r[0].exists?(r[0].data()||{}):{},list=r[1].docs.map(function(d){var o=d.data({serverTimestamps:'estimate'})||{};o.id=d.id;return o});
-    var codes=list.filter(function(l){return l.type==='code'}),crates=list.filter(function(l){return l.type==='crate'});
-    var got=codes.reduce(function(a,l){return a+(+l.amount||0)},0),spent=crates.reduce(function(a,l){return a+(+l.cost||0)},0);
-    var items=walletItems(list),wal=h('div',{class:'hswal'});
-    items.forEach(function(it){wal.append(h('span',{class:'gi',style:'--c:'+safeColor(it.color,'#8F98C4')},h('span',{class:'dot'}),it.icon&&!/^https:/i.test(it.icon)?it.icon+' ':'',it.n+(it.tier?' · '+it.tier:'')+(it.count>1?' x'+it.count:'')))});
-    function sec(t,arr){var b=h('div',{class:'hssec'},h('h3',{text:t+' ('+arr.length+')'}));
-      if(!arr.length)b.append(h('p',{class:'note',text:'ยังไม่มี'}));else arr.forEach(function(l){b.append(logRow(l,true))});return b}
-    body.replaceChildren(
-      h('div',{class:'hsstats'},
-        h('div',null,h('small',{text:'เหรียญคงเหลือ'}),h('b',{text:'🪙 '+fmtN(+w.coins||0)})),
-        h('div',null,h('small',{text:'ได้จากโค้ด'}),h('b',{text:'+'+fmtN(got)})),
-        h('div',null,h('small',{text:'ใช้เปิดกล่อง'}),h('b',{text:'-'+fmtN(spent)}))),
-      h('div',{class:'hssec'},h('h3',{text:'กระเป๋ายศ ('+items.length+')'}),items.length?wal:h('p',{class:'note',text:'ยังไม่มียศในกระเป๋า'})),
-      sec('ประวัติกรอกโค้ด',codes),sec('ประวัติเปิดกล่อง',crates),
-      h('p',{class:'note',style:'margin-top:10px',text:'ดูได้อย่างเดียว แก้หรือลบจากหน้านี้ไม่ได้'+(list.length>=300?' · แสดง 300 รายการล่าสุด':'')}))
-  }catch(e){if(seq!==hsSeq)return;body.replaceChildren(h('div',{class:'empty'},h('b',{text:'โหลดประวัติไม่ได้'}),e&&e.code==='permission-denied'?'ยังไม่ได้อัปเดตกฎ Firestore รอบนี้ หรือยศของคุณไม่มีสิทธิ์ดูประวัติ':'ลองใหม่อีกครั้ง'))}
+    hsData={w:w,list:list};buildHist()
+  }catch(e){if(seq!==hsSeq)return;body.replaceChildren(h('div',{class:'empty'},h('b',{text:'โหลดประวัติไม่ได้'}),e&&e.code==='permission-denied'?'ยังไม่ได้อัปเดตกฎ Firestore หรือยศของคุณไม่มีสิทธิ์ดูประวัติ':'ลองใหม่อีกครั้ง'))}
 }
+function logMs(l){return l.at&&l.at.toDate?l.at.toDate().getTime():0}
+function bkkDate(ms){return new Date(ms+7*3600000).toISOString().slice(0,10)}
+function logText(l){return [l.id,l.code,l.crate,l.type==='code'?'กรอกโค้ด':'ซื้อกล่อง'].concat((l.items||[]).map(function(it){return (it.n||'')+' '+(it.tier||'')})).join(' ').toLowerCase()}
+function buildHist(){
+  var d=hsData,list=d.list,body=$('hsBody');
+  var codes=list.filter(function(l){return l.type==='code'}),crates=list.filter(function(l){return l.type==='crate'});
+  var got=codes.reduce(function(a,l){return a+(+l.amount||0)},0),spent=crates.reduce(function(a,l){return a+(+l.cost||0)},0);
+  var items=walletItems(list),wal=h('div',{class:'hswal'});
+  items.forEach(function(it){wal.append(h('span',{class:'gi',style:'--c:'+safeColor(it.color,'#8F98C4')},h('span',{class:'dot'}),it.icon&&!/^https:/i.test(it.icon)?it.icon+' ':'',it.n+(it.tier?' · '+it.tier:'')+(it.count>1?' x'+it.count:'')))});
+  var seg=h('div',{class:'seg pfseg',role:'group','aria-label':'ประเภทประวัติ'});
+  [['all','ทั้งหมด'],['code','กรอกโค้ด'],['crate','ซื้อกล่องสุ่ม']].forEach(function(x){
+    seg.append(h('button',{type:'button','aria-pressed':String(hsTab===x[0]),text:x[1],onclick:function(){hsTab=x[0];seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===this))},this);draw()}}))});
+  var q=h('input',{type:'search',id:'hsQ',placeholder:'🔍 ค้นหา เลขอ้างอิง / โค้ด / ชื่อกล่อง / ชื่อยศ','aria-label':'ค้นหาประวัติ'});
+  var from=h('input',{type:'date',id:'hsFrom','aria-label':'ตั้งแต่วันที่'}),to=h('input',{type:'date',id:'hsTo','aria-label':'ถึงวันที่'});
+  var clr=h('button',{type:'button',class:'btn sm',text:'ล้าง',onclick:function(){q.value='';from.value='';to.value='';draw();q.focus()}});
+  var cnt=h('p',{class:'note hscnt','aria-live':'polite'}),out=h('div',{class:'hslist'});
+  [q,from,to].forEach(function(x){x.addEventListener('input',draw)});
+  function draw(){
+    var kw=q.value.trim().toLowerCase(),f=from.value,t=to.value;
+    if(f&&t&&f>t){var z=f;f=t;t=z}
+    var ls=list.filter(function(l){
+      if(hsTab!=='all'&&l.type!==hsTab)return false;
+      if(f||t){var ms=logMs(l);if(!ms)return false;var ds=bkkDate(ms);if(f&&ds<f)return false;if(t&&ds>t)return false}
+      return !kw||logText(l).indexOf(kw)>=0});
+    var filt=kw||f||t;
+    cnt.textContent=(filt?'พบ ':'ทั้งหมด ')+ls.length+' รายการ'+(filt?' จาก '+list.filter(function(l){return hsTab==='all'||l.type===hsTab}).length:'');
+    clr.hidden=!filt;
+    out.replaceChildren();
+    if(!ls.length)out.append(h('div',{class:'empty',style:'padding:20px 4px'},h('b',{text:filt?'ไม่พบรายการที่ค้นหา':'ยังไม่มีประวัติ'}),filt?'ลองเปลี่ยนคำค้นหรือช่วงวันที่':''));
+    else ls.forEach(function(l){out.append(logRow(l,true))})}
+  body.replaceChildren(
+    h('div',{class:'hsstats'},
+      h('div',null,h('small',{text:'เหรียญคงเหลือ'}),h('b',{text:'🪙 '+fmtN(+d.w.coins||0)})),
+      h('div',null,h('small',{text:'ได้จากโค้ด'}),h('b',{text:'+'+fmtN(got)})),
+      h('div',null,h('small',{text:'ใช้เปิดกล่อง'}),h('b',{text:'-'+fmtN(spent)}))),
+    h('div',{class:'hssec'},h('h3',{text:'กระเป๋ายศ ('+items.length+')'}),items.length?wal:h('p',{class:'note',text:'ยังไม่มียศในกระเป๋า'})),
+    h('div',{class:'hssec'},h('h3',{text:'ประวัติ'}),seg,
+      h('div',{class:'hsfilter'},q,h('div',{class:'hsdates'},from,h('span',{'aria-hidden':'true',text:'–'}),to),clr),
+      cnt,out),
+    h('p',{class:'note',style:'margin-top:10px',text:'ดูได้อย่างเดียว แก้หรือลบจากหน้านี้ไม่ได้ · วันที่ตามเวลาไทย'+(list.length>=500?' · แสดง 500 รายการล่าสุด':'')}));
+  draw()}
 (function(){var m=null;try{m=sessionStorage.getItem('la_login_msg');sessionStorage.removeItem('la_login_msg')}catch(e){}if(m)setTimeout(function(){toast(m)},400)})();
 /* หลังเข้าสู่ระบบด้วย Discord: สร้าง/อัปเดตข้อมูลสมาชิกให้อัตโนมัติ (ชื่อ Discord + อีเมล มาจาก Discord) */
 var dcProfile=null,memberSynced=false;try{dcProfile=JSON.parse(sessionStorage.getItem('la_dc_profile')||'null')}catch(e){}
@@ -2023,14 +2064,16 @@ function armBtn(text,armText,fn,cls){
 function memberRow(m){
   var st=staffById(m.id),sel=roleSelect(st?st.role:'','ยศของ '+(m.discord||''),!st);
   var acts=h('div',{class:'macts'});
-  var locked=!!st&&rankOf(st.role)<=myRank&&!isOwner;if(locked)sel.disabled=true;
+  var locked=!canAppoint()||(!!st&&!canAppointRole(st.role));if(locked)sel.disabled=true;
   if(st){
     sel.addEventListener('change',function(){
+      if(!canAppointRole(sel.value)){toast('เปลี่ยนได้เฉพาะยศที่ต่ำกว่าคุณ');sel.value=st.role;return}
       db.doc('staff/'+m.id).set(Object.assign(staffData(st),{role:sel.value})).then(function(){toast('เปลี่ยนยศแล้ว')}).catch(function(){toast('เปลี่ยนยศไม่สำเร็จ')})});
     if(!locked)acts.append(armBtn('ถอนสิทธิ์','กดอีกครั้งเพื่อถอน',async function(){await db.doc('staff/'+m.id).delete();toast('ถอนสิทธิ์แล้ว กลับเป็นสมาชิก')},'danger'))}
   else{
-    acts.append(h('button',{type:'button',class:'btn sm pri',text:'แต่งตั้งเป็นทีมงาน',onclick:function(){
+    if(!locked)acts.append(h('button',{type:'button',class:'btn sm pri',text:'แต่งตั้งเป็นทีมงาน',onclick:function(){
       if(!sel.value){toast('เลือกยศทีมงานก่อน');return}
+      if(!canAppointRole(sel.value)){toast('แต่งตั้งได้เฉพาะยศที่ต่ำกว่าคุณ');return}
       db.doc('staff/'+m.id).set({name:String(m.discord||'').slice(0,60),role:sel.value,created:Date.now(),uid:m.id}).then(function(){toast('แต่งตั้งแล้ว')}).catch(function(){toast('แต่งตั้งไม่สำเร็จ')})}}))}
   if(!locked)acts.append(armBtn('ลบ','กดอีกครั้งเพื่อลบ',async function(){
     await db.doc('members/'+m.id).delete();try{await db.doc('staff/'+m.id).delete()}catch(e){}toast('ลบแล้ว')}));
@@ -2058,7 +2101,7 @@ function renderStaffAdmin(){
   if(!staff.length){box.append(h('p',{class:'note',text:'ยังไม่มีทีมงาน เพิ่มชื่อด้านบน หรือแต่งตั้งจากแท็บ สมาชิก'}));return}
   var order={};roles.forEach(function(r,i){order[r.code]=i});
   staff.slice().sort(function(a,b){return (order[a.role]==null?99:order[a.role])-(order[b.role]==null?99:order[b.role])}).forEach(function(x){
-    var locked=rankOf(x.role)<=myRank&&!isOwner;
+    var locked=rankOf(x.role)<=myRank&&!isOwner,noAppoint=!canAppointRole(x.role);
     var mem=members.find(function(m){return m.id===x.id});
     var nm=h('input',{type:'text',maxlength:60,value:x.name||'','aria-label':'ชื่อ Discord'});
     nm.addEventListener('blur',function(){
@@ -2075,13 +2118,16 @@ function renderStaffAdmin(){
         pr.then(function(){toast('บันทึกอีเมลแล้ว')}).catch(function(){toast('บันทึกไม่สำเร็จ')})})}
     var rs=roleSelect(x.role,'ยศของ '+(x.name||''));
     rs.addEventListener('change',function(){
+      if(!canAppointRole(rs.value)){toast('เปลี่ยนได้เฉพาะยศที่ต่ำกว่าคุณ');rs.value=x.role;return}
       db.doc('staff/'+x.id).set(Object.assign(staffData(x),{role:rs.value})).then(function(){toast('เปลี่ยนยศแล้ว')}).catch(function(){toast('เปลี่ยนยศไม่สำเร็จ')})});
     var del=armBtn(mem?'ถอนสิทธิ์':'ลบ','กดอีกครั้งเพื่อยืนยัน',async function(){await db.doc('staff/'+x.id).delete();try{await db.doc('staffpriv/'+x.id).delete()}catch(e){}toast(mem?'ถอนสิทธิ์แล้ว กลับเป็นสมาชิก MEMBER':'ลบออกจากรายชื่อแล้ว')});
     if(locked){nm.disabled=true;rs.disabled=true;if(em.tagName==='INPUT')em.disabled=true;del.disabled=true}
+    if(noAppoint){rs.disabled=true;del.disabled=true;del.title='ต้องมีสิทธิ์ "แต่งตั้ง/ถอนทีมงาน"'}
     box.append(h('div',{class:'srow2'},nm,em,rs,del))})}
 async function addStaff(){
   var name=$('sfName').value.trim(),email=$('sfEmail').value.trim(),role=$('sfRole').value;
   if(!name){toast('ใส่ชื่อ Discord ก่อน');return}
+  if(!canAppointRole(role)){toast(canAppoint()?'เพิ่มได้เฉพาะยศที่ต่ำกว่าคุณ':'ต้องมีสิทธิ์ "แต่งตั้ง/ถอนทีมงาน"');return}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('อีเมลไม่ถูกต้อง');return}
   try{
     var ref=await db.collection('staff').add({name:name.slice(0,60),role:role,created:Date.now()});
@@ -3070,9 +3116,11 @@ async function boot(){
     db.collection('wallets').doc(uid).collection('logs').orderBy('at','desc').limit(300).onSnapshot(onLogs,function(){logsOk=false;logsLoaded=true;if(pfVisible())renderProfile()});
     db.doc('review/'+uid).onSnapshot(function(s){myReview=s.exists?s.data():null;renderApplyState()},function(){});
   }
+  /* เรียกซ้ำได้ทุกครั้งที่สิทธิ์เปลี่ยน: ส่วนไหนเพิ่งได้สิทธิ์ก็เริ่มโหลดส่วนนั้น (กันบั๊กสิทธิ์มาทีหลังแล้วรายชื่อขึ้น 0) */
+  var subApps=false,subMem=false;
   startAdmin=function(){
-    if(can('a:apps')||can('a:schedule')){db.collection('applications').onSnapshot(onApps,onAppsErr);db.collection('review').onSnapshot(onReviews,function(){});db.collection('adminnotes').onSnapshot(onNotes,function(){});setTimeout(function(){if(!adminGot)loadAdminOnce()},5000)}
-    if(can('a:members')||can('a:staff')){db.collection('staffpriv').onSnapshot(onStaffPriv,function(){});db.collection('members').onSnapshot(onMembers,function(){})}
+    if(!subApps&&(can('a:apps')||can('a:schedule'))){subApps=true;db.collection('applications').onSnapshot(onApps,onAppsErr);db.collection('review').onSnapshot(onReviews,function(){});db.collection('adminnotes').onSnapshot(onNotes,function(){});setTimeout(function(){if(!adminGot)loadAdminOnce()},5000)}
+    if(!subMem&&(canMembers()||can('a:staff'))){subMem=true;db.collection('staffpriv').onSnapshot(onStaffPriv,function(){});db.collection('members').onSnapshot(onMembers,function(){subMem=false})}
   };
   recalc();
   if(uid)db.doc('wallets/'+uid).onSnapshot(function(s){coinsOk=true;coins=s.exists?(+s.data().coins||0):0;renderCoins()},function(e){if(e&&e.code==='permission-denied'){coinsOk=false;coins=0;renderCoins()}});
