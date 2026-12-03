@@ -184,6 +184,9 @@ button.rowlink:hover{background:var(--surface2)}
 .brst{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.brtag{display:inline-flex;align-items:center;gap:4px}.brtag.gold{color:#F5C451}.tico{flex:none}
 .brtog{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:700;background:transparent;color:var(--muted);cursor:pointer}.brtog.on{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.brtog:hover{border-color:var(--ink)}
 .brr.k-high .brtog{opacity:.75}
+.brsel{border:1.5px solid var(--line);border-radius:999px;padding:3px 8px;font:inherit;font-size:12.5px;font-weight:700;background:var(--surface2);color:var(--muted);cursor:pointer}
+.brsel.s-allow{color:var(--ok);border-color:var(--ok)}.brsel.s-staff{color:var(--cyan,#2DD4BF);border-color:var(--cyan,#2DD4BF)}.brsel.s-danger{color:var(--warn);border-color:var(--warn)}.brsel.s-owner{color:#F5C451;border-color:#F5C451}
+.risklist{margin:4px 0 8px;padding-left:20px}.risklist li{margin:2px 0}
 .bric{display:inline-grid;place-items:center;width:20px;height:20px;font-size:16px;flex:none}.brn{display:flex;align-items:center;gap:6px;min-width:0}.brn input{width:18px;height:18px;accent-color:var(--accent);flex:none}.brr{cursor:pointer}.brr[hidden]{display:none}.brtag.off{color:var(--muted)}
 .botgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
 .botcard{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--surface);display:grid;gap:10px;margin-bottom:14px}.botcard.dirty{border-color:var(--yellow)}
@@ -2699,33 +2702,30 @@ function renderBotsPane(force){
   if(dcRoleTable){tbl=h('div',{class:'brwrap'});
     if(!dcRoles)tbl.append(h('p',{class:'note',text:dcRolesBusy?'กำลังโหลดยศจากดิส...':(dcRolesErr?'⚠ '+dcRolesErr:'')}));
     else{
-      var allow=prizeSet(),nA=dcRoles.filter(function(r){return allow[r.id]&&!r.why}).length;
+      var nA=dcRoles.filter(roleUsable).length;
       var q=h('input',{type:'search',placeholder:'ค้นหายศ','aria-label':'ค้นหายศ',class:'brq'});
       var onlyA=h('input',{type:'checkbox','aria-label':'แสดงเฉพาะยศที่อนุญาต'});
       var list=h('div',{class:'brtbl'});
       var filt=function(){var v=q.value.trim().toLowerCase();list.querySelectorAll('.brr').forEach(function(row){row.hidden=!!((v&&row.dataset.n.indexOf(v)<0)||(onlyA.checked&&row.dataset.a!=='1'))})};
       q.addEventListener('input',filt);onlyA.addEventListener('change',filt);
-      var top=roles[0]&&roles[0].code;
       dcRoles.forEach(function(r){
-        var high=r.high!=null?!!r.high:r.why==='high',danger=r.danger!=null?!!r.danger:r.why==='danger';
-        var kind=rev[r.id]&&rev[r.id]===top?'owner':(rev[r.id]||r.why==='staff')?'staff':high?'high':danger?'danger':r.why==='member'?'member':'normal';
-        var on=!!allow[r.id],lab=null,tog=null;
-        if(kind==='owner')lab=h('span',{class:'brtag gold'},'👑 ยศเจ้าของดิส');
-        else if(kind==='staff')lab=h('span',{class:'brtag staff'},'🛠️ ยศทีมงาน ไม่อนุญาตให้ใช้');
-        else if(kind==='danger')lab=h('span',{class:'brtag warn'},'☠️ อันตราย ห้ามแก้ไข');
-        else if(kind==='member')lab=h('span',{class:'brtag off'},'⛔ ยศ Member ไม่อนุญาตให้ใช้');
-        else if(kind==='high')lab=h('span',{class:'brtag bad'},'❗ ยศสูงกว่าบอท');
-        if(kind==='normal'||kind==='high'){
-          tog=h('button',{type:'button',class:'brtog '+(on?'on':''),'aria-pressed':String(on),title:kind==='high'?'ตั้งได้เพื่อความเป็นระเบียบ แต่บอทใส่ยศที่สูงกว่าตัวเองไม่ได้ จึงยังใช้งานจริงไม่ได้':'กดเพื่อสลับ อนุญาต / ไม่อนุญาต',text:on?'✓ อนุญาต':'⛔ ไม่อนุญาต'});
-          tog.addEventListener('click',async function(){var cur=((dcPrize&&dcPrize.allow)||[]).map(String),want=!on;
-            if(want&&cur.indexOf(r.id)<0)cur.push(r.id);if(!want)cur=cur.filter(function(x){return x!==r.id});
-            tog.disabled=true;try{await db.doc('site/dcprize').set({allow:cur.slice(0,200),by:uid,updated:Date.now()});on=want;tog.className='brtog '+(on?'on':'');tog.textContent=on?'✓ อนุญาต':'⛔ ไม่อนุญาต';tog.setAttribute('aria-pressed',String(on));row.dataset.a=on&&kind==='normal'?'1':'';
-              toast((on?'อนุญาตยศ ':'ไม่อนุญาตยศ ')+r.name+(on&&kind==='high'?' (ยังใช้จริงไม่ได้ เพราะสูงกว่ายศบอท)':''))}catch(e){toast('บันทึกไม่สำเร็จ')}tog.disabled=false})}
-        var row=h('div',{class:'brr k-'+kind},h('span',{class:'brn'},r.icon?h('span',{class:'bric'},iconEl(r.icon,20)):h('i',{class:'cdot',style:'background:'+(r.color||'#99AAB5')}),h('b',{text:r.name}),r.dup?h('small',{class:'note',text:' (…'+r.id.slice(-4)+')'}):null),
-          h('span',{class:'brst'},lab,tog),
-          h('small',{class:'note',text:used[r.id]?'ใช้ในกล่อง: '+used[r.id].filter(function(x,i,a){return a.indexOf(x)===i}).join(', '):''}));
-        row.dataset.n=r.name.toLowerCase();row.dataset.a=on&&kind==='normal'?'1':'';list.append(row)});
-      tbl.append(h('p',{class:'note',text:'กดปุ่มเพื่อสลับ ✓ อนุญาต / ⛔ ไม่อนุญาต ให้ยศใส่เป็นรางวัลในกล่องสุ่มได้ (ใช้งานได้ '+nA+' ยศ) · ตอนแก้กล่อง "เลือกยศจากดิส" จะโชว์เฉพาะยศที่อนุญาต · 👑 เจ้าของดิส / 🛠 ทีมงาน / ☠️ อันตราย ล็อกไว้ · ❗ ยศสูงกว่าบอท ตั้งได้แต่ใช้จริงไม่ได้จนกว่าจะเลื่อนยศบอทขึ้น'}),
+        var stt=roleState(r),high=roleHigh(r);
+        var sel=h('select',{class:'brsel s-'+stt,'aria-label':'สถานะยศ '+r.name});
+        ROLE_STATES.forEach(function(x){var o=h('option',{value:x[0],text:x[1]});if(x[0]===stt)o.selected=true;sel.append(o)});
+        sel.addEventListener('change',function(){var want=sel.value;sel.value=stt;
+          var go=async function(){sel.disabled=true;try{await saveRoleState(r,want);stt=want;sel.value=want;sel.className='brsel s-'+want;row.dataset.a=want==='allow'&&!high?'1':'';
+            toast('ตั้งยศ '+r.name+' เป็น "'+ROLE_STATES.find(function(x){return x[0]===want})[1].replace(/^\S+\s/,'')+'" แล้ว'+(want==='allow'&&high?' (ยังใช้จริงไม่ได้ เพราะสูงกว่ายศบอท)':''));return true}catch(e){toast('บันทึกไม่สำเร็จ');return false}finally{sel.disabled=false}};
+          var risk=roleRisk(r);
+          if(want==='allow'&&risk.length){askBox('⚠️ ยศนี้มีสิทธิ์ระดับสูง',[h('p',null,'ยศ ',h('b',{text:r.name}),' มี:'),h('ul',{class:'risklist'},risk.map(function(x){return h('li',{text:x})})),
+            h('p',{class:'bwarn',text:'ถ้าใส่เป็นรางวัลในกล่อง คนที่สุ่มได้จะได้ยศนี้พร้อมสิทธิ์ทั้งหมดด้านบน ยืนยันว่าจะอนุญาตไหม?'})],'ยืนยัน อนุญาต',go,true);return}
+          go()});
+        var tags=h('span',{class:'brst'},sel);
+        if(high)tags.append(h('span',{class:'brtag bad',title:'บอทใส่ยศที่สูงกว่าหรือเท่ากับตัวเองไม่ได้ จะใช้ได้เมื่อเจ้าของดิสเลื่อนยศบอทขึ้น',text:'❗ ยศสูงกว่าบอท'}));
+        if(roleDanger(r)&&stt!=='danger')tags.append(h('span',{class:'brtag warn',title:roleRisk(r).join(', '),text:'☠️ มีสิทธิ์สูง'}));
+        var row=h('div',{class:'brr'},h('span',{class:'brn'},r.icon?h('span',{class:'bric'},iconEl(r.icon,20)):h('i',{class:'cdot',style:'background:'+(r.color||'#99AAB5')}),h('b',{text:r.name}),r.dup?h('small',{class:'note',text:' (…'+r.id.slice(-4)+')'}):null),
+          tags,h('small',{class:'note',text:used[r.id]?'ใช้ในกล่อง: '+used[r.id].filter(function(x,i,a){return a.indexOf(x)===i}).join(', '):''}));
+        row.dataset.n=r.name.toLowerCase();row.dataset.a=stt==='allow'&&!high?'1':'';list.append(row)});
+      tbl.append(h('p',{class:'note',text:'ตั้งสถานะให้แต่ละยศ: ✓ อนุญาต = ใส่เป็นรางวัลในกล่องได้ (ใช้งานได้ '+nA+' ยศ) · ⛔ ไม่อนุญาต / 🛠️ ทีมงาน / ☠️ อันตราย / 👑 เจ้าของดิส = ใช้เป็นรางวัลไม่ได้ · ยศที่มีสิทธิ์สูงจะเตือนก่อนอนุญาต · ❗ ยศสูงกว่าบอท ตั้งได้แต่ใช้จริงไม่ได้จนกว่าเจ้าของดิสจะเลื่อนยศบอทขึ้น'}),
         h('div',{class:'brtools'},q,h('label',{class:'mini2'},onlyA,'แสดงเฉพาะยศที่อนุญาต')),list)}}
   var nMap=Object.keys(rev).length;
   var dcSec=h('section',{class:'botcard'},h('div',{class:'bch'},h('b',{text:'🛰 ดิสคอร์ด LA101'})),
@@ -3714,6 +3714,19 @@ var DC_WHY={staff:'⛔ เป็นยศทีมงาน ใช้เป็�
 /* ยศที่อนุญาตเป็นรางวัล: site/dcprize.allow + ยศรางวัลแบบเก่าใน dcsync.prizes */
 function toolIcon(){var ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('width','14');sv.setAttribute('height','14');sv.setAttribute('aria-hidden','true');sv.setAttribute('class','tico');
   ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.6-.6-2.1z','M15 15l5 5','M17.5 13.5l2-2 3 3-2 2','M4 4l6 6'].forEach(function(d){var pa=document.createElementNS(ns,'path');pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','currentColor');pa.setAttribute('stroke-width','2');pa.setAttribute('stroke-linecap','round');pa.setAttribute('stroke-linejoin','round');sv.append(pa)});return sv}
+var ROLE_STATES=[['deny','⛔ ไม่อนุญาต'],['allow','✓ อนุญาต'],['staff','🛠️ ทีมงาน'],['danger','☠️ อันตราย'],['owner','👑 เจ้าของดิส']];
+function roleHigh(r){return r.high!=null?!!r.high:r.why==='high'}
+function roleDanger(r){return r.danger!=null?!!r.danger:r.why==='danger'}
+function roleMapped(r){var m=dcCfg.map||{},c=null;Object.keys(m).forEach(function(k){if(m[k]===r.id)c=k});return c}
+/* สถานะยศ: ที่ตั้งเองใน site/dcprize.state ก่อน ไม่งั้นเดาให้จากยศในดิส */
+function roleState(r){var st=dcPrize&&dcPrize.state&&dcPrize.state[r.id];if(st&&ROLE_STATES.some(function(x){return x[0]===st}))return st;
+  if(prizeSet()[r.id])return 'allow';var mc=roleMapped(r);if(mc&&roles[0]&&mc===roles[0].code)return 'owner';
+  if(mc||r.why==='staff')return 'staff';if(roleDanger(r))return 'danger';return 'deny'}
+function roleUsable(r){return roleState(r)==='allow'&&!roleHigh(r)}
+function roleRisk(r){var o=(r.risk||[]).slice();var mc=roleMapped(r);if(mc)o.push('ผูกกับตำแหน่ง '+mc+' ในเว็บ (คนที่ได้จะกลายเป็นทีมงาน '+mc+' ในเว็บเมื่อซิงก์ยศ)');if(r.id===dcCfg.member)o.push('เป็นยศ Member');if(!o.length&&roleDanger(r))o.push('สิทธิ์จัดการเซิร์ฟเวอร์');return o}
+async function saveRoleState(r,want){var cur=Object.assign({},(dcPrize&&dcPrize.state)||{});cur[r.id]=want;
+  var allow=((dcPrize&&dcPrize.allow)||[]).map(String).filter(function(x){return x!==r.id});if(want==='allow')allow.push(r.id);
+  await db.doc('site/dcprize').set({allow:allow.slice(0,200),state:cur,by:uid,updated:Date.now()})}
 function prizeSet(){var o={};((dcPrize&&dcPrize.allow)||[]).forEach(function(id){o[String(id)]=1});(dcCfg.prizes||[]).forEach(function(x){if(x&&x.id)o[String(x.id)]=1});return o}
 function dcRoleOf(rid){return (dcRoles||[]).find(function(r){return r.id===rid})||null}
 function dcStatus(rid){
@@ -3722,14 +3735,14 @@ function dcStatus(rid){
   if(dcRolesBusy)return {cls:'',t:'กำลังตรวจกับดิส...'};
   if(!dcRoles)return {cls:'warn',t:dcRolesErr?'⚠ ตรวจกับดิสไม่ได้: '+dcRolesErr:'ยังไม่ได้ตรวจกับดิส'};
   var r=dcRoleOf(rid);if(!r)return {cls:'bad',t:'⚠ ไม่พบยศนี้ในดิส LA101'};
-  if(r.why)return {cls:'bad',t:DC_WHY[r.why]||'⚠ ใช้ยศนี้ไม่ได้',r:r};
-  if(!prizeSet()[rid])return {cls:'bad',t:'⚠ ยศ '+r.name+' ยังไม่ได้อนุญาตให้ใส่ในกล่อง (ติ๊กที่ หลังบ้าน > ดิส & บอท)',r:r};
-  return {cls:'ok',t:'✓ ยศ '+r.name+(r.dup?' · ชื่อซ้ำกับยศอื่น (เลขท้าย …'+r.id.slice(-4)+')':''),r:r}}
+  if(roleState(r)!=='allow')return {cls:'bad',t:'⚠ ยศ '+r.name+' ยังไม่ได้อนุญาตให้ใส่ในกล่อง (ติ๊กที่ หลังบ้าน > ดิส & บอท)',r:r};
+  if(roleHigh(r))return {cls:'bad',t:'❗ ยศ '+r.name+' สูงกว่ายศบอท บอทใส่ให้ไม่ได้ (ให้เจ้าของดิสเลื่อนยศบอทขึ้น)',r:r};
+  return {cls:roleRisk(r).length?'warn':'ok',t:'✓ ยศ '+r.name+(roleRisk(r).length?' · ☠️ มีสิทธิ์สูง':'')+(r.dup?' · ชื่อซ้ำกับยศอื่น (เลขท้าย …'+r.id.slice(-4)+')':''),r:r}}
 function paintDcStatus(){document.querySelectorAll('.cdst').forEach(function(el){var st=dcStatus(el.dataset.rid||'');el.className='cdst '+st.cls;el.replaceChildren(st.r&&st.r.color?h('i',{class:'cdot',style:'background:'+st.r.color}):'',st.t)});
   document.querySelectorAll('.cdpick').forEach(function(sel){fillDcPick(sel)})}
 function fillDcPick(sel){var cur=sel.dataset.rid||'';sel.replaceChildren(h('option',{value:'__',text:dcRoles?'🤖 เลือกยศจากดิส...':(dcRolesBusy?'กำลังโหลดยศจากดิส...':'🤖 โหลดรายชื่อยศจากดิส')}));
   sel.append(h('option',{value:'',text:'🎁 ไม่ให้ยศในดิส'}));
-  var al=prizeSet(),ok=(dcRoles||[]).filter(function(r){return al[r.id]&&!r.why});
+  var ok=(dcRoles||[]).filter(roleUsable);
   if(dcRoles&&!ok.length)sel.append(h('option',{value:'__x',disabled:true,text:'ยังไม่มียศที่อนุญาต · ไปติ๊กที่ หลังบ้าน > ดิส & บอท'}));
   ok.forEach(function(r){sel.append(h('option',{value:r.id,text:'● '+r.name+(r.dup?' (…'+r.id.slice(-4)+')':'')}))});
   sel.value='__'}
