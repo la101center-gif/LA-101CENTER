@@ -376,7 +376,56 @@ h2.sec::after{content:"";display:block;width:48px;height:5px;border-radius:3px;m
 .rpen{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;color:#14122E;background:var(--pc)}
 .rbody{padding:2px 18px 16px 18px;margin-left:calc(3ch + 12px);color:var(--muted);white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}
 .rced{margin:0 0 18px}
-.rcat{box-shadow:4px 4px 0 var(--sc,var(--accent));border-color:color-mix(in srgb,var(--sc,var(--accent)) 45%,var(--line))}
+/* ===== หน้ากฎ (แบบการ์ด) ===== */
+.rhero{margin:4px 0 18px}.rhe{color:var(--yellow);font-weight:800;font-size:14px}
+.rht{font-family:var(--font-display);font-size:clamp(26px,4vw,38px);line-height:1.15;margin:6px 0 6px}
+.rhs{color:var(--muted);margin:0}
+.rsec{font-family:var(--font-display);font-size:22px;margin:26px 0 14px;display:inline-block}
+.rsec::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--yellow))}
+.rmain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.rmain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rmain{grid-template-columns:1fr}}
+.rmc{display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:16px;box-shadow:4px 4px 0 var(--accent)}
+.rmn{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--mc);color:#14122E;font-weight:900}
+.rmc p{margin:0;font-weight:700;line-height:1.55;flex:1}
+.rml{align-self:flex-start;border:0;background:none;padding:0;color:var(--cyan);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.rml:hover{text-decoration:underline}
+.rpl{display:grid;gap:10px}
+.rpr{display:grid;grid-template-columns:40px 170px minmax(0,1fr);align-items:center;gap:10px;border:2px solid var(--line);border-left:6px solid var(--pc);border-radius:14px;background:var(--surface);padding:12px 16px}
+.rpn{color:var(--pc);font-size:20px}.rpt{color:var(--pc)}
+@media (max-width:620px){.rpr{grid-template-columns:32px minmax(0,1fr)}.rpr>span{grid-column:2}}
+.rcat{border:2px solid var(--line);border-radius:20px;background:var(--surface);margin:0 0 16px;padding:6px 22px 8px;box-shadow:none;border-color:color-mix(in srgb,var(--sc,var(--accent)) 40%,var(--line))}
+.rcat.flash{animation:rflash 1.4s ease}
+@keyframes rflash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 60%,transparent)}100%{box-shadow:none}}
+html.nomo .rcat.flash{animation:none}
+.rcat .rch{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin:0}
+.rcat .rch h4{margin:0;font-family:var(--font-display);font-size:20px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.rcc{margin-left:auto;color:var(--muted);font-size:13px;font-weight:600;flex:none}
+.rcat .rit{border-top:0;border-bottom:1px solid var(--line);padding:14px 0}.rcat .rit:last-child{border-bottom:0}
+.rih{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.rih b{font-size:17px}
+.rpill{font-size:12px;font-weight:800;border:2px solid var(--pc);color:var(--pc);border-radius:999px;padding:1px 12px}
+.rid{margin:6px 0 0;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}
+.rfootbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:2px dashed var(--line);border-radius:16px;padding:16px 20px;margin:6px 0 10px}
+.rfi{font-size:18px}.rft{color:var(--muted);flex:1;min-width:200px}.rfl{color:var(--cyan);font-weight:800;text-decoration:none}.rfl:hover{text-decoration:underline}
+/* ตัวเลือกสี */
+.swr{display:flex;flex-wrap:wrap;gap:6px}
+.swr .sw{width:26px;height:26px;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--c)!important;background-image:none!important;box-shadow:none!important;cursor:pointer;padding:0;opacity:1;filter:none;transform:none}
+.swr .sw[aria-checked="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.swr .sw::before,.swr .sw::after{content:none!important;display:none!important}
+.sw:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+/* ตัวแก้ส่วนหัว */
+.rped{margin:0 0 18px}.rped.dirty{border-color:var(--yellow)}.rped h3{margin:16px 0 8px}.rped h3:first-child{margin-top:0}
+.rpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (max-width:620px){.rpgrid{grid-template-columns:1fr}}
+.rpf{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.rpf input,.rpf select,.rprow input,.rprow select{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:7px 10px;min-width:0;width:100%;color:var(--ink);font:inherit}
+.rpl2{display:grid;gap:8px}
+.rprow{display:grid;grid-template-columns:32px minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rprow.pen{grid-template-columns:32px minmax(0,1fr) 120px minmax(0,2fr)}.rprow.pen .swr,.rprow.pen .racts{grid-column:2 / -1}
+.rprow.pen .rpi{color:var(--pc)}
+.rpi{font-weight:900;color:var(--yellow)}
+@media (max-width:720px){.rprow,.rprow.pen{grid-template-columns:28px minmax(0,1fr)}.rprow>*:not(.rpi){grid-column:2}}
+.rpcol{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 10px}
+.rcodef{width:110px;flex:none}.rcode{text-align:center;font-weight:800}
+.rcmeta{align-items:flex-end}
 .rch .rcn{width:auto;min-width:34px;padding:0 8px}
 .rci{font-size:22px;line-height:1}.rct{min-width:0;overflow-wrap:anywhere}
 .rcc{margin-left:auto;font-family:var(--font-body,inherit);font-size:12px;font-weight:700;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:2px 10px;flex:none}
@@ -975,10 +1024,12 @@ html.nomo .sttop,html.nomo .sttop .stshine,html.nomo .sttop .crown{animation:non
 
 <!-- ประกาศ -->
 <section data-view="rules" hidden>
-  <h2 class="sec" data-sitepath="rulesTitle"></h2>
-  <p class="lead" data-sitepath="rulesLead"></p>
-  <div class="rulebar" id="ruleTools"><input type="search" id="ruleQ" placeholder="ค้นหากฎ เช่น สแปม โฆษณา เสียง" aria-label="ค้นหากฎ"><button class="btn" type="button" id="ruleAll">ขยายทั้งหมด</button><span class="note" id="ruleUpd"></span></div>
+  <div id="ruleHero"></div>
+  <div class="rulebar" id="ruleTools"><input type="search" id="ruleQ" placeholder="ค้นหากฎ เช่น สแปม โฆษณา B1-2" aria-label="ค้นหากฎ"><span class="note" id="ruleUpd"></span></div>
+  <div id="ruleMain"></div>
+  <div id="rulePens"></div>
   <div id="ruleList"></div>
+  <div id="ruleFoot"></div>
 </section>
 
 <!-- ผู้กระทำผิด -->
@@ -1337,11 +1388,17 @@ function renderHomeRoles(){
 
 /* ---------- routing ---------- */
 var ROUTES=['home','info','rules','offenders','team','news','apply','crates','admin','profile'];
+/* ข้อมูลที่ไม่ได้ใช้ทุกหน้า โหลดตอนเข้าหน้านั้นครั้งแรก แล้วอัปเดตสดต่อไป */
+var LAZY={},lazyOn={},rulesLoaded=false,offLoaded=false;
+var NEED={crates:['crates'],admin:['crates','slots'],apply:['slots'],rules:['rulecats','offenders'],offenders:['offenders','rulecats'],profile:['logs','crates']};
+function needData(v){(NEED[v]||[]).forEach(function(k){if(lazyOn[k]||!LAZY[k])return;lazyOn[k]=true;try{LAZY[k]()}catch(e){delete lazyOn[k]}})}
+function curView(){var r=location.hash.slice(1);if(r.indexOf('profile/')===0)r='profile';if(r==='applicants')r='admin';return ROUTES.indexOf(r)<0?'home':r}
 function route(){
   var r=location.hash.slice(1),sub='';
   if(r.indexOf('profile/')===0){sub=r.slice(8);r='profile'}
   if(r==='applicants')r='admin';
   if(ROUTES.indexOf(r)<0||(r==='admin'&&!canAdmin()))r='home';
+  needData(r);
   document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==r});
   document.querySelectorAll('[data-tab]').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===r))});
   if(r==='info'){fit();if(needReflow){needReflow=false;reflow()}}
@@ -1811,13 +1868,25 @@ $('editToggle').addEventListener('change',function(){setEdit(this.checked)});
 $('ebDone').addEventListener('click',function(){setEdit(false);toast('บันทึกเรียบร้อย ออกจากโหมดแก้ไขแล้ว')});
 
 /* ---------- rules ---------- */
-var PEN={warn:{n:'เตือน',c:'var(--yellow)'},mute:{n:'มิวต์',c:'var(--cyan)'},kick:{n:'เตะ',c:'var(--purple)'},ban:{n:'แบน',c:'var(--accent)'}};
-var ruleCats=[],ruleDrafts={},ruleOpenAll=false;
+/* ---------- rules (หน้ากฎ: หัวหน้า · กฎหลัก · ระดับบทลงโทษ · กฎแต่ละหมวด · กล่องลิงก์ท้ายหน้า) ----------
+   site/rulespage = {eyebrow,title,date,sub,mainColor,main:[{t,cat}],pens:[{id,name,short,color,desc}],foot:{text,link,label}}
+   rulecats/{id}  = {code,title,color,order,items:[{n,d,pen,tbl}]}                                                   */
+var RPAL=[['#FFD43B','เหลือง'],['#FB923C','ส้ม'],['#FF2D55','แดง'],['#FB7185','ชมพูแดง'],['#F472B6','ชมพู'],['#A78BFA','ม่วง'],['#4F8CFF','น้ำเงิน'],['#2DD4BF','ฟ้าเขียว'],['#22C55E','เขียว'],['#94A3B8','เทา']];
+function palOk(c){return RPAL.some(function(x){return x[0]===c})}
+function palColor(c,def){return palOk(c)?c:def}
+var DEF_PENS=[{id:'warn',name:'ตักเตือน',short:'เตือน',color:'#FFD43B',desc:'ผิดเล็กน้อยหรือครั้งแรก'},{id:'mute',name:'จำกัดสิทธิ์',short:'มิวต์',color:'#2DD4BF',desc:'ทำซ้ำหลังถูกเตือน เช่น ปิดเสียง ห้ามพิมพ์ชั่วคราว'},
+  {id:'kick',name:'เตะ',short:'เตะ',color:'#A78BFA',desc:'ผิดปานกลาง ถูกนำออกแต่เข้าใหม่ได้'},{id:'tban',name:'แบนชั่วคราว',short:'แบนชั่วคราว',color:'#FB7185',desc:'ผิดรุนแรง ห้ามเข้าตามเวลาที่กำหนด'},
+  {id:'ban',name:'แบนถาวร',short:'แบน',color:'#FF2D55',desc:'ความผิดร้ายแรง'}];
+var rulePage={},PEN={};
+function rpPens(){var L=Array.isArray(rulePage.pens)&&rulePage.pens.length?rulePage.pens:DEF_PENS;return L.filter(function(p){return p&&p.id})}
+function rebuildPen(){PEN={};rpPens().forEach(function(p){PEN[p.id]={n:p.short||p.name,c:palColor(p.color,'#FFD43B'),full:p.name}})}
+rebuildPen();
+var ruleCats=[],ruleDrafts={},rpDraft=null;
 function ruleStr(v,n){return String(v==null?'':v).slice(0,n)}
-/* รหัสหมวดเป็นตัวอักษร A, B, C ... (เกิน Z เป็น AA, AB ...) ข้อในหมวดเป็น A1, A2 ... */
+/* รหัสหมวด: ตั้งเองได้ (B1, A6) ถ้าไม่ตั้งใช้ A, B, C ... · ข้อในหมวด = รหัส-เลข เช่น B1-2 */
 function ruleLetter(i){var s='';i=i+1;while(i>0){var r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=Math.floor((i-1)/26)}return s}
-var RCOLORS=['#FF2D55','#F5C451','#2DD4BF','#8B5CF6','#4F8CFF','#F472B6','#22C55E','#FB923C'];
-function ruleColor(c,ci){return safeColor(c.color,RCOLORS[ci%RCOLORS.length])}
+function catCode(c,ci){return ruleStr(c.code,8).trim()||ruleLetter(ci)}
+function ruleColor(c,ci){return palColor(c.color,RPAL[[2,0,7,5,6,4,8,1][ci%8]][0])}
 /* ตาราง: {cols:[...], rows:[{c:[...]}]} (Firestore เก็บ array ซ้อน array ไม่ได้ เลยห่อแถวเป็น {c:[]}) */
 var TBL_MAXC=8,TBL_MAXR=40,TBL_CELL=160;
 function tblClean(t){if(!t||!Array.isArray(t.cols))return null;
@@ -1828,58 +1897,133 @@ function tblText(t){if(!t)return '';return t.cols.join(' ')+' '+t.rows.map(funct
 function tblView(t){var tb=h('table',{class:'rtbl'}),hr=h('tr');t.cols.forEach(function(c){hr.append(h('th',{scope:'col',text:c}))});tb.append(h('thead',null,hr));
   var bd=h('tbody');t.rows.forEach(function(r){var tr=h('tr');r.c.forEach(function(c){tr.append(h('td',{text:c}))});bd.append(tr)});tb.append(bd);
   return h('div',{class:'rtwrap',tabindex:'0',role:'region','aria-label':'ตาราง'},tb)}
+/* ตัวเลือกสีจากชุดที่เตรียมไว้ */
+function swatches(cur,label,onPick){var w=h('div',{class:'swr',role:'radiogroup','aria-label':label});
+  RPAL.forEach(function(x){var b=h('button',{type:'button',class:'sw',role:'radio','aria-checked':String(cur===x[0]),'aria-label':x[1],title:x[1],style:'--c:'+x[0]});
+    b.addEventListener('click',function(){w.querySelectorAll('.sw').forEach(function(o){o.setAttribute('aria-checked',String(o===b))});onPick(x[0])});w.append(b)});return w}
 function onRuleCats(snap){
   ruleCats=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;if(!Array.isArray(o.items))o.items=[];return o}).sort(function(a,b){return (a.order||0)-(b.order||0)});
   renderRules()}
+function onRulePage(s){rulePage=s.exists?(s.data()||{}):{};rebuildPen();if(!(rpDraft&&rpDraft.dirty))rpDraft=null;renderRules()}
 function ruleEditing(){return !!(editMode&&can('e:rules')&&db)}
 function offEditing(){return !!(editMode&&can('e:offenders')&&db)}
 function infoEdit(){return !!(editMode&&can('e:info'))}
+function secHead(t){return h('h3',{class:'rsec',text:t})}
+function goCat(id){var el=document.getElementById('rc-'+id);if(!el)return;el.scrollIntoView({behavior:motionOn()?'smooth':'auto',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 function renderRules(){
   var box=$('ruleList');if(!box)return;
-  if(ruleEditing()){var ae=document.activeElement;if(ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;renderRuleEditors(box)}else renderRuleView(box);
-  var u=0;ruleCats.forEach(function(c){if((c.updated||0)>u)u=c.updated});
+  var ed=ruleEditing();
+  if(ed){var ae=document.activeElement;var sec=document.querySelector('[data-view="rules"]');if(ae&&sec&&sec.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return}
+  renderRuleHero(ed);
+  if(ed){$('ruleMain').replaceChildren();$('rulePens').replaceChildren();$('ruleFoot').replaceChildren();renderRuleEditors(box)}else renderRuleView(box);
+  var u=0;ruleCats.forEach(function(c){if((c.updated||0)>u)u=c.updated});if((rulePage.updated||0)>u)u=rulePage.updated;
   $('ruleUpd').textContent=u?'แก้ไขล่าสุด '+new Date(u).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}):'';
-  $('ruleTools').hidden=ruleEditing()||!ruleCats.length;
+  $('ruleTools').hidden=ed||!ruleCats.length;
   if(typeof renderOffenders==='function')renderOffenders()}
+function renderRuleHero(ed){
+  var hb=$('ruleHero');
+  if(ed){hb.replaceChildren(rulePageEditor());return}
+  var p=rulePage,sub=[p.date?'ประกาศใช้เมื่อ '+p.date:'',p.sub||''].filter(Boolean).join(' · ');
+  hb.replaceChildren(h('div',{class:'rhero'},h('div',{class:'rhe',text:p.eyebrow||'กฎของดิส'}),h('h2',{class:'rht',text:p.title||'กฎเซิร์ฟเวอร์'}),sub?h('p',{class:'rhs',text:sub}):''))}
 function renderRuleView(box){
-  box.replaceChildren();
-  var q=($('ruleQ').value||'').trim().toLowerCase(),shown=0;
+  var q=($('ruleQ').value||'').trim().toLowerCase(),p=rulePage;
+  /* กฎหลัก */
+  var mainBox=$('ruleMain');mainBox.replaceChildren();
+  var main=(Array.isArray(p.main)?p.main:[]).filter(function(m){return m&&m.t});
+  if(main.length&&!q){var mc=palColor(p.mainColor,'#FFD43B'),g=h('div',{class:'rmain',style:'--mc:'+mc});
+    main.forEach(function(m,i){var ci=ruleCats.findIndex(function(c){return c.id===m.cat}),c=ruleCats[ci];
+      g.append(h('div',{class:'rmc'},h('span',{class:'rmn',text:String(i+1)}),h('p',{text:m.t}),
+        c?h('button',{type:'button',class:'rml',text:'ดูรายละเอียด '+catCode(c,ci)+' →',onclick:function(){goCat(c.id)}}):''))});
+    mainBox.append(secHead('กฎหลัก '+main.length+' ข้อ'),g)}
+  /* ระดับบทลงโทษ */
+  var penBox=$('rulePens');penBox.replaceChildren();
+  var pens=rpPens();
+  if(pens.length&&!q&&(main.length||ruleCats.length)){var pl=h('div',{class:'rpl'});
+    pens.forEach(function(x,i){var c=palColor(x.color,'#FFD43B');pl.append(h('div',{class:'rpr',style:'--pc:'+c},h('b',{class:'rpn',text:String(i+1)}),h('b',{class:'rpt',text:x.name||''}),h('span',{text:x.desc||''})))});
+    penBox.append(secHead('ระดับบทลงโทษ'),pl)}
+  /* กฎแต่ละหมวด */
+  box.replaceChildren();var shown=0;
+  if(ruleCats.length)box.append(secHead('กฎแต่ละหมวด'));
   ruleCats.forEach(function(c,ci){
-    var items=[];
-    c.items.forEach(function(it,ii){
-      var L=ruleLetter(ci);
-      if(!q||(String(it.n)+' '+String(it.d)+' '+String(c.title)+' '+tblText(it.tbl)+' '+L+(ii+1)).toLowerCase().indexOf(q)>=0)items.push({it:it,n:L+(ii+1)})});
+    var code=catCode(c,ci),items=[];
+    c.items.forEach(function(it,ii){var n=code+'-'+(ii+1);
+      if(!q||(String(it.n)+' '+String(it.d)+' '+String(c.title)+' '+tblText(it.tbl)+' '+n+' '+code).toLowerCase().indexOf(q)>=0)items.push({it:it,n:n})});
     if(!items.length)return;shown++;
-    var card=h('section',{class:'rcat',style:'--sc:'+ruleColor(c,ci)},
-      h('h3',{class:'rch'},h('span',{class:'rcn',text:ruleLetter(ci)}),c.icon?h('span',{class:'rci','aria-hidden':'true',text:c.icon}):null,h('span',{class:'rct',text:c.title||'หมวด'}),h('span',{class:'rcc',text:c.items.length+' ข้อ'})),
-      c.desc?h('p',{class:'rcd',text:c.desc}):null);
-    items.forEach(function(x){
-      var pen=PEN[x.it.pen];
-      var d=h('details',{class:'rit'},
-        h('summary',null,h('span',{class:'rin',text:x.n}),h('span',{class:'rtt',text:x.it.n||''}),pen?h('span',{class:'rpen',style:'--pc:'+pen.c,text:'โทษ: '+pen.n}):null),
-        h('div',{class:'rbody'},x.it.d||!x.it.tbl?h('div',{class:'rtx',text:x.it.d||'ไม่มีรายละเอียดเพิ่มเติม'}):null,x.it.tbl&&x.it.tbl.cols?tblView(x.it.tbl):null));
-      if(ruleOpenAll||q)d.open=true;
-      card.append(d)});
+    var card=h('section',{class:'rcat',id:'rc-'+c.id,style:'--sc:'+ruleColor(c,ci)},
+      h('div',{class:'rch'},h('h4',{text:code+'. '+(c.title||'หมวด')}),h('span',{class:'rcc',text:c.items.length+' ข้อ'})));
+    items.forEach(function(x){var pen=PEN[x.it.pen];
+      card.append(h('div',{class:'rit'},
+        h('div',{class:'rih'},h('b',{text:x.n+'. '+(x.it.n||'')}),pen?h('span',{class:'rpill',style:'--pc:'+pen.c,text:pen.n}):''),
+        x.it.d?h('p',{class:'rid',text:x.it.d}):'',x.it.tbl&&x.it.tbl.cols?tblView(x.it.tbl):''))});
     box.append(card)});
-  if(!shown)box.append(h('div',{class:'empty'},h('b',{text:q?'ไม่พบกฎที่ค้นหา':'ยังไม่มีกฎ'}),q?'ลองใช้คำอื่น':(canEdit?'กดแก้ไขเว็บที่มุมขวาบนเพื่อเพิ่มกฎ':'ทีมงานกำลังเตรียมกฎอยู่')))}
+  if(!shown&&db&&!rulesLoaded){box.replaceChildren(h('p',{class:'note',text:'กำลังโหลดกฎ...'}));return}
+  if(!shown)box.append(h('div',{class:'empty'},h('b',{text:q?'ไม่พบกฎที่ค้นหา':'ยังไม่มีกฎ'}),q?'ลองใช้คำอื่น':(canEdit?'กดแก้ไขเว็บที่มุมขวาบนเพื่อเพิ่มกฎ':'ทีมงานกำลังเตรียมกฎอยู่')));
+  /* กล่องลิงก์ท้ายหน้า */
+  var fb=$('ruleFoot');fb.replaceChildren();var f=p.foot||{};
+  if(f.text&&!q)fb.append(h('div',{class:'rfootbox'},h('span',{class:'rfi','aria-hidden':'true',text:'📌'}),h('span',{class:'rft',text:f.text}),
+    f.link&&ROUTES.indexOf(f.link)>=0?h('a',{class:'rfl',href:'#'+f.link,text:(f.label||'ไปดู')+' →'}):''))}
+/* ---- แก้ส่วนหัว / กฎหลัก / ระดับบทลงโทษ / กล่องท้ายหน้า ---- */
+var FOOT_LINKS=[['','ไม่ลิงก์'],['team','หน้าทีมงาน'],['info','หน้าข้อมูล'],['news','หน้าประกาศ'],['offenders','หน้าผู้กระทำผิด'],['apply','หน้าสมัครทีมงาน'],['crates','หน้ากล่องสุ่ม'],['home','หน้าแรก']];
+function rulePageEditor(){
+  if(!rpDraft){var p=rulePage;rpDraft={dirty:false,eyebrow:p.eyebrow||'กฎของดิส',title:p.title||'',date:p.date||'',sub:p.sub||'',mainColor:palColor(p.mainColor,'#FFD43B'),
+    main:clone(Array.isArray(p.main)?p.main:[]),pens:clone(rpPens()),foot:Object.assign({text:'',link:'',label:''},p.foot||{})}}
+  var d=rpDraft,card=h('section',{class:'editor rped'+(d.dirty?' dirty':'')});
+  var mark=function(){d.dirty=true;card.classList.add('dirty')};
+  function inp(lab,key,max,ph,obj){obj=obj||d;var i=h('input',{type:'text',maxlength:max,value:obj[key]||'',placeholder:ph||'','aria-label':lab});i.addEventListener('input',function(){obj[key]=i.value;mark()});return h('label',{class:'rpf'},h('span',{text:lab}),i)}
+  var mainL=h('div',{class:'rpl2'}),penL=h('div',{class:'rpl2'});
+  function catOpts(sel,val){sel.append(h('option',{value:'',text:'ไม่ลิงก์หมวด'}));ruleCats.forEach(function(c,ci){var o=h('option',{value:c.id,text:'ไปหมวด '+catCode(c,ci)+' '+(c.title||'')});if(c.id===val)o.selected=true;sel.append(o)})}
+  function mv(arr,i,dx,redraw){var j=i+dx;if(j<0||j>=arr.length)return;var x=arr[i];arr[i]=arr[j];arr[j]=x;mark();redraw()}
+  function drawMain(){mainL.replaceChildren();d.main.forEach(function(m,i){
+      var t=h('input',{type:'text',maxlength:120,value:m.t||'',placeholder:'ข้อความกฎหลักข้อ '+(i+1),'aria-label':'กฎหลักข้อ '+(i+1)});t.addEventListener('input',function(){m.t=t.value;mark()});
+      var s=h('select',{'aria-label':'ลิงก์ของกฎหลักข้อ '+(i+1)});catOpts(s,m.cat);s.addEventListener('change',function(){m.cat=s.value;mark()});
+      mainL.append(h('div',{class:'rprow'},h('b',{class:'rpi',text:String(i+1)}),t,s,h('div',{class:'racts'},
+        h('button',{type:'button',class:'btn sm',text:'↑','aria-label':'เลื่อนขึ้น',onclick:function(){mv(d.main,i,-1,drawMain)}}),h('button',{type:'button',class:'btn sm',text:'↓','aria-label':'เลื่อนลง',onclick:function(){mv(d.main,i,1,drawMain)}}),
+        h('button',{type:'button',class:'btn sm danger',text:'ลบ',onclick:function(){d.main.splice(i,1);mark();drawMain()}}))))});
+    mainL.append(h('button',{type:'button',class:'btn sm add',text:'+ เพิ่มกฎหลัก',onclick:function(){if(d.main.length>=16){toast('ได้สูงสุด 16 ข้อ');return}d.main.push({t:'',cat:''});mark();drawMain()}}))}
+  function drawPens(){penL.replaceChildren();d.pens.forEach(function(x,i){
+      var n=h('input',{type:'text',maxlength:30,value:x.name||'',placeholder:'ชื่อระดับ เช่น ตักเตือน','aria-label':'ชื่อระดับ '+(i+1)});n.addEventListener('input',function(){x.name=n.value;mark()});
+      var sh=h('input',{type:'text',maxlength:16,value:x.short||'',placeholder:'คำบนป้าย เช่น เตือน','aria-label':'คำบนป้ายของระดับ '+(i+1),class:'rpshort'});sh.addEventListener('input',function(){x.short=sh.value;mark()});
+      var ds=h('input',{type:'text',maxlength:120,value:x.desc||'',placeholder:'คำอธิบาย','aria-label':'คำอธิบายระดับ '+(i+1)});ds.addEventListener('input',function(){x.desc=ds.value;mark()});
+      var used=ruleCats.some(function(c){return c.items.some(function(it){return it.pen===x.id})})||offenders.some(function(o){return o.pen===x.id});
+      penL.append(h('div',{class:'rprow pen',style:'--pc:'+palColor(x.color,'#FFD43B')},h('b',{class:'rpi',text:String(i+1)}),n,sh,ds,
+        swatches(palColor(x.color,'#FFD43B'),'สีของระดับ '+(i+1),function(c){x.color=c;mark();drawPens()}),
+        h('div',{class:'racts'},h('button',{type:'button',class:'btn sm',text:'↑','aria-label':'เลื่อนขึ้น',onclick:function(){mv(d.pens,i,-1,drawPens)}}),h('button',{type:'button',class:'btn sm',text:'↓','aria-label':'เลื่อนลง',onclick:function(){mv(d.pens,i,1,drawPens)}}),
+          h('button',{type:'button',class:'btn sm danger',text:'ลบ',title:used?'ระดับนี้ถูกใช้ในข้อกฎ/ผู้กระทำผิดอยู่':'',onclick:function(){if(used){toast('ระดับนี้ถูกใช้ในข้อกฎหรือรายชื่อผู้กระทำผิดอยู่ เปลี่ยนก่อนแล้วค่อยลบ');return}d.pens.splice(i,1);mark();drawPens()}}))))});
+    penL.append(h('button',{type:'button',class:'btn sm add',text:'+ เพิ่มระดับ',onclick:function(){if(d.pens.length>=10){toast('ได้สูงสุด 10 ระดับ');return}d.pens.push({id:'p'+Date.now().toString(36),name:'',short:'',color:'#94A3B8',desc:''});mark();drawPens()}}))}
+  drawMain();drawPens();
+  var fl=h('select',{'aria-label':'ลิงก์ของกล่องท้ายหน้า'});FOOT_LINKS.forEach(function(x){var o=h('option',{value:x[0],text:x[1]});if(d.foot.link===x[0])o.selected=true;fl.append(o)});fl.addEventListener('change',function(){d.foot.link=fl.value;mark()});
+  card.append(h('h3',{text:'ส่วนหัวของหน้ากฎ'}),
+    h('div',{class:'rpgrid'},inp('ข้อความเล็กด้านบน','eyebrow',30,'กฎของดิส'),inp('ชื่อหน้า','title',80,'กฎเซิร์ฟเวอร์ LA 101 COMMUNITY'),inp('วันที่ประกาศใช้','date',40,'12 พ.ย. 2569'),inp('คำอธิบาย','sub',160,'การเข้าร่วมเซิร์ฟเวอร์ถือว่ายอมรับกฎทั้งหมด')),
+    h('h3',{text:'กฎหลัก'}),h('div',{class:'rpcol'},h('span',{class:'note',text:'สีการ์ดกฎหลัก'}),swatches(d.mainColor,'สีการ์ดกฎหลัก',function(c){d.mainColor=c;mark()})),mainL,
+    h('h3',{text:'ระดับบทลงโทษ'}),h('p',{class:'note',text:'"คำบนป้าย" คือคำที่ขึ้นในป้ายโทษของแต่ละข้อกฎ'}),penL,
+    h('h3',{text:'กล่องลิงก์ท้ายหน้า (ไม่ใส่ข้อความ = ไม่แสดง)'}),
+    h('div',{class:'rpgrid'},inp('ข้อความ','text',160,'หน้าที่ของแต่ละยศ (A6) อยู่ในหน้าทีมงาน',d.foot),inp('คำบนลิงก์','label',40,'ดูหน้าที่ของแต่ละยศ',d.foot),h('label',{class:'rpf'},h('span',{text:'ลิงก์ไปหน้า'}),fl)),
+    h('div',{class:'rfoot'},h('button',{type:'button',class:'btn pri',text:'บันทึกส่วนนี้',onclick:saveRulePage}),h('button',{type:'button',class:'btn',text:'ยกเลิกการแก้',onclick:function(){rpDraft=null;renderRules()}})));
+  return card}
+async function saveRulePage(){
+  var d=rpDraft;if(!d)return;
+  var pens=[],ids={};d.pens.forEach(function(x){var nm=ruleStr(x.name,30).trim();if(!nm)return;var id=String(x.id||'').slice(0,20)||('p'+Date.now().toString(36));if(ids[id])return;ids[id]=1;
+    pens.push({id:id,name:nm,short:ruleStr(x.short,16).trim()||nm,color:palColor(x.color,'#FFD43B'),desc:ruleStr(x.desc,120).trim()})});
+  var doc={eyebrow:ruleStr(d.eyebrow,30).trim(),title:ruleStr(d.title,80).trim(),date:ruleStr(d.date,40).trim(),sub:ruleStr(d.sub,160).trim(),mainColor:palColor(d.mainColor,'#FFD43B'),
+    main:d.main.map(function(m){return {t:ruleStr(m.t,120).trim(),cat:String(m.cat||'').slice(0,60)}}).filter(function(m){return m.t}).slice(0,16),
+    pens:pens,foot:{text:ruleStr(d.foot.text,160).trim(),label:ruleStr(d.foot.label,40).trim(),link:FOOT_LINKS.some(function(x){return x[0]===d.foot.link})?d.foot.link:''},updated:Date.now()};
+  try{await db.doc('site/rulespage').set(doc);rpDraft=null;blurRules();renderRules();toast('บันทึกแล้ว')}catch(e){toast('บันทึกไม่สำเร็จ')}}
 function renderRuleEditors(box){
   box.replaceChildren();
-  if(!ruleCats.length)box.append(h('p',{class:'note',text:'ยังไม่มีกฎ กด + เพิ่มหมวด เพื่อเริ่ม'}));
+  if(!ruleCats.length)box.append(h('p',{class:'note',text:'ยังไม่มีหมวดกฎ กด + เพิ่มหมวด เพื่อเริ่ม'}));
   ruleCats.forEach(function(c,ci){box.append(ruleEditor(c,ci))});
   box.append(h('button',{type:'button',class:'btn add',text:'+ เพิ่มหมวด',onclick:addRuleCat}))}
-function ruleData(c){var o={title:c.title||'',order:c.order||0,items:c.items||[],updated:c.updated||Date.now()};if(c.color)o.color=c.color;if(c.icon)o.icon=c.icon;if(c.desc)o.desc=c.desc;return o}
+function ruleData(c){var o={title:c.title||'',order:c.order||0,items:c.items||[],updated:c.updated||Date.now()};if(c.color)o.color=c.color;if(c.code)o.code=c.code;return o}
 function ruleEditor(c,ci){
   var d=ruleDrafts[c.id];
-  if(!d||!d.dirty)d=ruleDrafts[c.id]={dirty:false,title:c.title||'',color:ruleColor(c,ci),icon:c.icon||'',desc:c.desc||'',items:clone(c.items)};
-  var card=h('section',{class:'editor rced'});
+  if(!d||!d.dirty)d=ruleDrafts[c.id]={dirty:false,title:c.title||'',code:c.code||'',color:ruleColor(c,ci),items:clone(c.items)};
+  var card=h('section',{class:'editor rced',style:'--sc:'+d.color});
   if(d.dirty)card.classList.add('dirty');
   var mark=function(){d.dirty=true;card.classList.add('dirty')};
-  var ttl=h('input',{type:'text',class:'rtitle',maxlength:60,value:d.title,placeholder:'ชื่อหมวด เช่น การพูดคุย','aria-label':'ชื่อหมวด '+(ci+1),oninput:function(){d.title=this.value;mark()}});
-  var col=h('input',{type:'color',value:d.color,'aria-label':'สีหมวด','title':'สีหมวด',oninput:function(){d.color=this.value;card.style.setProperty('--sc',this.value);mark()}});
-  var ico=h('input',{type:'text',class:'rico',maxlength:8,value:d.icon,placeholder:'ไอคอน 📜','aria-label':'ไอคอนหมวด (อีโมจิ)',oninput:function(){d.icon=this.value;mark()}});
-  var dsc=h('input',{type:'text',class:'rdesc',maxlength:160,value:d.desc,placeholder:'คำอธิบายหมวด สั้นๆ (ไม่ใส่ก็ได้)','aria-label':'คำอธิบายหมวด',oninput:function(){d.desc=this.value;mark()}});
-  card.style.setProperty('--sc',d.color);
+  var codeIn=h('input',{type:'text',class:'rcode',maxlength:8,value:d.code,placeholder:ruleLetter(ci),'aria-label':'รหัสหมวด (เช่น B1)',oninput:function(){d.code=this.value;mark();draw()}});
+  var ttl=h('input',{type:'text',class:'rtitle',maxlength:60,value:d.title,placeholder:'ชื่อหมวด เช่น ให้เกียรติกัน','aria-label':'ชื่อหมวด '+(ci+1),oninput:function(){d.title=this.value;mark()}});
   var list=h('div');
+  function code(){return ruleStr(d.code,8).trim()||ruleLetter(ci)}
   function tblEditor(it,label){
     var t=it.tbl,w=h('div',{class:'rtedit'});
     var grid=h('table',{class:'rtbl rtgrid'}),hr=h('tr');
@@ -1898,26 +2042,28 @@ function ruleEditor(c,ci){
   function draw(){
     list.replaceChildren();
     d.items.forEach(function(it,i){
-      var n=h('input',{type:'text',maxlength:80,value:it.n||'',placeholder:'หัวข้อกฎ สั้นๆ','aria-label':'หัวข้อข้อ '+ruleLetter(ci)+(i+1),oninput:function(){it.n=this.value;mark()}});
-      var t=h('textarea',{rows:2,maxlength:600,placeholder:'รายละเอียด / ตัวอย่าง (ไม่ใส่ก็ได้)','aria-label':'รายละเอียดข้อ '+ruleLetter(ci)+(i+1),oninput:function(){it.d=this.value;mark()}});
+      var lab='ข้อ '+code()+'-'+(i+1);
+      var n=h('input',{type:'text',maxlength:80,value:it.n||'',placeholder:'หัวข้อกฎ สั้นๆ','aria-label':'หัวข้อ'+lab,oninput:function(){it.n=this.value;mark()}});
+      var t=h('textarea',{rows:2,maxlength:600,placeholder:'รายละเอียด / ตัวอย่าง (ไม่ใส่ก็ได้)','aria-label':'รายละเอียด'+lab,oninput:function(){it.d=this.value;mark()}});
       t.value=it.d||'';
-      var s=h('select',{'aria-label':'โทษของข้อ '+ruleLetter(ci)+(i+1),onchange:function(){it.pen=this.value;mark()}});
+      var s=h('select',{'aria-label':'โทษของ'+lab,onchange:function(){it.pen=this.value;mark()}});
       s.append(h('option',{value:'',text:'ไม่ระบุโทษ'}));
-      Object.keys(PEN).forEach(function(k){s.append(h('option',{value:k,text:'โทษ: '+PEN[k].n}))});
+      rpPens().forEach(function(x){s.append(h('option',{value:x.id,text:'โทษ: '+(x.short||x.name)}))});
+      if(it.pen&&!PEN[it.pen])s.append(h('option',{value:it.pen,text:'⚠ ระดับที่ถูกลบไปแล้ว'}));
       s.value=it.pen||'';
       var mv=function(dx){return function(){var j=i+dx;if(j<0||j>=d.items.length)return;var x=d.items[i];d.items[i]=d.items[j];d.items[j]=x;mark();draw()}};
-      var del=h('button',{type:'button',class:'btn sm danger',text:'ลบ','aria-label':'ลบข้อ '+ruleLetter(ci)+(i+1),onclick:function(){d.items.splice(i,1);mark();draw()}});
-      var lab='ข้อ '+ruleLetter(ci)+(i+1);
+      var del=h('button',{type:'button',class:'btn sm danger',text:'ลบ','aria-label':'ลบ'+lab,onclick:function(){d.items.splice(i,1);mark();draw()}});
       if(it.tbl&&!Array.isArray(it.tbl.rows))it.tbl.rows=[];
       var tbBtn=it.tbl?null:h('button',{type:'button',class:'btn sm rtadd',text:'+ เพิ่มตาราง',onclick:function(){it.tbl={cols:['หัวข้อ','รายละเอียด'],rows:[{c:['','']}]};mark();draw()}});
-      list.append(h('div',{class:'ritem'},h('span',{class:'rin',text:ruleLetter(ci)+(i+1)}),n,s,
+      list.append(h('div',{class:'ritem'},h('span',{class:'rin',text:code()+'-'+(i+1)}),n,s,
         h('div',{class:'racts'},h('button',{type:'button',class:'btn sm',text:'↑','aria-label':'เลื่อนขึ้น',onclick:mv(-1)}),h('button',{type:'button',class:'btn sm',text:'↓','aria-label':'เลื่อนลง',onclick:mv(1)}),del),t,
         it.tbl?tblEditor(it,lab):h('div',{class:'rtaddw'},tbBtn)))})}
   draw();
   var arm=null,delBtn=h('button',{type:'button',class:'btn danger',text:'ลบหมวดนี้',onclick:function(){
     if(!arm){delBtn.textContent='กดอีกครั้งเพื่อยืนยันลบ';arm=setTimeout(function(){arm=null;delBtn.textContent='ลบหมวดนี้'},3000);return}
     clearTimeout(arm);deleteRuleCat(c)}});
-  card.append(h('h3',{text:'หมวด '+ruleLetter(ci)}),h('div',{class:'rcmeta'},col,ico,ttl),dsc,list,
+  card.append(h('h3',{text:'หมวดที่ '+(ci+1)}),h('div',{class:'rcmeta'},h('label',{class:'rpf rcodef'},h('span',{text:'รหัสหมวด'}),codeIn),h('label',{class:'rpf',style:'flex:1'},h('span',{text:'ชื่อหมวด'}),ttl)),
+    h('div',{class:'rpcol'},h('span',{class:'note',text:'สีหมวด'}),swatches(d.color,'สีหมวด',function(cc){d.color=cc;card.style.setProperty('--sc',cc);mark()})),list,
     h('div',{class:'rfoot'},
       h('button',{type:'button',class:'btn add',text:'+ เพิ่มข้อ',onclick:function(){d.items.push({n:'',d:'',pen:''});mark();draw()}}),
       h('button',{type:'button',class:'btn pri',text:'บันทึกหมวดนี้',onclick:function(){saveRuleCat(c,d)}}),
@@ -1929,8 +2075,8 @@ function ruleEditor(c,ci){
 function blurRules(){var a=document.activeElement;if(a&&a.blur)a.blur()}
 async function saveRuleCat(c,d){
   var items=d.items.map(function(it){var o={n:ruleStr(it.n,80).trim(),d:ruleStr(it.d,600).trim(),pen:PEN[it.pen]?it.pen:''};var t=tblClean(it.tbl);if(t)o.tbl=t;return o}).filter(function(it){return it.n||it.d||it.tbl});
-  var doc={title:ruleStr(d.title,60).trim()||'หมวดใหม่',order:c.order||0,items:items,updated:Date.now(),color:safeColor(d.color,'#FF2D55')};
-  var ic2=ruleStr(d.icon,8).trim();if(ic2)doc.icon=ic2;var ds2=ruleStr(d.desc,160).trim();if(ds2)doc.desc=ds2;
+  var doc={title:ruleStr(d.title,60).trim()||'หมวดใหม่',order:c.order||0,items:items,updated:Date.now(),color:palColor(d.color,'#FF2D55')};
+  var cd=ruleStr(d.code,8).trim();if(cd)doc.code=cd;
   try{
     await db.doc('rulecats/'+c.id).set(doc);
     delete ruleDrafts[c.id];blurRules();renderRules();toast('บันทึกหมวดแล้ว')}
@@ -1964,7 +2110,7 @@ function renderOffenders(){
   var ed=offEditing();
   $('offForm').hidden=!ed;
   box.replaceChildren();
-  if(!offenders.length){box.append(h('p',{class:'note',style:'margin:6px 0 0',text:db?(ed?'ยังไม่มีรายชื่อ กรอกฟอร์มด้านบนเพื่อเพิ่ม':'ยังไม่มีผู้กระทำผิดที่ถูกลงโทษ'):'เปิดผ่านลิงก์ที่แชร์เพื่อดูข้อมูล'}));return}
+  if(!offenders.length){box.append(h('p',{class:'note',style:'margin:6px 0 0',text:db&&!offLoaded?'กำลังโหลด...':db?(ed?'ยังไม่มีรายชื่อ กรอกฟอร์มด้านบนเพื่อเพิ่ม':'ยังไม่มีผู้กระทำผิดที่ถูกลงโทษ'):'เปิดผ่านลิงก์ที่แชร์เพื่อดูข้อมูล'}));return}
   offenders.forEach(function(o){
     var pen=PEN[o.pen];
     var when=o.created?new Date(o.created).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}):'';
@@ -1995,7 +2141,6 @@ async function deleteOffender(o){
 $('offAdd').addEventListener('click',addOffender);
 $('offName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addOffender()}});
 $('ruleQ').addEventListener('input',renderRules);
-$('ruleAll').addEventListener('click',function(){ruleOpenAll=!ruleOpenAll;this.textContent=ruleOpenAll?'ย่อทั้งหมด':'ขยายทั้งหมด';renderRules()});
 
 /* ---------- account / Discord login / account menu ---------- */
 var menuOpen=false,AV_DEFAULT=$('acctAv').innerHTML;
@@ -3414,10 +3559,11 @@ async function boot(){
   if(!db){showEmpty();return}
   var loadTimer=setTimeout(function(){if(!pagesLoaded){var e=$('pempty');if(!e.hidden)e.replaceChildren(h('b',{text:'ยังโหลดข้อมูลไม่ได้'}),'ตรวจสอบอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่')}},10000);
   db.collection('pages').onSnapshot(function(s){clearTimeout(loadTimer);onPages(s)},function(){});
-  db.collection('slots').onSnapshot(onSlots,function(){});
-  db.collection('crates').onSnapshot(onCrates,function(){});
-  db.collection('rulecats').onSnapshot(onRuleCats,function(){});
-  db.collection('offenders').onSnapshot(onOffenders,function(){});
+  /* โหลดเมื่อเข้าหน้านั้นครั้งแรก (ประหยัดโควตาอ่าน Firestore) ดู needData() */
+  LAZY.slots=function(){db.collection('slots').onSnapshot(onSlots,function(){delete lazyOn.slots})};
+  LAZY.crates=function(){db.collection('crates').onSnapshot(function(s){cratesLoaded=true;onCrates(s)},function(){delete lazyOn.crates})};
+  LAZY.rulecats=function(){db.doc('site/rulespage').onSnapshot(onRulePage,function(){});db.collection('rulecats').onSnapshot(function(s){rulesLoaded=true;onRuleCats(s)},function(){delete lazyOn.rulecats})};
+  LAZY.offenders=function(){db.collection('offenders').onSnapshot(function(s){offLoaded=true;onOffenders(s)},function(){delete lazyOn.offenders})};
   db.collection('staff').onSnapshot(function(s){onStaff(s);recalc()},function(){});
   db.doc('site/main').onSnapshot(onSite,function(){});
   db.doc('site/roles').onSnapshot(function(s){var o=(s.exists&&s.data())||{};customPerms=Array.isArray(o.customPerms)?o.customPerms.filter(function(p){return p&&p.key&&p.label}):[];rebuildPerms();onRoles(s);recalc()},function(){});
@@ -3430,7 +3576,7 @@ async function boot(){
   if(uid){
     db.doc('applications/'+uid).onSnapshot(function(s){myApp=s.exists?s.data():null;renderApplyState()},function(){});
     db.doc('members/'+uid).onSnapshot(function(s){myMember=s.exists?s.data():null;renderAcct();updCoinPill();syncDiscordMember()},function(){syncDiscordMember()});
-    db.collection('wallets').doc(uid).collection('logs').orderBy('at','desc').limit(300).onSnapshot(onLogs,function(){logsOk=false;logsLoaded=true;if(pfVisible())renderProfile()});
+    var myUid=uid;LAZY.logs=function(){if(uid!==myUid)return;db.collection('wallets').doc(uid).collection('logs').orderBy('at','desc').limit(300).onSnapshot(onLogs,function(){logsOk=false;logsLoaded=true;if(pfVisible())renderProfile()})};
     db.doc('dcinfo/'+uid).onSnapshot(function(s){myDc=s.exists?s.data():null;dcReady=true;maybeAutoSync();renderAcct();if(pfVisible())renderProfile()},function(){});
     db.doc('banned/'+uid).onSnapshot(function(s){var b=s.exists?s.data():null;myBan=b;if(b&&banActive(b)&&!isOwner){try{sessionStorage.setItem('la_ban_msg',JSON.stringify({reason:b.reason||'',until:+b.until||0}))}catch(e){}doSignOut()}},function(){});
     db.doc('review/'+uid).onSnapshot(function(s){myReview=s.exists?s.data():null;renderApplyState()},function(){});
@@ -3443,6 +3589,7 @@ async function boot(){
     if(!subBan&&canBan()){subBan=true;db.collection('banned').onSnapshot(function(s){webBans={};s.docs.forEach(function(d){webBans[d.id]=d.data()||{}});renderStaffAdmin()},function(){subBan=false})}
   };
   recalc();
+  needData(curView());
   if(uid)db.doc('wallets/'+uid).onSnapshot(function(s){coinsOk=true;coins=s.exists?(+s.data().coins||0):0;renderCoins()},function(e){if(e&&e.code==='permission-denied'){coinsOk=false;coins=0;renderCoins()}});
   showEmpty();
 }
