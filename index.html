@@ -179,6 +179,9 @@ button.rowlink:hover{background:var(--surface2)}
 .etotal{margin:6px 0 0;font-weight:500}
 .etotal.ok{color:var(--ok)}
 .etotal.warn{color:var(--warn)}
+.bpg{font-weight:700;font-size:13px;color:var(--muted);margin-top:6px}.bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.bperm.notool{opacity:.6}
+.brwrap{display:grid;gap:8px}.brtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.brq{flex:1 1 200px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:7px 10px;color:var(--ink);font:inherit}
+.bric{display:inline-grid;place-items:center;width:20px;height:20px;font-size:16px;flex:none}.brn{display:flex;align-items:center;gap:6px;min-width:0}.brn input{width:18px;height:18px;accent-color:var(--accent);flex:none}.brr{cursor:pointer}.brr[hidden]{display:none}.brtag.off{color:var(--muted)}
 .botgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
 .botcard{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--surface);display:grid;gap:10px;margin-bottom:14px}.botcard.dirty{border-color:var(--yellow)}
 .botcard h4{margin:8px 0 0;border-top:1px solid var(--line);padding-top:12px}
@@ -1293,7 +1296,7 @@ var isOwner=false,myRank=99,myPerms={},adminStarted=false,startAdmin=function(){
 /* สิทธิ์ที่ตั้งให้แต่ละยศได้ (เจ้าของเว็บ = มีเอกสาร admins/<uid> มีครบทุกสิทธิ์) */
 /* ===== ระบบสิทธิ์: ตั้งรายหน้า + รายแท็บหลังบ้าน (เก็บใน site/perms แก้ได้เฉพาะเจ้าของเว็บ/ยศสูงสุด/รองสูงสุด) ===== */
 var PAGE_PERMS=[['e:home','หน้าหลัก'],['e:info','ข้อมูล (เอกสาร)'],['e:rules','กฎ'],['e:offenders','ผู้กระทำผิด'],['e:team','ทีมงาน'],['e:news','ประกาศ'],['e:crates','กล่องสุ่ม'],['e:apply','สมัครทีมงาน']];
-var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:appoint','แต่งตั้ง/ถอนทีมงาน'],['a:ban','แบนสมาชิก'],['a:history','ดูประวัติสมาชิก'],['a:coins','โค้ดเหรียญ'],['a:perms','แก้ตารางสิทธิ์']];
+var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:appoint','แต่งตั้ง/ถอนทีมงาน'],['a:history','ดูประวัติสมาชิก'],['a:coins','โค้ดเหรียญ'],['a:perms','แก้ตารางสิทธิ์']];
 var ALL_PERMS=PAGE_PERMS.concat(ADMIN_PERMS);
 var LEGACY_MAP={content:['e:home','e:info','e:rules','e:offenders','e:team','e:news','e:apply'],crates:['e:crates'],posts:['a:posts'],apps:['a:apps','a:schedule'],members:['a:staff','a:members'],roles:['a:roles'],settings:['a:settings']};
 var permDoc=null,customPerms=[];
@@ -1312,14 +1315,14 @@ function anyPerm(pre){return isOwner||Object.keys(myPerms).some(function(k){retu
 function viewPerm(v){return 'e:'+v}
 function canEditView(v){return can(viewPerm(v))}
 function rankOf(c){var i=roles.findIndex(function(r){return r.code===c});return i<0?99:i}
-function canAdmin(){return isOwner||anyPerm('a:')||isTop2()}
+function canAdmin(){return isOwner||anyPerm('a:')||isTop2()||(typeof canBots==='function'&&canBots())}
 function canPermsTab(){return isTop2()||can('a:perms')}
 /* 3 กลุ่มหลักเห็นรายชื่อสมาชิก และแต่งตั้ง/ถอนทีมงานได้เสมอ ยศอื่นต้องติ๊กในตารางสิทธิ์ */
 function canMembers(){return isTop2()||can('a:members')}
 function canAppoint(){return isTop2()||can('a:appoint')}
 /* แต่งตั้ง/ถอน/เปลี่ยนยศ ได้เฉพาะยศที่ต่ำกว่าตัวเอง */
 function canAppointRole(code){return canAppoint()&&(isOwner||rankOf(code)>myRank)}
-function tabOk(t){return t==='bots'?isOwner:t==='perms'?canPermsTab():t==='members'?canMembers():can('a:'+t)}
+function tabOk(t){return t==='bots'?canBots():t==='perms'?canPermsTab():t==='members'?canMembers():can('a:'+t)}
 function recalc(){
   var was=canEdit+'|'+myRank+'|'+Object.keys(myPerms).join(),st=uid?staffById(uid):null;
   var idx=st?rankOf(st.role):99;
@@ -2261,10 +2264,13 @@ function avatarSrc(){var u=authUser(),p=u&&u.photoURL;if(/^https:\/\/[^\s"'<>]+$
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#292766"/><text x="32" y="42" font-size="30" font-family="sans-serif" font-weight="700" fill="#41E3D3" text-anchor="middle">'+t+'</text></svg>')}
 function avImg(){return h('img',{src:avatarSrc(),alt:'',referrerpolicy:'no-referrer',loading:'lazy'})}
 /* ยศจาก Discord: site/dcsync = {guild, member, map:{CODE:roleId}} · dcinfo/{uid} = {member, inGuild, at} (Worker เขียน) */
-var dcCfg={guild:'',member:'',map:{},prizes:[]},dcInfo={},myDc=null,dcAuto={},syncPerm=[],webBans={},myBan=null;
-function canBan(){return isTop2()||can('a:ban')}
+var dcCfg={guild:'',member:'',map:{},prizes:[]},dcInfo={},myDc=null,dcAuto={},syncPerm=[],botPerm=[],dcPrize=null,webBans={},myBan=null;
+/* แบนในเว็บ: เฉพาะ 3 กลุ่มหลัก (เจ้าของเว็บ / ยศสูงสุด / รองสูงสุด) */
+function canBan(){return isTop2()}
 /* ปรับเวลาซิงก์ยศ: เจ้าของเว็บ + ยศที่เจ้าของเว็บติ๊กให้ (site/syncperm) */
 function canSyncTime(){if(isOwner)return true;var st=uid?staffById(uid):null;return !!st&&syncPerm.indexOf(st.role)>=0}
+/* แท็บ ดิส & บอท: เจ้าของเว็บ + ยศที่เจ้าของเว็บติ๊กให้ (site/syncperm.bots) */
+function canBots(){if(isOwner)return true;var st=uid?staffById(uid):null;return !!st&&botPerm.indexOf(st.role)>=0}
 function isStaffMe(){return isOwner||!!(uid&&staffById(uid))}
 /* GUEST / บัญชีดำ = ดูได้อย่างเดียว (ทีมงานไม่โดน) */
 function limitMsg(){if(isStaffMe()||!myDc||!dcCfg.guild)return '';
@@ -2601,8 +2607,12 @@ function renderDcPanel(){
     h('p',{class:'note',style:'margin:6px 0 0',text:'บอทให้ยศเฉพาะยศที่ใส่ ID ไว้ · คนที่ตั้งเองในหลังบ้านบอทไม่แตะ · โดนถอดยศในดิส ยศในเว็บที่มาจากบอทจะถูกถอดตาม'+(core?'':' · ช่อง ID แก้ได้เฉพาะ 3 กลุ่มหลัก')}),res)}
 /* ===== หลังบ้าน > ดิส & บอท (เจ้าของเว็บเท่านั้น) ===== */
 var aiBot={},aiLogs=[],aiLogSub=null,botInfoRes=null,botInfoBusy=false,aiDraft=null,aiDirty=false,dcRoleTable=false;
-var AI_PERM_LIST=[['e:rules','แก้หน้ากฎ','เพิ่ม แก้ ลบหมวดกฎ และจัดลำดับหน้ากฎ'],['a:posts','เขียน / แก้ประกาศ','โพสต์ แก้ และลบประกาศ (ขึ้นชื่อเป็นบอท)']];
-var AI_NEVER=['แจกเหรียญ / สร้างโค้ด','แบนในเว็บ','แก้ตารางสิทธิ์','แต่งตั้ง / ถอดยศ','แก้กล่องสุ่ม','ดูข้อมูลสมาชิก / อีเมล'];
+/* สิทธิ์บอท = รายการเดียวกับตารางสิทธิ์ทีมงาน (ยกเว้นส่วนที่ล็อกไว้) · AI_TOOL = สิทธิ์ที่บอทมีเครื่องมือใช้งานจริงแล้ว */
+var AI_LOCK={'a:coins':1,'a:perms':1,'a:appoint':1,'a:members':1};
+var AI_TOOL={'e:rules':'เพิ่ม แก้ ลบหมวดกฎ และจัดหน้ากฎ','e:news':'โพสต์ แก้ ลบประกาศ','a:posts':'โพสต์ แก้ ลบประกาศ','e:crates':'สร้าง แก้ ลบกล่องสุ่ม (ใช้ได้เฉพาะยศที่อนุญาต)'};
+function aiPermGroups(){var f=function(L){return L.filter(function(p){return !AI_LOCK[p[0]]})};return [['แก้ไขหน้าเว็บ',f(PAGE_PERMS)],['หลังบ้าน',f(ADMIN_PERMS)]]}
+var AI_PERM_LIST=[];function aiPermAll(){var o=[];aiPermGroups().forEach(function(g){g[1].forEach(function(p){o.push([p[0],p[1],AI_TOOL[p[0]]||''])})});return o}
+var AI_NEVER=['แจกเหรียญ / สร้างโค้ด','แก้ตารางสิทธิ์','แต่งตั้ง / ถอดยศ','ดูข้อมูลสมาชิก / อีเมล','แบนในเว็บ'];
 function botName(){return String(aiBot.name||'LA Bot').slice(0,30)}
 function botAv(sz,src){var v=String(src!==undefined?src:(aiBot.avatar||'')).trim();var w=h('span',{class:'botav',style:'width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.55)+'px;--bc:'+palColor(aiBot.color,'#4F8CFF')});
   if(/^https:\/\//i.test(v))w.append(iconEl(v,sz));else w.textContent=v||'🤖';return w}
@@ -2611,7 +2621,7 @@ function openBotProfile(){var on=aiBot.perms||{};
       h('div',null,h('div',{class:'bph'},h('b',{text:botName()}),h('span',{class:'bottag',text:'🤖 BOT'})),
         h('p',{class:'note',text:'ตำแหน่ง: AI · บอททีมงาน (ทำงานตามคำสั่งของเจ้าของเว็บ)'}),
         aiBot.bio?h('p',{text:aiBot.bio}):null,
-        h('div',{class:'bpch'},AI_PERM_LIST.filter(function(x){return on[x[0]]}).map(function(x){return h('span',{text:'✓ '+x[1]})})))),
+        h('div',{class:'bpch'},aiPermAll().filter(function(x){return on[x[0]]}).map(function(x){return h('span',{text:'✓ '+x[1]})})))),
     h('p',{class:'note',text:aiBot.enabled?'สถานะ: เปิดใช้งาน':'สถานะ: ปิดอยู่'})],'ปิด',function(){return true})}
 async function loadBotInfo(){
   if(botInfoBusy)return;botInfoBusy=true;renderBotsPane(true);
@@ -2619,7 +2629,7 @@ async function loadBotInfo(){
   botInfoBusy=false;renderBotsPane(true)}
 function kv(k,v){return h('div',{class:'bkv'},h('span',{text:k}),h('div',null,v))}
 function renderBotsPane(force){
-  var box=$('pane-bots');if(!box||!isOwner||box.hidden&&adminTab!=='bots')return;
+  var box=$('pane-bots');if(!box||!canBots()||box.hidden&&adminTab!=='bots')return;
   if(!force&&box.contains(document.activeElement)&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
   if(!aiLogSub&&db){aiLogSub=db.collection('ailog').orderBy('at','desc').limit(15).onSnapshot(function(s){aiLogs=s.docs.map(function(d){return d.data()});renderBotsPane()},function(){aiLogSub=null})}
   if(!botInfoRes&&!botInfoBusy){loadBotInfo();return}
@@ -2650,8 +2660,10 @@ function renderBotsPane(force){
   var bio=h('textarea',{rows:3,maxlength:200,'aria-label':'คำแนะนำตัวบอท',placeholder:'เช่น บอทผู้ช่วยทีมงาน LA101'});bio.value=d.bio;bio.addEventListener('input',function(){d.bio=bio.value;mark()});
   var stm=h('input',{type:'checkbox','aria-label':'โชว์บอทในหน้าทีมงาน'});stm.checked=d.showTeam;stm.addEventListener('change',function(){d.showTeam=stm.checked;mark()});
   var permBox=h('div',{class:'bperms'});
-  AI_PERM_LIST.forEach(function(x){var c=h('input',{type:'checkbox','aria-label':x[1]});c.checked=!!d.perms[x[0]];c.addEventListener('change',function(){d.perms[x[0]]=c.checked;mark()});
-    permBox.append(h('label',{class:'bperm'},c,h('span',null,h('b',{text:x[1]}),h('small',{class:'note',text:x[2]}))))});
+  aiPermGroups().forEach(function(g){permBox.append(h('div',{class:'bpg',text:g[0]}));var grid=h('div',{class:'bpgrid'});
+    g[1].forEach(function(x){var c=h('input',{type:'checkbox','aria-label':x[1]});c.checked=!!d.perms[x[0]];c.addEventListener('change',function(){d.perms[x[0]]=c.checked;mark()});
+      var tool=AI_TOOL[x[0]];grid.append(h('label',{class:'bperm'+(tool?'':' notool')},c,h('span',null,h('b',{text:x[1]}),h('small',{class:'note',text:tool||'บอทยังไม่มีเครื่องมือสำหรับส่วนนี้'}))))});
+    permBox.append(grid)});
   permBox.append(h('div',{class:'bperm locked'},h('span',{text:'🔒'}),h('span',null,h('b',{text:'บอททำไม่ได้เด็ดขาด'}),h('div',{class:'bchips'},AI_NEVER.map(function(x){return h('span',{text:x})})))));
   var last=aiLogs[0];
   var logBox=h('div',{class:'blog'});
@@ -2661,7 +2673,7 @@ function renderBotsPane(force){
     h('div',{class:'bch'},botAv(48),h('div',null,h('b',{text:botName()}),h('small',{class:'note',text:'บอททีมงาน · สั่งงานจากแชท Claude'})),
       h('label',{class:'bsw'},en,h('span',{text:aiBot.enabled?'เปิดอยู่':'ปิดอยู่'}))),
     !aiBot.enabled?h('p',{class:'bwarn',text:'บอทปิดอยู่ สั่งงานจาก Claude แล้วจะแก้อะไรในเว็บไม่ได้ เปิดสวิตช์ด้านบนเมื่อพร้อม'}):null,
-    kv('ตำแหน่ง','AI · บอททีมงาน (ไม่ใช่ยศทีมงานในตาราง แก้ได้เฉพาะเจ้าของเว็บ)'),
+    kv('ตำแหน่ง','AI · บอททีมงาน (ไม่ใช่ยศทีมงานในตาราง ตั้งสิทธิ์ได้ที่การ์ดนี้)'),
     kv('ตัวเชื่อม Claude',botInfoBusy?'กำลังตรวจ...':ai.keySet?'🔒 ตั้งกุญแจ AI_KEY ใน Cloudflare แล้ว (ไม่แสดงในเว็บ)':'⚠ ยังไม่ได้ตั้ง AI_KEY ใน Cloudflare'),
     kv('ใช้งานล่าสุด',last?new Date(+last.at||0).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' · '+(last.text||''):'ยังไม่เคยใช้'),
     h('h4',{text:'โปรไฟล์บอท'}),
@@ -2669,10 +2681,10 @@ function renderBotsPane(force){
     h('label',{class:'rpf'},h('span',{text:'คำแนะนำตัว'}),bio),
     h('div',{class:'rpcol'},h('span',{class:'note',text:'สีการ์ดบอท'}),swatches(d.color,'สีการ์ดบอท',function(c){d.color=c;mark()})),
     h('label',{class:'mini2'},stm,'โชว์บอทในหน้าทีมงาน (กดชื่อแล้วเห็นโปรไฟล์บอท)'),
-    h('h4',{text:'สิทธิ์ของบอท'}),h('p',{class:'note',text:'ติ๊กให้บอททำอะไรได้บ้าง · ช่องที่มี 🔒 บอททำไม่ได้เด็ดขาด แม้จะสั่ง'}),permBox,
+    h('h4',{text:'สิทธิ์ของบอท'}),h('p',{class:'note',text:'รายการเดียวกับตารางสิทธิ์ทีมงาน · ช่องจาง = บอทยังไม่มีเครื่องมือสำหรับส่วนนี้ (ติ๊กไว้ก่อนได้) · 🔒 บอททำไม่ได้เด็ดขาด แม้จะสั่ง'}),permBox,
     h('div',{class:'ebar'},h('button',{type:'button',class:'btn pri',text:'บันทึกโปรไฟล์และสิทธิ์',onclick:async function(){
         var o={name:(d.name||'').trim().slice(0,30)||'LA Bot',avatar:iconClean(d.avatar),bio:(d.bio||'').trim().slice(0,200),color:palColor(d.color,'#4F8CFF'),showTeam:!!d.showTeam,perms:{},updated:Date.now()};
-        AI_PERM_LIST.forEach(function(x){o.perms[x[0]]=d.perms[x[0]]===true});
+        aiPermAll().forEach(function(x){o.perms[x[0]]=d.perms[x[0]]===true});
         try{await db.doc('site/aibot').set(o,{merge:true});aiDirty=false;renderBotsPane(true);toast('บันทึกบอทแล้ว')}catch(e){toast('บันทึกไม่สำเร็จ')}}}),
       h('button',{type:'button',class:'btn',text:'ยกเลิกการแก้',onclick:function(){aiDirty=false;renderBotsPane(true)}}),
       h('button',{type:'button',class:'btn',text:'ดูหน้าโปรไฟล์',onclick:openBotProfile})),
@@ -2681,20 +2693,35 @@ function renderBotsPane(force){
   var rev={};Object.keys(dcCfg.map||{}).forEach(function(k){if(dcCfg.map[k])rev[dcCfg.map[k]]=k});
   var used={};crates.forEach(function(c){(c.items||[]).forEach(function(it){if(it.dcRole){(used[it.dcRole]=used[it.dcRole]||[]).push(c.name||'กล่อง')}})});
   var tbl=null;
-  if(dcRoleTable){tbl=h('div',{class:'brtbl'});
+  if(dcRoleTable){tbl=h('div',{class:'brwrap'});
     if(!dcRoles)tbl.append(h('p',{class:'note',text:dcRolesBusy?'กำลังโหลดยศจากดิส...':(dcRolesErr?'⚠ '+dcRolesErr:'')}));
-    (dcRoles||[]).forEach(function(r){var tag=rev[r.id]?['staff','ยศทีมงาน '+rev[r.id]]:r.why==='member'?['staff','Member']:r.why==='danger'?['bad','⛔ มีสิทธิ์จัดการเซิร์ฟ']:r.why==='high'?['warn','⚠ สูงกว่ายศบอท']:r.why==='staff'?['staff','ยศทีมงาน']:['ok','✓ ใช้เป็นรางวัลได้'];
-      tbl.append(h('div',{class:'brr'},h('span',null,h('i',{class:'cdot',style:'background:'+(r.color||'#99AAB5')}),h('b',{text:r.name}),r.dup?h('small',{class:'note',text:' (…'+r.id.slice(-4)+')'}):null),
-        h('span',{class:'brtag '+tag[0],text:tag[1]}),h('small',{class:'note',text:used[r.id]?'ใช้ในกล่อง: '+used[r.id].filter(function(x,i,a){return a.indexOf(x)===i}).join(', '):''})))})}
+    else{
+      var allow=prizeSet(),nA=dcRoles.filter(function(r){return allow[r.id]}).length;
+      var q=h('input',{type:'search',placeholder:'ค้นหายศ','aria-label':'ค้นหายศ',class:'brq'});
+      var onlyA=h('input',{type:'checkbox','aria-label':'แสดงเฉพาะยศที่อนุญาต'});
+      var list=h('div',{class:'brtbl'});
+      var filt=function(){var v=q.value.trim().toLowerCase();list.querySelectorAll('.brr').forEach(function(row){row.hidden=!!((v&&row.dataset.n.indexOf(v)<0)||(onlyA.checked&&row.dataset.a!=='1'))})};
+      q.addEventListener('input',filt);onlyA.addEventListener('change',filt);
+      dcRoles.forEach(function(r){var tag=rev[r.id]?['staff','ยศทีมงาน '+rev[r.id]]:r.why==='member'?['staff','Member']:r.why==='danger'?['bad','⛔ มีสิทธิ์จัดการเซิร์ฟ']:r.why==='high'?['warn','⚠ สูงกว่ายศบอท']:r.why==='staff'?['staff','ยศทีมงาน']:null;
+        var can=!tag,ck=h('input',{type:'checkbox','aria-label':'อนุญาตยศ '+r.name+' เป็นรางวัลกล่องสุ่ม'});ck.checked=can&&!!allow[r.id];ck.disabled=!can;
+        ck.addEventListener('change',async function(){var cur=((dcPrize&&dcPrize.allow)||[]).map(String);
+          if(ck.checked&&cur.indexOf(r.id)<0)cur.push(r.id);if(!ck.checked)cur=cur.filter(function(x){return x!==r.id});
+          ck.disabled=true;try{await db.doc('site/dcprize').set({allow:cur.slice(0,200),by:uid,updated:Date.now()});toast(ck.checked?'อนุญาตยศ '+r.name+' แล้ว':'เอายศ '+r.name+' ออกแล้ว')}catch(e){ck.checked=!ck.checked;toast('บันทึกไม่สำเร็จ')}ck.disabled=false});
+        var row=h('label',{class:'brr'},h('span',{class:'brn'},ck,r.icon?h('span',{class:'bric'},iconEl(r.icon,20)):h('i',{class:'cdot',style:'background:'+(r.color||'#99AAB5')}),h('b',{text:r.name}),r.dup?h('small',{class:'note',text:' (…'+r.id.slice(-4)+')'}):null),
+          tag?h('span',{class:'brtag '+tag[0],text:tag[1]}):h('span',{class:'brtag '+(allow[r.id]?'ok':'off'),text:allow[r.id]?'✓ ใส่ในกล่องได้':'ไม่ได้อนุญาต'}),
+          h('small',{class:'note',text:used[r.id]?'ใช้ในกล่อง: '+used[r.id].filter(function(x,i,a){return a.indexOf(x)===i}).join(', '):''}));
+        row.dataset.n=r.name.toLowerCase();row.dataset.a=allow[r.id]&&can?'1':'';list.append(row)});
+      tbl.append(h('p',{class:'note',text:'ติ๊กยศที่อนุญาตให้ใส่เป็นรางวัลในกล่องสุ่ม (อนุญาตแล้ว '+nA+' ยศ) · ตอนแก้กล่อง ปุ่ม "เลือกยศจากดิส" จะโชว์เฉพาะยศที่ติ๊กไว้ · ยศทีมงาน / ยศที่มีสิทธิ์จัดการเซิร์ฟ / ยศสูงกว่าบอท ติ๊กไม่ได้'}),
+        h('div',{class:'brtools'},q,h('label',{class:'mini2'},onlyA,'แสดงเฉพาะยศที่อนุญาต')),list)}}
   var nMap=Object.keys(rev).length;
   var dcSec=h('section',{class:'botcard'},h('div',{class:'bch'},h('b',{text:'🛰 ดิสคอร์ด LA101'})),
     kv('ID เซิร์ฟเวอร์',dcCfg.guild?'✓ ใส่แล้ว':'⚠ ยังไม่ได้ใส่'),kv('ยศ Member',dcCfg.member?'✓ ใส่แล้ว':'ยังไม่ได้ใส่'),
     kv('ผูกยศทีมงาน',nMap?nMap+' ยศ':'ยังไม่ได้ผูก'),
     kv('ซิงก์อัตโนมัติ',dcAuto.interval?'ทุก '+dcAuto.interval+' นาที':'ปิดอยู่'),
-    h('p',{class:'note',text:'แก้ค่าเหล่านี้ได้ที่ช่องเดิมในแท็บ "ทีมงาน" · ID ยศรางวัลใส่ที่หน้ากล่องสุ่ม'}),
+    kv('ยศรางวัลที่อนุญาต',Object.keys(prizeSet()).length+' ยศ'),h('p',{class:'note',text:'ID เซิร์ฟเวอร์ / ยศทีมงาน / เวลาซิงก์ แก้ได้ที่ช่องเดิมในแท็บ "ทีมงาน" · ยศรางวัลกล่องสุ่ม เลือกได้ที่ปุ่มด้านล่าง'}),
     h('div',{class:'ebar'},h('button',{type:'button',class:'btn sm',text:'ไปแท็บทีมงาน',onclick:function(){showAdminTab('staff')}}),
-      h('button',{type:'button',class:'btn sm',text:dcRoleTable?'ซ่อนรายชื่อยศ':'ดูยศทั้งหมดในดิส',onclick:function(){dcRoleTable=!dcRoleTable;if(dcRoleTable&&!dcRoles)loadDcRoles(true).then(function(){renderBotsPane(true)});renderBotsPane(true)}})),tbl);
-  box.replaceChildren(h('h3',{text:'ดิส & บอท'}),h('p',{class:'note',text:'เฉพาะเจ้าของเว็บ · โทเค็นและกุญแจทั้งหมดเก็บใน Cloudflare ไม่แสดงในเว็บ'}),
+      h('button',{type:'button',class:'btn sm',text:dcRoleTable?'ซ่อนรายชื่อยศ':'🎁 เลือกยศรางวัลกล่องสุ่ม',onclick:function(){dcRoleTable=!dcRoleTable;if(dcRoleTable&&!dcRoles)loadDcRoles(true).then(function(){renderBotsPane(true)});renderBotsPane(true)}})),tbl);
+  box.replaceChildren(h('h3',{text:'ดิส & บอท'}),h('p',{class:'note',text:'เจ้าของเว็บ และยศที่เจ้าของเว็บติ๊กให้ในตารางสิทธิ์ · โทเค็นและกุญแจทั้งหมดเก็บใน Cloudflare ไม่แสดงในเว็บ'}),
     h('h4',{class:'bsec',text:'🤖 บอทที่เชื่อมกับเว็บ (2)'}),h('div',{class:'botgrid'},dcCard,aiCard),
     h('h4',{class:'bsec',text:'🛰 ดิสคอร์ด'}),dcSec)}
 function renderStaffAdmin(){
@@ -2869,13 +2896,18 @@ function renderPermMatrix(){
   group('แก้ไขหน้าเว็บ','ไม่ติ๊ก = เปิดโหมดแก้ไขแล้วจะไม่เห็นส่วนแก้ของหน้านั้น',PAGE_PERMS);
   group('หลังบ้าน','ไม่ติ๊ก = มองไม่เห็นแท็บนั้นเลย',ADMIN_PERMS);
   /* แถวนี้ติ๊กได้เฉพาะเจ้าของเว็บ (CEO ลงไปแก้ไม่ได้) เก็บแยกที่ site/syncperm */
-  if(!permDirty||!syncDraft)syncDraft=syncPerm.slice();
+  if(!permDirty||!syncDraft){syncDraft=syncPerm.slice();botDraft=botPerm.slice()}
   tb.append(h('tr',{class:'pg'},h('td',{colspan:String(roles.length+1)},h('b',{text:'เฉพาะเจ้าของเว็บ'}),h('small',{text:'แถวนี้ติ๊กได้เฉพาะเจ้าของเว็บ ยศ CEO ลงไปแก้ไม่ได้'}))));
   var str=h('tr',null,h('td',{class:'pl'},'ปรับเวลาซิงก์ยศ',h('small',{class:'plock',text:'🔒 เฉพาะเจ้าของเว็บ'})));
   roles.forEach(function(r){var c=h('input',{type:'checkbox','aria-label':'ปรับเวลาซิงก์ยศ · '+r.code});c.checked=syncDraft.indexOf(r.code)>=0;c.disabled=!isOwner;
     c.addEventListener('change',function(){var k=syncDraft.indexOf(r.code);if(c.checked&&k<0)syncDraft.push(r.code);if(!c.checked&&k>=0)syncDraft.splice(k,1);permDirty=true;bar.hidden=false});
     str.append(h('td',{class:'pc'},c))});
   tb.append(str);
+  var btr=h('tr',null,h('td',{class:'pl'},'ดิส & บอท (แท็บหลังบ้าน)',h('small',{class:'plock',text:'🔒 เฉพาะเจ้าของเว็บ'})));
+  roles.forEach(function(r){var c=h('input',{type:'checkbox','aria-label':'ดิส & บอท · '+r.code});c.checked=botDraft.indexOf(r.code)>=0;c.disabled=!isOwner;
+    c.addEventListener('change',function(){var k=botDraft.indexOf(r.code);if(c.checked&&k<0)botDraft.push(r.code);if(!c.checked&&k>=0)botDraft.splice(k,1);permDirty=true;bar.hidden=false});
+    btr.append(h('td',{class:'pc'},c))});
+  tb.append(btr);
   tbl.append(tb);
   var bar=h('div',{class:'ebar',hidden:!permDirty},
     h('button',{type:'button',class:'btn pri',text:'บันทึกสิทธิ์',onclick:savePerms}),
@@ -2884,7 +2916,7 @@ function renderPermMatrix(){
     h('p',{class:'note',style:'margin:0 0 6px',text:'ติ๊กว่าแต่ละยศแก้ไขหน้าไหน และเห็นแท็บหลังบ้านไหนได้ เจ้าของเว็บมีสิทธิ์ทุกอย่างเสมอ'}),
     h('p',{class:'note',style:'margin:0 0 14px',text:isOwner||myRank===0?'คุณแก้สิทธิ์ได้ทุกยศ':isTop2()?'รองสูงสุดแก้สิทธิ์ได้เฉพาะยศที่ต่ำกว่าตัวเอง':'แก้ได้เฉพาะยศที่ต่ำกว่าตัวเอง และให้ได้เฉพาะสิทธิ์ที่ยศคุณมี · แถวที่มี 🔒 แก้ได้เฉพาะเจ้าของเว็บ ยศสูงสุด และรองสูงสุด'}),
     h('div',{class:'pwrap'},tbl),bar)}
-var permSaving=false,syncDraft=null;
+var permSaving=false,syncDraft=null,botDraft=[];
 async function savePerms(){
   if(!canPermsTab()){toast('ไม่มีสิทธิ์');return}
   if(permSaving)return;
@@ -2892,7 +2924,8 @@ async function savePerms(){
     var np={};
     roles.forEach(function(r,i){var o={rank:i},d=permDraft[r.code]||{},cur=permsOfRole(r.code);ALL_PERMS.forEach(function(p){if(canEditCell(p[0],i)?d[p[0]]:cur[p[0]])o[p[0]]=true});np[r.code]=o});
     try{await db.doc('site/perms').set({roles:np,updated:Date.now(),by:uid});
-      if(isOwner&&syncDraft&&syncDraft.join()!==syncPerm.join())await db.doc('site/syncperm').set({roles:syncDraft.filter(function(c){return roles.some(function(r){return r.code===c})}),updated:Date.now()});
+      var okc=function(c){return roles.some(function(r){return r.code===c})};
+      if(isOwner&&syncDraft&&(syncDraft.join()!==syncPerm.join()||botDraft.join()!==botPerm.join()))await db.doc('site/syncperm').set({roles:syncDraft.filter(okc),bots:botDraft.filter(okc),updated:Date.now()});
       permDirty=false;toast('บันทึกสิทธิ์แล้ว')}
     catch(e){toast('บันทึกไม่สำเร็จ')}
     return}
@@ -3664,6 +3697,8 @@ async function loadDcRoles(force){
   catch(e){dcRolesErr='เชื่อมต่อ Worker ไม่ได้'}
   dcRolesBusy=false;paintDcStatus()}
 var DC_WHY={staff:'⛔ เป็นยศทีมงาน ใช้เป็นรางวัลไม่ได้',member:'⛔ ยศ Member ใช้เป็นรางวัลไม่ได้',danger:'⛔ ยศนี้มีสิทธิ์จัดการเซิร์ฟ (แอดมิน/แบน/ลบข้อความ ฯลฯ) ใช้เป็นรางวัลไม่ได้',high:'⚠ ยศนี้อยู่สูงกว่ายศบอท บอทใส่ให้ไม่ได้ ให้เจ้าของดิสเลื่อนยศบอทขึ้น'};
+/* ยศที่อนุญาตเป็นรางวัล: site/dcprize.allow + ยศรางวัลแบบเก่าใน dcsync.prizes */
+function prizeSet(){var o={};((dcPrize&&dcPrize.allow)||[]).forEach(function(id){o[String(id)]=1});(dcCfg.prizes||[]).forEach(function(x){if(x&&x.id)o[String(x.id)]=1});return o}
 function dcRoleOf(rid){return (dcRoles||[]).find(function(r){return r.id===rid})||null}
 function dcStatus(rid){
   if(!rid)return {cls:'',t:'ไม่ให้ยศในดิส (เป็นของในเว็บอย่างเดียว)'};
@@ -3672,12 +3707,15 @@ function dcStatus(rid){
   if(!dcRoles)return {cls:'warn',t:dcRolesErr?'⚠ ตรวจกับดิสไม่ได้: '+dcRolesErr:'ยังไม่ได้ตรวจกับดิส'};
   var r=dcRoleOf(rid);if(!r)return {cls:'bad',t:'⚠ ไม่พบยศนี้ในดิส LA101'};
   if(r.why)return {cls:'bad',t:DC_WHY[r.why]||'⚠ ใช้ยศนี้ไม่ได้',r:r};
+  if(!prizeSet()[rid])return {cls:'bad',t:'⚠ ยศ '+r.name+' ยังไม่ได้อนุญาตให้ใส่ในกล่อง (ติ๊กที่ หลังบ้าน > ดิส & บอท)',r:r};
   return {cls:'ok',t:'✓ ยศ '+r.name+(r.dup?' · ชื่อซ้ำกับยศอื่น (เลขท้าย …'+r.id.slice(-4)+')':''),r:r}}
 function paintDcStatus(){document.querySelectorAll('.cdst').forEach(function(el){var st=dcStatus(el.dataset.rid||'');el.className='cdst '+st.cls;el.replaceChildren(st.r&&st.r.color?h('i',{class:'cdot',style:'background:'+st.r.color}):'',st.t)});
   document.querySelectorAll('.cdpick').forEach(function(sel){fillDcPick(sel)})}
 function fillDcPick(sel){var cur=sel.dataset.rid||'';sel.replaceChildren(h('option',{value:'__',text:dcRoles?'🤖 เลือกยศจากดิส...':(dcRolesBusy?'กำลังโหลดยศจากดิส...':'🤖 โหลดรายชื่อยศจากดิส')}));
   sel.append(h('option',{value:'',text:'🎁 ไม่ให้ยศในดิส'}));
-  (dcRoles||[]).forEach(function(r){var o=h('option',{value:r.id,text:(r.why?'⛔ ':'● ')+r.name+(r.dup?' (…'+r.id.slice(-4)+')':'')+(r.why==='high'?' · สูงกว่าบอท':r.why?' · ใช้ไม่ได้':'')});if(r.why)o.disabled=true;sel.append(o)});
+  var al=prizeSet(),ok=(dcRoles||[]).filter(function(r){return al[r.id]&&!r.why});
+  if(dcRoles&&!ok.length)sel.append(h('option',{value:'__x',disabled:true,text:'ยังไม่มียศที่อนุญาต · ไปติ๊กที่ หลังบ้าน > ดิส & บอท'}));
+  ok.forEach(function(r){sel.append(h('option',{value:r.id,text:'● '+r.name+(r.dup?' (…'+r.id.slice(-4)+')':'')}))});
   sel.value='__'}
 function cratePct(){var s=0;draft.items.forEach(function(i){s+=Math.max(0,+i.p||0)});return s}
 function paintCrateTotal(){
@@ -3738,10 +3776,11 @@ function renderCrateEditor(){
     var rest=h('button',{type:'button',class:'btn sm',text:'รับ % ที่เหลือ',title:'ให้ชิ้นนี้ได้ % ที่เหลือจนรวมครบ 100',onclick:function(){var o=cratePct()-Math.max(0,+it.p||0);it.p=Math.max(0,Math.round((100-o)*1000)/1000);redraw()}});
     var rid=h('input',{type:'text',inputmode:'numeric',maxlength:20,value:it.dcRole||'',placeholder:'ID ยศในดิส (ไม่ใส่ = ไม่ให้ยศ)','aria-label':'ID ยศในดิสของชิ้นที่ '+(i+1)});
     var st=h('div',{class:'cdst','aria-live':'polite'});st.dataset.rid=it.dcRole||'';
-    rid.addEventListener('input',function(){rid.value=rid.value.replace(/\D/g,'');it.dcRole=rid.value;it.dcName='';st.dataset.rid=rid.value;mark();paintDcStatus()});
+    rid.addEventListener('input',function(){rid.value=rid.value.replace(/\D/g,'');it.dcRole=rid.value;it.dcName='';st.dataset.rid=rid.value;var r=dcRoleOf(rid.value);if(r&&r.icon&&!String(it.icon||'').trim()){it.icon=r.icon;ic.value=r.icon;prev.replaceChildren(iconEl(r.icon,34))}mark();paintDcStatus()});
     var pick=h('select',{class:'cdpick','aria-label':'เลือกยศจากดิสให้ชิ้นที่ '+(i+1)});
     pick.addEventListener('focus',function(){if(!dcRoles)loadDcRoles(true)});
-    pick.addEventListener('change',function(){if(pick.value==='__')return;it.dcRole=pick.value;var r=dcRoleOf(pick.value);it.dcName=r?r.name:'';rid.value=pick.value;st.dataset.rid=pick.value;mark();paintDcStatus()});
+    pick.addEventListener('change',function(){if(pick.value==='__'||pick.value==='__x')return;if(!pick.value){it.dcRole='';it.dcName='';rid.value='';st.dataset.rid='';mark();paintDcStatus();return}it.dcRole=pick.value;var r=dcRoleOf(pick.value);it.dcName=r?r.name:'';rid.value=pick.value;st.dataset.rid=pick.value;
+      if(r&&r.icon){it.icon=r.icon;ic.value=r.icon;prev.replaceChildren(iconEl(r.icon,34));toast('ใช้ไอคอนยศ '+r.name+' จากดิสแล้ว')}mark();paintDcStatus()});
     fillDcPick(pick);
     var mv=function(dx){var j=i+dx;if(j<0||j>=draft.items.length)return;var x=draft.items[i];draft.items[i]=draft.items[j];draft.items[j]=x;redraw()};
     grid.append(h('div',{class:'citem',style:'--tc:'+safeColor(tier.color,'#8F98C4')},
@@ -3795,6 +3834,7 @@ async function saveCrate(){
 }
 
 /* ---------- boot ---------- */
+function applyBotsTab(){var b=document.querySelector('.admtab[data-t="bots"]');if(b)b.hidden=!canBots();var a=document.querySelector('[data-tab="admin"]');if(a)a.hidden=!canAdmin()}
 function applyRole(){
   document.querySelector('[data-tab="admin"]').hidden=!canAdmin();
   $('editWrap').hidden=!(anyPerm('e:')&&db);
@@ -3825,11 +3865,12 @@ async function boot(){
   db.doc('site/main').onSnapshot(onSite,function(){});
   db.doc('site/roles').onSnapshot(function(s){var o=(s.exists&&s.data())||{};customPerms=Array.isArray(o.customPerms)?o.customPerms.filter(function(p){return p&&p.key&&p.label}):[];rebuildPerms();onRoles(s);recalc()},function(){});
   db.collection('posts').onSnapshot(onPosts,function(){});
+  db.doc('site/dcprize').onSnapshot(function(s){dcPrize=s.exists?(s.data()||{}):{};paintDcStatus();renderBotsPane()},function(){});
   db.doc('site/aibot').onSnapshot(function(s){aiBot=s.exists?(s.data()||{}):{};renderStaffPub();renderNews();renderNewsHome();renderBotsPane()},function(){});
   db.doc('site/settings').onSnapshot(onSettings,function(){});
   db.doc('site/dcsync').onSnapshot(function(s){var o=s.exists?(s.data()||{}):{};dcCfg={guild:String(o.guild||''),member:String(o.member||''),map:o.map&&typeof o.map==='object'?o.map:{},prizes:Array.isArray(o.prizes)?o.prizes.filter(function(x){return x&&/^\d{17,20}$/.test(String(x.id||''))}).map(function(x){return {id:String(x.id),name:String(x.name||'').slice(0,40)}}):[]};maybeAutoSync();if(!rolesDirty)renderRolesEditor();renderDcPanel();if(pfVisible())renderProfile()},function(){});
   db.doc('site/dcauto').onSnapshot(function(s){dcAuto=s.exists?(s.data()||{}):{};renderDcPanel()},function(){});
-  db.doc('site/syncperm').onSnapshot(function(s){var o=s.exists?(s.data()||{}):{};syncPerm=Array.isArray(o.roles)?o.roles.map(String):[];if(!permDirty)renderPermMatrix();renderDcPanel()},function(){});
+  db.doc('site/syncperm').onSnapshot(function(s){var o=s.exists?(s.data()||{}):{};syncPerm=Array.isArray(o.roles)?o.roles.map(String):[];botPerm=Array.isArray(o.bots)?o.bots.map(String):[];applyBotsTab();if(!permDirty)renderPermMatrix();renderDcPanel()},function(){});
   db.doc('site/perms').onSnapshot(function(s){var o=s.exists?(s.data()||{}):{};permDoc=o.roles&&typeof o.roles==='object'?o.roles:null;recalc();if(!permDirty)renderPermMatrix();applyRole()},function(){});
   if(uid){
     db.doc('applications/'+uid).onSnapshot(function(s){myApp=s.exists?s.data():null;renderApplyState()},function(){});
