@@ -2865,8 +2865,6 @@ function renderDcPanel(){
     h('div',{class:'dcrow'},h('label',null,h('span',{text:'ID เซิร์ฟเวอร์'}),g),h('label',null,h('span',{text:'ID ยศ Member (ป้าย)'}),mb),save,all),
     h('div',{class:'dcsub'},h('b',{text:'⏱ ซิงก์ยศอัตโนมัติ'}),h('div',{class:'dcrow'},h('label',{style:'flex:0 0 auto'},h('span',{text:'ทุกกี่นาที (0 = ปิด · ต่ำสุด 15)'}),iv),ivSave),
       h('small',{class:'note',text:lastTxt+(ivOk?'':' · ปรับเวลาได้เฉพาะเจ้าของเว็บ และยศที่เจ้าของเว็บอนุญาต')})),
-    h('div',{class:'dcsub'},h('b',{text:'🎁 ยศรางวัลจากกล่องสุ่ม'}),
-      h('small',{class:'note',text:'ย้ายไปใส่ที่หน้ากล่องสุ่มแล้ว: กดแก้ไขเว็บ → ช่อง 🤖 ยศในดิส ของแต่ละชิ้น · ยศทีมงาน, Member และยศที่มีสิทธิ์จัดการเซิร์ฟ บอทจะไม่ใส่ให้เด็ดขาด · ยศของบอทต้องอยู่สูงกว่ายศรางวัล'})),
     h('p',{class:'note',style:'margin:6px 0 0',text:'บอทให้ยศเฉพาะยศที่ใส่ ID ไว้ · คนที่ตั้งเองในหลังบ้านบอทไม่แตะ · โดนถอดยศในดิส ยศในเว็บที่มาจากบอทจะถูกถอดตาม'+(core?'':' · ช่อง ID แก้ได้เฉพาะ 3 กลุ่มหลัก')}),res)}
 /* ===== หลังบ้าน > ดิส & บอท (เจ้าของเว็บเท่านั้น) ===== */
 var aiBot={},aiLogs=[],aiLogSub=null,botInfoRes=null,botInfoBusy=false,aiDraft=null,aiDirty=false,dcRoleTable=false;
