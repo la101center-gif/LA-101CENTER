@@ -2617,7 +2617,9 @@ function renderDcPanel(){
 var aiBot={},aiLogs=[],aiLogSub=null,botInfoRes=null,botInfoBusy=false,aiDraft=null,aiDirty=false,dcRoleTable=false;
 /* สิทธิ์บอท = รายการเดียวกับตารางสิทธิ์ทีมงาน (ยกเว้นส่วนที่ล็อกไว้) · AI_TOOL = สิทธิ์ที่บอทมีเครื่องมือใช้งานจริงแล้ว */
 var AI_LOCK={'a:coins':1,'a:perms':1,'a:appoint':1,'a:members':1};
-var AI_TOOL={'e:rules':'เพิ่ม แก้ ลบหมวดกฎ และจัดหน้ากฎ','e:news':'โพสต์ แก้ ลบประกาศ','a:posts':'โพสต์ แก้ ลบประกาศ','e:crates':'สร้าง แก้ ลบกล่องสุ่ม (ใช้ได้เฉพาะยศที่อนุญาต)'};
+var AI_TOOL={'e:rules':'เพิ่ม แก้ ลบหมวดกฎ และจัดหน้ากฎ','e:news':'โพสต์ แก้ ลบประกาศ + แก้ข้อความหน้าประกาศ','a:posts':'โพสต์ แก้ ลบประกาศ','e:crates':'สร้าง แก้ ลบกล่องสุ่ม (ใช้ได้เฉพาะยศที่อนุญาต) + ข้อความหน้ากล่อง',
+  'e:home':'แก้ข้อความหน้าแรก และการ์ดเมนู','e:info':'สร้าง แก้ ลบเอกสาร (ย้ายจาก Google Docs ได้)','e:offenders':'เพิ่ม แก้ ลบรายชื่อผู้กระทำผิด','e:team':'แก้ข้อความหน้าทีมงาน','e:apply':'แก้ข้อความหน้าสมัคร',
+  'a:overview':'ดูสรุปตัวเลขของเว็บ (ดูอย่างเดียว)','a:apps':'ดูใบสมัคร (ดูอย่างเดียว ไม่มีอีเมล)','a:staff':'ดูรายชื่อทีมงาน (ดูอย่างเดียว)','a:schedule':'ดูตารางนัด (ดูอย่างเดียว)','a:roles':'แก้ชื่อ คำอธิบาย สี เปิดรับสมัคร (ลบ/ย้ายลำดับไม่ได้)','a:settings':'แก้ลิงก์ดิส เปิด/ปิดรับสมัคร ช่วงเวลานัด','a:history':'ดูยอดเหรียญและประวัติสมาชิก (ดูอย่างเดียว)'};
 function aiPermGroups(){var f=function(L){return L.filter(function(p){return !AI_LOCK[p[0]]})};return [['แก้ไขหน้าเว็บ',f(PAGE_PERMS)],['หลังบ้าน',f(ADMIN_PERMS)]]}
 var AI_PERM_LIST=[];function aiPermAll(){var o=[];aiPermGroups().forEach(function(g){g[1].forEach(function(p){o.push([p[0],p[1],AI_TOOL[p[0]]||''])})});return o}
 var AI_NEVER=['แจกเหรียญ / สร้างโค้ด','แก้ตารางสิทธิ์','แต่งตั้ง / ถอดยศ','ดูข้อมูลสมาชิก / อีเมล','แบนในเว็บ'];
