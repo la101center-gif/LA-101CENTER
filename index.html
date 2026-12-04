@@ -187,6 +187,7 @@ button.rowlink:hover{background:var(--surface2)}
 .brsel{border:1.5px solid var(--line);border-radius:999px;padding:3px 8px;font:inherit;font-size:12.5px;font-weight:700;background:var(--surface2);color:var(--muted);cursor:pointer}
 .brsel.s-allow{color:var(--ok);border-color:var(--ok)}.brsel.s-staff{color:var(--cyan,#2DD4BF);border-color:var(--cyan,#2DD4BF)}.brsel.s-danger{color:var(--warn);border-color:var(--warn)}.brsel.s-owner{color:#F5C451;border-color:#F5C451}.brsel.s-high{color:var(--bad);border-color:var(--bad)}.brsel.hi-x{opacity:.6;text-decoration:underline dotted;text-underline-offset:3px}
 .risklist{margin:4px 0 8px;padding-left:20px}.risklist li{margin:2px 0}
+.ownlim{border:2px dashed #F5C451;flex-wrap:wrap}.ownlim input{max-width:200px}
 .bric{display:inline-grid;place-items:center;width:20px;height:20px;font-size:16px;flex:none}.brn{display:flex;align-items:center;gap:6px;min-width:0}.brn input{width:18px;height:18px;accent-color:var(--accent);flex:none}.brr{cursor:pointer}.brr[hidden]{display:none}.brtag.off{color:var(--muted)}
 .botgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
 .botcard{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--surface);display:grid;gap:10px;margin-bottom:14px}.botcard.dirty{border-color:var(--yellow)}
@@ -1204,6 +1205,7 @@ html.nomo .sttop,html.nomo .sttop .stshine,html.nomo .sttop .crown{animation:non
   <div data-pane="bots" id="pane-bots" hidden></div>
   <div data-pane="coins" id="pane-coins" hidden>
     <p class="note" style="margin:0 0 14px">สร้างโค้ดรับเหรียญได้เฉพาะยศสูงสุดและรองสูงสุด ส่งโค้ดให้สมาชิกไปกรอกที่หน้าเติมเงิน ถ้าใส่อีเมลผู้รับ โค้ดนี้จะใช้ได้เฉพาะอีเมล Discord นั้น ทุกโค้ดที่สร้างจะถูกบันทึกว่าใครเป็นคนสร้าง</p>
+  <div class="coinbar ownlim" id="coinLimitBox" hidden></div>
   <div class="coinbar" id="mintBox" hidden><b>สร้างโค้ดเหรียญ</b><input type="number" id="mintAmt" min="1" max="1000000" placeholder="จำนวนเหรียญ" aria-label="จำนวนเหรียญ"><input type="email" id="mintMail" maxlength="120" placeholder="อีเมลผู้รับ (ไม่ใส่ก็ได้ ใครก็ใช้โค้ดได้)" aria-label="อีเมลผู้รับ (ไม่ใส่ก็ได้ ใครก็ใช้โค้ดได้)"><button class="btn pri" type="button" id="mintBtn">สร้างโค้ด</button><code id="mintOut" hidden></code><div id="mintList"></div></div>
   </div>
 </section>
@@ -3414,8 +3416,20 @@ function renderCodes(){var l=$('mintList');if(!l)return;l.replaceChildren();
       h('small',{text:'สร้างโดย '+(c.byName||'-')+' ('+(c.byEmail||'ไม่มีอีเมล')+') · '+t}),
       h('small',{text:'ผู้รับ: '+(c.forEmail||'ใครก็ใช้ได้')+(c.used&&c.usedAt?' · ใช้เมื่อ '+new Date(c.usedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+' · อ้างอิง '+c.id}),
       isOwner?(function(){var b=armBtn(c.used?'ลบประวัตินี้':'ลบ (ยกเลิกโค้ด)','กดอีกครั้งเพื่อลบ',async function(){await deleteDocs(['mintlogs/'+c.id].concat(c.code?['coincodes/'+c.code]:[]));toast('ลบแล้ว');mintSub=false;startMint()});b.classList.add('del');return b})():null))})}
-function updCoinPill(){var a=$('acctCoins');if(a){a.hidden=!(db&&uid&&coinsOk);a.textContent='🪙 '+coins.toLocaleString('th-TH')}var r=$('acctCoinRow');if(r)r.textContent=coins.toLocaleString('th-TH')+' เหรียญ'}
-function renderCoins(){updCoinPill();$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());renderCodes();if(menuOpen)renderMenu();if(pfVisible())renderProfile()}
+/* ย่อเลขเหรียญ: ตั้งแต่พันล้านเป็น B (ทศนิยม 1 ตำแหน่ง) */
+function shortCoins(n){n=+n||0;if(Math.abs(n)<1e9)return n.toLocaleString('th-TH');var v=Math.floor(n/1e8)/10;return (v%1?v.toFixed(1):String(v))+'B'}
+var coinMax=1000000,COIN_CAP=100000000000;
+function updCoinPill(){var a=$('acctCoins');if(a){a.hidden=!(db&&uid&&coinsOk);a.textContent='🪙 '+shortCoins(coins);a.title=coins.toLocaleString('th-TH')+' เหรียญ'}var r=$('acctCoinRow');if(r)r.textContent=coins.toLocaleString('th-TH')+' เหรียญ'}
+function renderCoinLimit(){var b=$('coinLimitBox');if(!b)return;b.hidden=!(db&&uid&&isOwner);if(b.hidden)return;
+  if(b.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  var inp=h('input',{type:'text',inputmode:'numeric',value:coinMax.toLocaleString('en-US'),'aria-label':'เพดานเหรียญต่อโค้ด'});
+  inp.addEventListener('input',function(){var d=inp.value.replace(/\D/g,'');inp.value=d?(+d).toLocaleString('en-US'):''});
+  var save=h('button',{type:'button',class:'btn',text:'บันทึกเพดาน',onclick:function(){var v=+inp.value.replace(/\D/g,'');
+    if(!(v>=1&&v<=COIN_CAP)){toast('ตั้งได้ 1 – '+COIN_CAP.toLocaleString('th-TH')+' เหรียญ');return}
+    askBox('ตั้งเพดานเหรียญต่อโค้ด',[h('p',null,'ตั้งเพดานเป็น ',h('b',{text:v.toLocaleString('th-TH')}),' เหรียญต่อโค้ด ยืนยันไหม?'),h('p',{class:'note',text:'ทีมงานที่มีสิทธิ์สร้างโค้ด จะสร้างได้ไม่เกินจำนวนนี้ต่อโค้ด'})],'ยืนยัน',async function(){
+      try{await db.doc('site/coinlimit').set({max:v,updated:Date.now()});toast('ตั้งเพดานแล้ว');return true}catch(e){toast('บันทึกไม่สำเร็จ');return false}})}});
+  b.replaceChildren(h('b',{text:'👑 เพดานเหรียญต่อโค้ด'}),inp,save,h('small',{class:'note',text:'เห็นเฉพาะเจ้าของเว็บ · ตั้งได้สูงสุด '+COIN_CAP.toLocaleString('th-TH')+' (1 แสนล้าน) · ตอนนี้ '+coinMax.toLocaleString('th-TH')}))}
+function renderCoins(){updCoinPill();renderCoinLimit();$('mintBox').hidden=!(db&&uid&&coinsOk&&canMint());$('mintAmt').max=coinMax;$('mintAmt').placeholder='จำนวนเหรียญ (สูงสุด '+shortCoins(coinMax)+')';renderCodes();if(menuOpen)renderMenu();if(pfVisible())renderProfile()}
 async function startMint(){if(mintSub||!db||!uid||!canMint())return;mintSub=true;
   if(!SERVER()){mintState='ต้องตั้งค่า Worker ก่อนจึงจะสร้างและดูโค้ดได้';renderCodes();return}
   mintState='กำลังโหลด...';renderCodes();
@@ -3559,7 +3573,7 @@ $('pfHistSeg').addEventListener('click',function(e){var b=e.target.closest('butt
 $('pfNav').addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 $('mintBtn').addEventListener('click',async function(){
   var amt=Math.floor(+$('mintAmt').value),em=$('mintMail').value.trim().toLowerCase(),btn=this;
-  if(!(amt>0&&amt<=1000000)){toast('ใส่จำนวนเหรียญ 1–1,000,000');return}
+  if(!(amt>0&&amt<=coinMax)){toast('ใส่จำนวนเหรียญ 1–'+coinMax.toLocaleString('th-TH'));return}
   if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('อีเมลผู้รับไม่ถูกต้อง (หรือเว้นว่างไว้)');return}
   if(!canMint()){toast('เฉพาะยศสูงสุดและรองสูงสุดเท่านั้น');return}
   if(!SERVER()){toast('ต้องตั้งค่า Worker ก่อนจึงจะสร้างโค้ดได้');return}
@@ -3894,6 +3908,7 @@ async function boot(){
   db.doc('site/main').onSnapshot(onSite,function(){});
   db.doc('site/roles').onSnapshot(function(s){var o=(s.exists&&s.data())||{};customPerms=Array.isArray(o.customPerms)?o.customPerms.filter(function(p){return p&&p.key&&p.label}):[];rebuildPerms();onRoles(s);recalc()},function(){});
   db.collection('posts').onSnapshot(onPosts,function(){});
+  db.doc('site/coinlimit').onSnapshot(function(s){var m=s.exists?Math.floor(+(s.data()||{}).max):0;coinMax=m>=1&&m<=COIN_CAP?m:1000000;renderCoins()},function(){});
   db.doc('site/dcprize').onSnapshot(function(s){dcPrize=s.exists?(s.data()||{}):{};paintDcStatus();renderBotsPane()},function(){});
   db.doc('site/aibot').onSnapshot(function(s){aiBot=s.exists?(s.data()||{}):{};renderStaffPub();renderNews();renderNewsHome();renderBotsPane()},function(){});
   db.doc('site/settings').onSnapshot(onSettings,function(){});
