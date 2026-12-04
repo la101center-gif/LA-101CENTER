@@ -3782,11 +3782,11 @@ function renderCrateEditor(){
   box.classList.add('ced');box.classList.toggle('dirty',draftDirty);
   var mark=function(){draftDirty=true;box.classList.add('dirty')};
   var redraw=function(){mark();renderCrateEditor()};
-  function inp(lab,val,max,ph,on,type){var i=h('input',{type:type||'text',value:val,maxlength:max,placeholder:ph,'aria-label':lab});if(type==='number'){i.min=0;i.max=100000}i.addEventListener('input',function(){on(i.value);mark()});return h('label',{class:'rpf'},h('span',{text:lab}),i)}
+  function inp(lab,val,max,ph,on,type){var i=h('input',{type:type||'text',value:val,maxlength:max,placeholder:ph,'aria-label':lab});if(type==='number'){i.min=0;i.max=10000000}i.addEventListener('input',function(){on(i.value);mark()});return h('label',{class:'rpf'},h('span',{text:lab}),i)}
   /* 1) ข้อมูลกล่อง */
   var info=h('div',{class:'cesec'},h('h4',{text:'① ข้อมูลกล่อง'}),
     h('div',{class:'rpgrid'},inp('ชื่อกล่อง',draft.name,40,'เช่น กล่องทอง',function(v){draft.name=v}),inp('ป้ายข้างชื่อ (ไม่ใส่ก็ได้)',draft.tag,16,'เช่น ใหม่',function(v){draft.tag=v}),
-      inp('ราคาเปิดต่อครั้ง (เหรียญ · 0 = ฟรี)',draft.cost,6,'0',function(v){draft.cost=+v||0},'number')),
+      inp('ราคาเปิดต่อครั้ง (เหรียญ · 0 = ฟรี · สูงสุด 10 ล้าน)',draft.cost,8,'0',function(v){draft.cost=+v||0},'number')),
     h('div',{class:'rpcol'},h('span',{class:'note',text:'สีกล่อง'}),swatches(draft.color,'สีกล่อง',function(v){draft.color=v;mark()})));
   /* 2) ระดับ */
   var tiers=h('div',{class:'ctiers'});
@@ -3873,7 +3873,7 @@ async function saveCrate(){
   var items=d.items.filter(function(i){return (i.n||'').trim()}).map(function(i){var o={n:i.n.trim().slice(0,60),icon:iconClean(i.icon),t:ids[i.t]?i.t:tiers[0].id,p:Math.max(0,Math.min(100,+i.p||0))};if(/^\d{17,20}$/.test(String(i.dcRole||''))){o.dcRole=String(i.dcRole);var r=dcRoleOf(o.dcRole);o.dcName=String(r?r.name:(i.dcName||'')).slice(0,40);if(!o.dcName)delete o.dcName}return o});
   if(items.length>100){toast('ใส่ของได้สูงสุด 100 อย่างต่อกล่อง');return}
   try{
-    await db.doc('crates/'+draftId).update({name:name.slice(0,40),tag:(d.tag||'').trim().slice(0,16),color:safeColor(d.color),cost:Math.max(0,Math.min(100000,Math.floor(+d.cost||0))),tiers:tiers,items:items});
+    await db.doc('crates/'+draftId).update({name:name.slice(0,40),tag:(d.tag||'').trim().slice(0,16),color:safeColor(d.color),cost:Math.max(0,Math.min(10000000,Math.floor(+d.cost||0))),tiers:tiers,items:items});
     draftDirty=false;renderCrateEditor();toast('บันทึกกล่องแล้ว');
   }catch(e){toast('บันทึกไม่สำเร็จ')}
 }
