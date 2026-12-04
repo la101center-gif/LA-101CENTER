@@ -394,6 +394,7 @@ h2.sec::after{content:"";display:block;width:48px;height:5px;border-radius:3px;m
 .acctbtn.on{background:var(--cyan);color:#14122E}
 .acctbtn + .editbtn{margin-left:10px}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(8,6,24,.74);display:grid;place-items:center;padding:16px}
+#banModal{z-index:62}
 .modal .box{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--accent)}
 .modal .mh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .modal .mh h2{margin:0;font-size:21px;flex:1}
@@ -823,6 +824,7 @@ html.nomo .hero img{animation:none}
 .improw select{border:2px solid var(--line);background:var(--surface2);border-radius:10px;padding:7px 10px;color:var(--ink);font:inherit}
 .ownerbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:10px 12px;border:2px dashed color-mix(in srgb,var(--bad) 50%,var(--line));border-radius:14px}
 .ownerbar small{color:var(--muted)}
+.hsadj{margin:12px 0 0}.hsadj input{width:150px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:6px 10px;color:var(--ink);font:inherit}.adjlist{display:grid;gap:2px;width:100%}
 .pfrow .del{grid-column:3;justify-self:end}
 .mlrow .del{justify-self:start;margin-top:4px}
 .wcard .wdel{align-self:flex-start;margin-top:6px}
@@ -2355,7 +2357,7 @@ var hsOpener=null,hsSeq=0;
 function closeHist(){$('histModal').hidden=true;hsSeq++;if(hsOpener&&hsOpener.focus)hsOpener.focus()}
 $('hsX').addEventListener('click',closeHist);
 $('histModal').addEventListener('mousedown',function(e){if(e.target===this)closeHist()});
-document.addEventListener('keydown',function(e){var md=$('histModal');if(!md.hidden&&e.key==='Escape'){e.preventDefault();closeHist()}});
+document.addEventListener('keydown',function(e){var md=$('histModal');if(!md.hidden&&$('banModal').hidden&&e.key==='Escape'){e.preventDefault();closeHist()}});
 var hsData=null,hsTab='all';
 async function openHist(m){
   if(!db||!can('a:history')){toast('ไม่มีสิทธิ์ดูประวัติสมาชิก');return}
@@ -2367,7 +2369,8 @@ async function openHist(m){
     var r=await Promise.all([db.doc('wallets/'+m.id).get(),db.collection('wallets').doc(m.id).collection('logs').orderBy('at','desc').limit(500).get()]);
     if(seq!==hsSeq)return;
     var w=r[0].exists?(r[0].data()||{}):{},list=r[1].docs.map(function(d){var o=d.data({serverTimestamps:'estimate'})||{};o.id=d.id;return o});
-    hsData={w:w,list:list};buildHist()
+    hsData={w:w,list:list,uid:m.id,name:m.discord||'สมาชิก',adj:null};buildHist();
+    if(isOwner)db.collection('coinadj').where('target','==',m.id).get().then(function(q){if(seq!==hsSeq||!hsData)return;hsData.adj=q.docs.map(function(d){return d.data()}).sort(function(a,b){return (b.at||0)-(a.at||0)});buildHist()}).catch(function(){})
   }catch(e){if(seq!==hsSeq)return;body.replaceChildren(h('div',{class:'empty'},h('b',{text:'โหลดประวัติไม่ได้'}),e&&e.code==='permission-denied'?'ยังไม่ได้อัปเดตกฎ Firestore หรือยศของคุณไม่มีสิทธิ์ดูประวัติ':'ลองใหม่อีกครั้ง'))}
 }
 function logMs(l){return l.at&&l.at.toDate?l.at.toDate().getTime():0}
@@ -2399,17 +2402,45 @@ function buildHist(){
     clr.hidden=!filt;
     out.replaceChildren();
     if(!ls.length)out.append(h('div',{class:'empty',style:'padding:20px 4px'},h('b',{text:filt?'ไม่พบรายการที่ค้นหา':'ยังไม่มีประวัติ'}),filt?'ลองเปลี่ยนคำค้นหรือช่วงวันที่':''));
-    else ls.forEach(function(l){out.append(logRow(l,true))})}
+    else ls.forEach(function(l){var row=logRow(l,true);
+      if(isOwner){var b=armBtn('ลบ','กดอีกครั้งเพื่อลบ',async function(){await db.doc('wallets/'+d.uid+'/logs/'+l.id).delete();d.list=d.list.filter(function(x){return x!==l});buildHist();toast('ลบประวัติแล้ว')});b.classList.add('del');row.append(b)}
+      out.append(row)});
+    if(isOwner&&ls.length)out.prepend(h('div',{class:'ownerbar'},armBtn('ลบประวัติที่แสดงอยู่ทั้งหมด ('+ls.length+')','กดอีกครั้งเพื่อลบถาวร',async function(){
+        await deleteDocs(ls.map(function(l){return 'wallets/'+d.uid+'/logs/'+l.id}));d.list=d.list.filter(function(x){return ls.indexOf(x)<0});buildHist();toast('ลบประวัติแล้ว')}),
+      h('small',{text:'เฉพาะเจ้าของเว็บ · ลบแล้วกู้คืนไม่ได้ · ไม่คืน/ไม่หักเหรียญ'})))}
+  var own=null;
+  if(isOwner){
+    var amt=h('input',{type:'text',inputmode:'numeric',placeholder:'จำนวนที่จะหัก','aria-label':'จำนวนเหรียญที่จะหัก'});
+    amt.addEventListener('input',function(){var x=amt.value.replace(/\D/g,'');amt.value=x?(+x).toLocaleString('en-US'):''});
+    var doAdj=function(mode){var have=+d.w.coins||0,n=mode==='zero'?have:+amt.value.replace(/\D/g,'');
+      if(!(n>0)){toast(mode==='zero'?'เหรียญเป็น 0 อยู่แล้ว':'ใส่จำนวนที่จะหัก');return}
+      if(n>have){toast('หักได้ไม่เกิน '+fmtN(have)+' เหรียญ');return}
+      askBox(mode==='zero'?'ล้างเหรียญเป็น 0':'หักเหรียญ',[h('p',null,mode==='zero'?'ล้างเหรียญทั้งหมดของ ':'หัก '+fmtN(n)+' เหรียญจาก ',h('b',{text:d.name}),' (เหลือ '+fmtN(have-n)+') ยืนยันไหม?'),
+        h('p',{class:'note',text:'ไม่ขึ้นในประวัติของผู้เล่น · บันทึกไว้ให้เจ้าของเว็บดูคนเดียว'})],'ยืนยัน',async function(){
+        try{var r=await workerCall('/coinadj',{target:d.uid,mode:mode,amount:n});
+          if(r.ok){d.w.coins=r.after;(d.adj=d.adj||[]).unshift({mode:mode,amount:r.amount,before:r.before,after:r.after,at:Date.now()});buildHist();toast('ปรับเหรียญแล้ว เหลือ '+fmtN(r.after));return true}
+          toast(({no_permission:'เฉพาะเจ้าของเว็บ',not_enough:'เหรียญไม่พอให้หัก (มี '+fmtN(r.coins)+')',already_zero:'เหรียญเป็น 0 อยู่แล้ว',bad_amount:'จำนวนไม่ถูกต้อง',busy:'ระบบไม่ว่าง ลองใหม่'})[r.error]||('ปรับไม่สำเร็จ ('+(r.error||'')+')'));return false}
+        catch(e){toast('เชื่อมต่อ Worker ไม่ได้');return false}})};
+    var adjL=h('div',{class:'adjlist'});
+    (d.adj||[]).slice(0,10).forEach(function(a){adjL.append(h('small',{class:'note',text:new Date(+a.at||0).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' · '+(a.mode==='zero'?'ล้างเป็น 0':'หัก')+' -'+fmtN(a.amount)+' ('+fmtN(a.before)+' → '+fmtN(a.after)+')'}))});
+    own=h('div',{class:'ownerbar hsadj'},h('b',{text:'👑 ปรับเหรียญ'}),amt,
+      h('button',{type:'button',class:'btn sm',text:'หักเหรียญ',onclick:function(){doAdj('sub')}}),
+      h('button',{type:'button',class:'btn sm danger',text:'ล้างเป็น 0',onclick:function(){doAdj('zero')}}),
+      h('small',{text:'เฉพาะเจ้าของเว็บ · ไม่ขึ้นในประวัติผู้เล่น'}),(d.adj&&d.adj.length)?adjL:null)}
+  if(isOwner&&items.length){wal.append(armBtn('ล้างกระเป๋ายศ','กดอีกครั้งเพื่อลบถาวร',async function(){
+      var ops=[];d.list.forEach(function(l){if(l.type==='crate'&&Array.isArray(l.items)&&l.items.length)ops.push(l)});
+      for(var i=0;i<ops.length;i+=400){var b=db.batch();ops.slice(i,i+400).forEach(function(l){b.update(db.doc('wallets/'+d.uid+'/logs/'+l.id),{items:[]})});await b.commit()}
+      ops.forEach(function(l){l.items=[]});buildHist();toast('ล้างกระเป๋ายศแล้ว · ยศที่รับในดิสไปแล้วต้องถอดเองในดิส')},'danger'))}
   body.replaceChildren(
     h('div',{class:'hsstats'},
       h('div',null,h('small',{text:'เหรียญคงเหลือ'}),h('b',{text:'🪙 '+fmtN(+d.w.coins||0)})),
       h('div',null,h('small',{text:'ได้จากโค้ด'}),h('b',{text:'+'+fmtN(got)})),
-      h('div',null,h('small',{text:'ใช้เปิดกล่อง'}),h('b',{text:'-'+fmtN(spent)}))),
+      h('div',null,h('small',{text:'ใช้เปิดกล่อง'}),h('b',{text:'-'+fmtN(spent)}))),own,
     h('div',{class:'hssec'},h('h3',{text:'กระเป๋ายศ ('+items.length+')'}),items.length?wal:h('p',{class:'note',text:'ยังไม่มียศในกระเป๋า'})),
     h('div',{class:'hssec'},h('h3',{text:'ประวัติ'}),seg,
       h('div',{class:'hsfilter'},q,h('div',{class:'hsdates'},from,h('span',{'aria-hidden':'true',text:'–'}),to),clr),
       cnt,out),
-    h('p',{class:'note',style:'margin-top:10px',text:'ดูได้อย่างเดียว แก้หรือลบจากหน้านี้ไม่ได้ · วันที่ตามเวลาไทย'+(list.length>=500?' · แสดง 500 รายการล่าสุด':'')}));
+    h('p',{class:'note',style:'margin-top:10px',text:(isOwner?'เจ้าของเว็บลบประวัติและปรับเหรียญได้ · ยศอื่นดูได้อย่างเดียว':'ดูได้อย่างเดียว แก้หรือลบจากหน้านี้ไม่ได้')+' · วันที่ตามเวลาไทย'+(list.length>=500?' · แสดง 500 รายการล่าสุด':'')}));
   draw()}
 (function(){var m=null;try{m=sessionStorage.getItem('la_login_msg');sessionStorage.removeItem('la_login_msg')}catch(e){}if(m)setTimeout(function(){toast(m)},400)})();
 /* หลังเข้าสู่ระบบด้วย Discord: สร้าง/อัปเดตข้อมูลสมาชิกให้อัตโนมัติ (ชื่อ Discord + อีเมล มาจาก Discord) */
