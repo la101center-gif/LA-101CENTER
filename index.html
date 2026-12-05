@@ -1376,7 +1376,7 @@ var isOwner=false,myRank=99,myPerms={},adminStarted=false,startAdmin=function(){
 /* สิทธิ์ที่ตั้งให้แต่ละยศได้ (เจ้าของเว็บ = มีเอกสาร admins/<uid> มีครบทุกสิทธิ์) */
 /* ===== ระบบสิทธิ์: ตั้งรายหน้า + รายแท็บหลังบ้าน (เก็บใน site/perms แก้ได้เฉพาะเจ้าของเว็บ/ยศสูงสุด/รองสูงสุด) ===== */
 var PAGE_PERMS=[['e:home','หน้าหลัก'],['e:info','เอกสาร'],['e:rules','กฎ'],['e:offenders','ผู้กระทำผิด'],['e:team','ทีมงาน'],['e:news','ประกาศ'],['e:crates','กล่องสุ่ม'],['e:apply','สมัครทีมงาน']];
-var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:appoint','แต่งตั้ง/ถอนทีมงาน'],['a:history','ดูประวัติสมาชิก'],['a:coins','โค้ดเหรียญ'],['a:perms','แก้ตารางสิทธิ์']];
+var ADMIN_PERMS=[['a:overview','ภาพรวม'],['a:apps','ใบสมัคร'],['a:staff','ทีมงาน'],['a:members','สมาชิก'],['a:schedule','ตารางนัด'],['a:posts','ประกาศ'],['a:roles','ตำแหน่ง'],['a:settings','ตั้งค่า'],['a:appoint','แต่งตั้ง/ถอนทีมงาน'],['a:history','ดูประวัติสมาชิก'],['a:ban','แบนสมาชิก'],['a:coins','โค้ดเหรียญ'],['a:perms','แก้ตารางสิทธิ์']];
 var ALL_PERMS=PAGE_PERMS.concat(ADMIN_PERMS);
 var LEGACY_MAP={content:['e:home','e:info','e:rules','e:offenders','e:team','e:news','e:apply'],crates:['e:crates'],posts:['a:posts'],apps:['a:apps','a:schedule'],members:['a:staff','a:members'],roles:['a:roles'],settings:['a:settings']};
 var permDoc=null,customPerms=[];
@@ -2500,7 +2500,7 @@ function avImg(){return h('img',{src:avatarSrc(),alt:'',referrerpolicy:'no-refer
 /* ยศจาก Discord: site/dcsync = {guild, member, map:{CODE:roleId}} · dcinfo/{uid} = {member, inGuild, at} (Worker เขียน) */
 var dcCfg={guild:'',member:'',map:{},prizes:[]},dcInfo={},myDc=null,dcAuto={},syncPerm=[],botPerm=[],dcPrize=null,webBans={},myBan=null;
 /* แบนในเว็บ: เฉพาะ 3 กลุ่มหลัก (เจ้าของเว็บ / ยศสูงสุด / รองสูงสุด) */
-function canBan(){return isTop2()}
+function canBan(){return isTop2()||can('a:ban')}
 /* ปรับเวลาซิงก์ยศ: เจ้าของเว็บ + ยศที่เจ้าของเว็บติ๊กให้ (site/syncperm) */
 function canSyncTime(){if(isOwner)return true;var st=uid?staffById(uid):null;return !!st&&syncPerm.indexOf(st.role)>=0}
 /* แท็บ ดิส & บอท: เจ้าของเว็บ + ยศที่เจ้าของเว็บติ๊กให้ (site/syncperm.bots) */
@@ -2796,13 +2796,26 @@ function showBanned(b){
     h('div',{class:'ebar'},h('button',{type:'button',class:'btn pri',text:'ตกลง',onclick:function(){delete $('banModal').dataset.lock;closeBanModal()}})));
   $('banModal').hidden=false}
 (function(){var m=null;try{m=sessionStorage.getItem('la_ban_msg');sessionStorage.removeItem('la_ban_msg')}catch(e){}if(m){try{showBanned(JSON.parse(m))}catch(e){}}})();
+var banLogs=[];
+function banDateText(t){return t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-'}
 function renderBanPanel(){
   var box=$('banPanel');if(!box)return;box.hidden=!(db&&canBan());if(box.hidden)return;
   var L=Object.keys(webBans).map(function(k){var o=Object.assign({id:k},webBans[k]);return o}).filter(banActive).sort(function(a,b){return (b.at||0)-(a.at||0)});
   box.replaceChildren(h('div',{class:'dch'},h('b',{text:'🚫 คนที่โดนแบนในเว็บ ('+L.length+')'}),h('small',{text:'แบนแค่ในเว็บ ไม่เกี่ยวกับดิส · ครบเวลาแล้วปลดเอง'})));
-  if(!L.length){box.append(h('p',{class:'note',style:'margin:0',text:'ยังไม่มีใครโดนแบน'}));return}
-  L.forEach(function(b){box.append(h('div',{class:'bnrow'},h('div',null,h('b',{text:b.name||b.id}),h('small',{text:banUntilText(b.until)+' · โดย '+(b.byName||'-')+(b.reason?' · '+b.reason:'')})),
-    h('button',{type:'button',class:'btn sm',text:'ปลดแบน',onclick:function(){doUnban(b.id,this)}})))})}
+  if(!L.length)box.append(h('p',{class:'note',style:'margin:0',text:'ยังไม่มีใครโดนแบนอยู่ตอนนี้'}));
+  else L.forEach(function(b){box.append(h('div',{class:'bnrow'},h('div',null,h('b',{text:b.name||b.id}),h('small',{text:banUntilText(b.until)+' · โดย '+(b.byName||'-')+(b.reason?' · '+b.reason:'')})),
+    h('button',{type:'button',class:'btn sm',text:'ปลดแบน',onclick:function(){doUnban(b.id,this)}})))});
+  var H=banLogs.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
+  box.append(h('div',{class:'dch',style:'margin-top:18px'},h('b',{text:'📒 ประวัติการแบน ('+H.length+')'}),h('small',{text:'บันทึกถาวร · ไม่หายเมื่อปลดแบน'+(isOwner?' · ลบได้เฉพาะเจ้าของเว็บ':'')})));
+  if(!H.length){box.append(h('p',{class:'note',style:'margin:0',text:'ยังไม่มีประวัติการแบน'}));return}
+  if(isOwner)box.append(h('div',{class:'ownerbar'},armBtn('ลบประวัติการแบนทั้งหมด ('+H.length+')','กดอีกครั้งเพื่อลบถาวร',async function(){await deleteDocs(H.map(function(x){return 'banlogs/'+x.id}));toast('ลบประวัติการแบนแล้ว')}),h('small',{text:'เฉพาะเจ้าของเว็บ · ลบแล้วกู้คืนไม่ได้'})));
+  H.forEach(function(b){
+    var days=+b.days?('แบน '+b.days+' วัน'):'แบนถาวร';
+    var row=h('div',{class:'bnrow'},h('div',null,h('b',{text:b.name||b.uid||'-'}),
+      h('small',{text:banDateText(b.at)+' · '+days+' · โดย '+(b.byName||'-')}),
+      h('small',{text:'เหตุผล: '+(b.reason||'(ไม่ระบุ)')})),
+      isOwner?armBtn('ลบ','ยืนยันลบ?',async function(){await deleteDocs(['banlogs/'+b.id]);toast('ลบแล้ว')}):null);
+    box.append(row)})}
 /* รีเฟรชยศตัวเองเบื้องหลังตอนเปิดเว็บ (ไม่บ่อยกว่า 10 นาที) */
 var autoSynced=false;
 function maybeAutoSync(){if(autoSynced||!uid||!db||!dcCfg.guild||!dcReady)return;
@@ -2869,7 +2882,7 @@ function renderDcPanel(){
 /* ===== หลังบ้าน > ดิส & บอท (เจ้าของเว็บเท่านั้น) ===== */
 var aiBot={},aiLogs=[],aiLogSub=null,botInfoRes=null,botInfoBusy=false,aiDraft=null,aiDirty=false,dcRoleTable=false;
 /* สิทธิ์บอท = รายการเดียวกับตารางสิทธิ์ทีมงาน (ยกเว้นส่วนที่ล็อกไว้) · AI_TOOL = สิทธิ์ที่บอทมีเครื่องมือใช้งานจริงแล้ว */
-var AI_LOCK={'a:coins':1,'a:perms':1,'a:appoint':1,'a:members':1};
+var AI_LOCK={'a:coins':1,'a:perms':1,'a:appoint':1,'a:members':1,'a:ban':1};
 var AI_TOOL={'e:rules':'เพิ่ม แก้ ลบหมวดกฎ และจัดหน้ากฎ','e:news':'โพสต์ แก้ ลบประกาศ + แก้ข้อความหน้าประกาศ','a:posts':'โพสต์ แก้ ลบประกาศ','e:crates':'สร้าง แก้ ลบกล่องสุ่ม (ใช้ได้เฉพาะยศที่อนุญาต) + ข้อความหน้ากล่อง',
   'e:home':'แก้ข้อความหน้าแรก และการ์ดเมนู','e:info':'สร้าง แก้ ลบเอกสาร (ย้ายจาก Google Docs ได้)','e:offenders':'เพิ่ม แก้ ลบรายชื่อผู้กระทำผิด','e:team':'แก้ข้อความหน้าทีมงาน','e:apply':'แก้ข้อความหน้าสมัคร',
   'a:overview':'ดูสรุปตัวเลขของเว็บ (ดูอย่างเดียว)','a:apps':'ดูใบสมัคร (ดูอย่างเดียว ไม่มีอีเมล)','a:staff':'ดูรายชื่อทีมงาน (ดูอย่างเดียว)','a:schedule':'ดูตารางนัด (ดูอย่างเดียว)','a:roles':'แก้ชื่อ คำอธิบาย สี เปิดรับสมัคร (ลบ/ย้ายลำดับไม่ได้)','a:settings':'แก้ลิงก์ดิส เปิด/ปิดรับสมัคร ช่วงเวลานัด','a:history':'ดูยอดเหรียญและประวัติสมาชิก (ดูอย่างเดียว)'};
@@ -3140,7 +3153,7 @@ async function saveRoles(){
 /* ---------- ตารางสิทธิ์ (เฉพาะเจ้าของเว็บ / ยศสูงสุด / รองสูงสุด) ---------- */
 var permDraft=null,permDirty=false;
 /* แก้ได้เฉพาะยศที่ต่ำกว่าตัวเอง (เหมือน Discord) · เจ้าของเว็บ/ยศสูงสุดแก้ได้ทุกยศ */
-var CORE_ONLY=['a:coins','a:perms'];
+var CORE_ONLY=['a:coins','a:perms','a:ban'];
 function canEditCol(i){return isOwner||myRank===0||(canPermsTab()&&i>myRank)}
 /* แถว "โค้ดเหรียญ" และ "แก้ตารางสิทธิ์" แก้ได้เฉพาะเจ้าของเว็บ / ยศสูงสุด / รองสูงสุด
    ยศที่ได้สิทธิ์ "แก้ตารางสิทธิ์" ให้หรือถอนได้เฉพาะสิทธิ์ที่ตัวเองมี */
@@ -4184,7 +4197,7 @@ async function boot(){
   startAdmin=function(){
     if(!subApps&&(can('a:apps')||can('a:schedule'))){subApps=true;db.collection('applications').onSnapshot(onApps,onAppsErr);db.collection('review').onSnapshot(onReviews,function(){});db.collection('adminnotes').onSnapshot(onNotes,function(){});setTimeout(function(){if(!adminGot)loadAdminOnce()},5000)}
     if(!subMem&&(canMembers()||can('a:staff'))){subMem=true;db.collection('staffpriv').onSnapshot(onStaffPriv,function(){});db.collection('members').onSnapshot(onMembers,function(){subMem=false});db.collection('dcinfo').onSnapshot(function(s){dcInfo={};s.docs.forEach(function(d){dcInfo[d.id]=d.data()||{}});renderStaffAdmin()},function(){})}
-    if(!subBan&&canBan()){subBan=true;db.collection('banned').onSnapshot(function(s){webBans={};s.docs.forEach(function(d){webBans[d.id]=d.data()||{}});renderStaffAdmin()},function(){subBan=false})}
+    if(!subBan&&canBan()){subBan=true;db.collection('banned').onSnapshot(function(s){webBans={};s.docs.forEach(function(d){webBans[d.id]=d.data()||{}});renderStaffAdmin()},function(){subBan=false});db.collection('banlogs').onSnapshot(function(s){banLogs=s.docs.map(function(d){return Object.assign({id:d.id},d.data()||{})});renderBanPanel()},function(){})}
   };
   recalc();
   needData(curView());
