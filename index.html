@@ -1267,9 +1267,12 @@ html.nomo .sttop,html.nomo .sttop .stshine,html.nomo .sttop .crown{animation:non
   <div data-pane="members" hidden>
     <p class="note" style="margin:0 0 14px">ทุกคนที่เข้าสู่ระบบด้วย Discord จะขึ้นที่นี่ ชื่อ Discord และอีเมลมาจากบัญชี Discord ของคนนั้น ยศทีมงานได้ 2 ทาง: บอทให้อัตโนมัติตาม ID ยศใน Discord (ตั้งที่แท็บ ตำแหน่ง) หรือเลือกยศแล้วกดแต่งตั้งเอง อีเมลเห็นเฉพาะแอดมิน</p>
     <div id="dcPanel" class="dcpanel" hidden></div>
-    <div id="banPanel" class="dcpanel banpanel" hidden></div>
     <input type="search" id="memQ" class="memq" placeholder="ค้นหาชื่อ Discord หรืออีเมล" aria-label="ค้นหาสมาชิก">
     <div id="memList"></div>
+  </div>
+  <div data-pane="bans" hidden>
+    <p class="note" style="margin:0 0 14px">รายชื่อคนที่โดนแบนในเว็บ และประวัติการแบนทั้งหมด · กดแบนสมาชิกได้ที่แท็บ "สมาชิก"</p>
+    <div id="banPanel" class="dcpanel banpanel" hidden></div>
   </div>
   <div data-pane="roles" hidden><div class="editor" id="rolesEditor" hidden style="margin-top:0"></div></div>
   <div data-pane="perms" id="pane-perms" hidden></div>
@@ -1402,7 +1405,7 @@ function canMembers(){return isTop2()||can('a:members')}
 function canAppoint(){return isTop2()||can('a:appoint')}
 /* แต่งตั้ง/ถอน/เปลี่ยนยศ ได้เฉพาะยศที่ต่ำกว่าตัวเอง */
 function canAppointRole(code){return canAppoint()&&(isOwner||rankOf(code)>myRank)}
-function tabOk(t){return t==='bots'?canBots():t==='perms'?canPermsTab():t==='members'?canMembers():can('a:'+t)}
+function tabOk(t){return t==='bots'?canBots():t==='perms'?canPermsTab():t==='members'?canMembers():t==='bans'?canBan():can('a:'+t)}
 function recalc(){
   var was=canEdit+'|'+myRank+'|'+Object.keys(myPerms).join(),st=uid?staffById(uid):null;
   var idx=st?rankOf(st.role):99;
@@ -3413,7 +3416,7 @@ function renderApplyState(){
 
 /* ---------- admin (back office) ---------- */
 var apps=[],reviews={},notes={},adminTab='overview',appFilter='all',appQuery='',appRole='',appsStale=false,postEdit=null;
-var ADM_TABS=[['overview','ภาพรวม'],['apps','ใบสมัคร'],['staff','ทีมงาน'],['members','สมาชิก'],['schedule','ตารางนัด'],['posts','ประกาศ'],['roles','ตำแหน่ง'],['perms','สิทธิ์'],['settings','ตั้งค่า'],['coins','โค้ดเหรียญ'],['bots','ดิส & บอท']];
+var ADM_TABS=[['overview','ภาพรวม'],['apps','ใบสมัคร'],['staff','ทีมงาน'],['members','สมาชิก'],['bans','การแบน'],['schedule','ตารางนัด'],['posts','ประกาศ'],['roles','ตำแหน่ง'],['perms','สิทธิ์'],['settings','ตั้งค่า'],['coins','โค้ดเหรียญ'],['bots','ดิส & บอท']];
 var FILTERS=[['all','ทั้งหมด'],['new','รอพิจารณา'],['booked','นัดแล้ว'],['pass','ผ่าน'],['fail','ไม่ผ่าน']];
 function appStatus(a){return (reviews[a.id]&&reviews[a.id].status)||'new'}
 var adminGot=false;
@@ -3459,6 +3462,7 @@ function showAdminTab(t){
   if(t==='perms')renderPermMatrix();
   if(t==='staff'){fillStaffRoles();renderStaffAdmin()}
   if(t==='members')renderStaffAdmin();
+  if(t==='bans')renderBanPanel();
   if(t==='settings')renderAdminSettings(true);
   if(t==='posts')renderPostList();
   if(t==='schedule')renderAdminSchedule();
