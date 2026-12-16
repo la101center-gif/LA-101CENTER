@@ -3366,10 +3366,11 @@ function renderNewsHome(){
   $('homeAnnTitle').textContent=imps.length?'ประกาศสำคัญ':'ประกาศล่าสุด';
   if(!L.length){box.append(h('p',{class:'note',style:'margin-top:12px',text:db?'ยังไม่มีประกาศ':'เปิดผ่านลิงก์ที่แชร์เพื่อดูประกาศ'}));return}
   L.forEach(function(p){box.append(postCard(p))})}
+var TICKER_SKIP=['MNHJABEQVQJX'];
 function renderTicker(){
   var t=$('ticker'),tr=$('tickTrack'),tr2=$('tickTrack2');if(!t||!tr||!tr2)return;
   var A=[],B=[];
-  sortedPosts().slice(0,5).forEach(function(p){A.push({k:(KIND[p.kind]||KIND.news).name,x:p.title||''})});
+  sortedPosts().filter(function(p){return TICKER_SKIP.indexOf(p.id)<0}).slice(0,5).forEach(function(p){A.push({k:(KIND[p.kind]||KIND.news).name,x:p.title||''})});
   if(!A.length)A.push({k:'ข่าวใหม่',x:'ยังเงียบอยู่ เดี๋ยวทีมงานมาอัปเดตให้นะ'});
   A.push({k:'LA101',x:'บ้านของคนกลางนัว แต่ไม่ลืมกฎ'});
   B=['แวะมาคุยกันได้ทุกวัน','ว่างๆ มานั่งเล่นด้วยกัน','นัวได้ แต่อย่าลืมน้ำใจ','กล่องสุ่มรอให้ไปลองดวงอยู่นะ','อยากเป็นทีมงาน? ดูที่แท็บสมัครได้เลย','ทุกคนในดิสนี้คือครอบครัว'];
