@@ -1139,7 +1139,7 @@ html.nomo .sttop,html.nomo .sttop .stshine,html.nomo .sttop .crown{animation:non
   <p class="lead" data-sitepath="crateLead"></p>
   <div class="podwrap" id="podium" hidden></div>
   <div class="lbwrap" id="lbwrap" hidden></div>
-  <div class="modetabs" id="crateModeTabs" role="group" aria-label="โหมดสุ่ม"><button type="button" data-mode="box" aria-pressed="true">สุ่มกล่อง</button><button type="button" data-mode="wheel" aria-pressed="false">สุ่มวงล้อ</button></div>
+  <div class="modetabs" id="crateModeTabs" role="group" aria-label="โหมดสุ่ม"><button type="button" data-mode="box" aria-pressed="false">สุ่มกล่อง</button><button type="button" data-mode="home" aria-pressed="true">ของดีวันนี้</button><button type="button" data-mode="wheel" aria-pressed="false">สุ่มวงล้อ</button></div>
   <div class="ctabs" id="ctabs" role="group" aria-label="เลือกกล่อง"></div>
   <div id="cempty" class="empty" hidden></div>
   <div class="cpanel" id="cpanel">
@@ -3911,16 +3911,21 @@ function lbTable(title,rows,unit){
 }
 function paintLeaderboards(){
   var box=$('lbwrap');if(!box)return;
+  if(typeof crateMode!=='undefined'&&crateMode!=='home'){box.hidden=true;box.replaceChildren();return}
   var has=(lbCache.box&&lbCache.box.length)||(lbCache.wheel&&lbCache.wheel.length);
   if(!has){box.hidden=true;box.replaceChildren();return}
   box.hidden=false;
   box.replaceChildren(h('div',{class:'lbhead'},h('h3',{text:'ตารางอันดับ'})),h('div',{class:'lbgrid'},lbTable('อันดับเปิดกล่อง',lbCache.box,'กล่อง'),lbTable('อันดับสุ่มวงล้อ',lbCache.wheel,'ครั้ง')));
 }
-var crateMode='box';
+var crateMode='home';
 function renderCrates(){
-  renderPodium();renderLeaderboards();var tabs=$('ctabs');tabs.replaceChildren();
+  var home=crateMode==='home';
   var _bn=crates.filter(function(c){return c.style!=='wheel'}).length,_wn=crates.length-_bn,_mt=$('crateModeTabs');
   if(_mt){var _mb=_mt.querySelector('[data-mode="box"]'),_mw=_mt.querySelector('[data-mode="wheel"]');if(_mb)_mb.textContent='สุ่มกล่อง ('+_bn+')';if(_mw)_mw.textContent='สุ่มวงล้อ ('+_wn+')';_mt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.mode===crateMode))})}
+  if(home){renderPodium();renderLeaderboards()}else{$('podium').hidden=true;$('lbwrap').hidden=true}
+  var tabs=$('ctabs');tabs.replaceChildren();
+  if(home){tabs.hidden=true;$('cpanel').hidden=true;$('cempty').hidden=true;$('reels').replaceChildren();$('cres').hidden=true;$('catalog').replaceChildren();var _sub=$('catalog').parentNode.querySelector('.sub');if(_sub)_sub.hidden=true;return}
+  tabs.hidden=false;
   var list=crates.filter(function(c){return crateMode==='wheel'?c.style==='wheel':c.style!=='wheel'});
   if(!list.some(function(c){return c.id===curCrateId}))curCrateId=list.length?list[0].id:null;
   list.forEach(function(c){
@@ -3968,7 +3973,7 @@ $('multSeg').addEventListener('click',function(e){
   mult=+b.dataset.m;updCost();
   document.querySelectorAll('#multSeg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
 $('fastSw').addEventListener('change',function(){fast=this.checked});
-$('crateModeTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||opening)return;var m=b.dataset.mode==='wheel'?'wheel':'box';if(m===crateMode)return;crateMode=m;curCrateId=null;$('reels').replaceChildren();$('cres').hidden=true;renderCrates()});
+$('crateModeTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||opening)return;var m=b.dataset.mode;if(['box','home','wheel'].indexOf(m)<0||m===crateMode)return;crateMode=m;curCrateId=null;$('reels').replaceChildren();$('cres').hidden=true;renderCrates()});
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 $('openBtn').addEventListener('click',openCrate);
 function spinWheel(box,c,tm,winner,total,dur,reduce){
@@ -4124,6 +4129,7 @@ function renderPityBar(c){
 }
 function renderPodium(){
   var box=$('podium');if(!box)return;
+  if(typeof crateMode!=='undefined'&&crateMode!=='home'){box.hidden=true;box.replaceChildren();return}
   var pod=settings.podium||{},slots=(pod.slots||[]).slice(0,3);
   var any=slots.some(function(x){return x&&(x.name||x.crateId||x.hide)});
   if(!any){box.hidden=true;box.replaceChildren();return}
