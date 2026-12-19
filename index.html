@@ -318,7 +318,7 @@ button.rowlink:hover{background:var(--surface2)}
 .slotline{font-variant-numeric:tabular-nums;font-weight:500}
 
 /* crates */
-.ctabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}.modetabs{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}.modetabs button{font-family:var(--font-display);font-weight:800;font-size:15px;padding:11px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}.modetabs button[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent),#5a37e0);color:#fff;border-color:transparent;box-shadow:0 8px 18px -6px #5a37e0}.cpanel.wheelmode .cart svg{width:150px}
+.ctabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}.modetabs{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}.modetabs button{font-family:var(--font-display);font-weight:800;font-size:15px;padding:11px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}.modetabs button[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent),#5a37e0);color:#fff;border-color:transparent;box-shadow:0 8px 18px -6px #5a37e0}.cpanel.wheelmode .cart svg{width:150px}.lbwrap{margin:0 0 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface));padding:16px 14px}.lbhead{text-align:center;margin-bottom:10px}.lbhead h3{font-family:var(--font-display);font-weight:800;font-size:19px}.lbgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.lbgrid{grid-template-columns:1fr}}.lbcard{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px}.lbhd{font-family:var(--font-display);font-weight:800;font-size:15px;margin-bottom:6px;text-align:center}.lbrow{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:10px;margin-top:6px;background:color-mix(in srgb,var(--line) 22%,transparent)}.lbrank{width:20px;text-align:center;font-family:var(--font-display);font-weight:800;color:var(--muted)}.lbav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(180deg,#b78bff,#7b5cff);color:#fff;flex:none}.lbnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px}.lbv{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);flex:none}.lbrow.r1{background:linear-gradient(90deg,color-mix(in srgb,#ffcf3f 22%,transparent),transparent);border:1px solid color-mix(in srgb,#ffcf3f 45%,transparent)}.lbrow.r1 .lbrank{color:#ffcf3f}.lbrow.r1 .lbav{background:linear-gradient(180deg,#ffe27a,#f5a800);color:#5a3b00}.lbrow.r2{background:linear-gradient(90deg,color-mix(in srgb,#cdd6e2 20%,transparent),transparent);border:1px solid color-mix(in srgb,#cdd6e2 40%,transparent)}.lbrow.r2 .lbav{background:linear-gradient(180deg,#e9edf6,#aeb6c9);color:#3a4150}.lbrow.r3{background:linear-gradient(90deg,color-mix(in srgb,#f0b27a 20%,transparent),transparent);border:1px solid color-mix(in srgb,#d08a55 45%,transparent)}.lbrow.r3 .lbav{background:linear-gradient(180deg,#f0b27a,#c77a3c);color:#4a2a10}
 .ctab{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-width:220px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 14px}
 .ctab:hover{background:var(--surface2)}
 .ctab[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;background:color-mix(in srgb,var(--c) 10%,var(--surface))}
@@ -1138,6 +1138,7 @@ html.nomo .sttop,html.nomo .sttop .stshine,html.nomo .sttop .crown{animation:non
   <h2 class="sec" data-sitepath="crateTitle"></h2>
   <p class="lead" data-sitepath="crateLead"></p>
   <div class="podwrap" id="podium" hidden></div>
+  <div class="lbwrap" id="lbwrap" hidden></div>
   <div class="modetabs" id="crateModeTabs" role="group" aria-label="โหมดสุ่ม"><button type="button" data-mode="box" aria-pressed="true">สุ่มกล่อง</button><button type="button" data-mode="wheel" aria-pressed="false">สุ่มวงล้อ</button></div>
   <div class="ctabs" id="ctabs" role="group" aria-label="เลือกกล่อง"></div>
   <div id="cempty" class="empty" hidden></div>
@@ -3890,9 +3891,34 @@ function onCrates(snap){
   if(!opening){renderCrates();var _ap=$('cadmTabs');if(_ap&&_ap.closest('[data-pane]')&&!_ap.closest('[data-pane]').hidden)renderCrateAdmin();}
 }
 function wheelThumb(color){var c=safeColor(color),N=10,SEG=360/N,cx=32,cy=32,r=27,parts='';for(var k=0;k<N;k++){var a0=(k*SEG-90)*Math.PI/180,a1=((k+1)*SEG-90)*Math.PI/180,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);parts+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+c+'" fill-opacity="'+(k%2?0.9:0.5)+'" stroke="#0b1020" stroke-width="1"/>'}return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0b1020"/>'+parts+'<circle cx="32" cy="32" r="7" fill="#1b2436" stroke="'+c+'" stroke-width="2"/><path d="M32 1 l5 9 h-10 z" fill="#ffd23f"/></svg>'}
+var lbCache={box:null,wheel:null},lbTs=0,lbBusy=false;
+function renderLeaderboards(force){
+  var box=$('lbwrap');if(!box||!db)return;
+  if(lbBusy)return;var now=Date.now();
+  if(!force&&lbCache.box&&now-lbTs<20000){paintLeaderboards();return}
+  lbBusy=true;
+  Promise.all([db.collection('lb').orderBy('box','desc').limit(5).get(),db.collection('lb').orderBy('wheel','desc').limit(5).get()]).then(function(res){
+    lbCache.box=res[0].docs.map(function(d){return {name:d.data().name||'ไม่ระบุ',v:+d.data().box||0}}).filter(function(x){return x.v>0});
+    lbCache.wheel=res[1].docs.map(function(d){return {name:d.data().name||'ไม่ระบุ',v:+d.data().wheel||0}}).filter(function(x){return x.v>0});
+    lbTs=Date.now();lbBusy=false;paintLeaderboards()
+  }).catch(function(e){lbBusy=false});
+}
+function lbTable(title,rows,unit){
+  var t=h('div',{class:'lbcard'},h('div',{class:'lbhd',text:title}));
+  if(!rows||!rows.length){t.append(h('p',{class:'note',style:'margin:8px 0 0',text:'ยังไม่มีข้อมูล'}));return t}
+  rows.forEach(function(r,i){t.append(h('div',{class:'lbrow r'+(i+1)},h('span',{class:'lbrank',text:String(i+1)}),h('span',{class:'lbav',text:(r.name||'?').slice(0,1).toUpperCase()}),h('span',{class:'lbnm',text:r.name}),h('b',{class:'lbv',text:fmtN(r.v)+' '+unit})))});
+  return t;
+}
+function paintLeaderboards(){
+  var box=$('lbwrap');if(!box)return;
+  var has=(lbCache.box&&lbCache.box.length)||(lbCache.wheel&&lbCache.wheel.length);
+  if(!has){box.hidden=true;box.replaceChildren();return}
+  box.hidden=false;
+  box.replaceChildren(h('div',{class:'lbhead'},h('h3',{text:'ตารางอันดับ'})),h('div',{class:'lbgrid'},lbTable('อันดับเปิดกล่อง',lbCache.box,'กล่อง'),lbTable('อันดับสุ่มวงล้อ',lbCache.wheel,'ครั้ง')));
+}
 var crateMode='box';
 function renderCrates(){
-  renderPodium();var tabs=$('ctabs');tabs.replaceChildren();
+  renderPodium();renderLeaderboards();var tabs=$('ctabs');tabs.replaceChildren();
   var _bn=crates.filter(function(c){return c.style!=='wheel'}).length,_wn=crates.length-_bn,_mt=$('crateModeTabs');
   if(_mt){var _mb=_mt.querySelector('[data-mode="box"]'),_mw=_mt.querySelector('[data-mode="wheel"]');if(_mb)_mb.textContent='สุ่มกล่อง ('+_bn+')';if(_mw)_mw.textContent='สุ่มวงล้อ ('+_wn+')';_mt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.mode===crateMode))})}
   var list=crates.filter(function(c){return crateMode==='wheel'?c.style==='wheel':c.style!=='wheel'});
@@ -4020,7 +4046,7 @@ async function openCrate(){
     var t=tm[it.t]||{name:'-',color:'#8F98C4'};
     got.append(h('span',{class:'gi',style:'--c:'+safeColor(t.color,'#8F98C4')},h('span',{class:'dot'}),it.icon?iconEl(it.icon,20):'',it.icon?' ':'',it.n,h('span',{class:'note',text:'· '+t.name})))});
   res.append(got);res.hidden=false;
-  if($('cart'))$('cart').classList.remove('opening');opening=false;renderCrates();
+  if($('cart'))$('cart').classList.remove('opening');opening=false;renderCrates();renderLeaderboards(true);
 }
 
 /* crate editor */
