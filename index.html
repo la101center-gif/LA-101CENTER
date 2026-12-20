@@ -4002,17 +4002,19 @@ $('openBtn').addEventListener('click',openCrate);
 function spinWheel(box,c,tm,winner,total,dur,reduce){
   return new Promise(function(resolve){
     var N=12,SEG=360/N,cx=140,cy=140,r=132,S=Math.floor(rand()*N),parts='';
+    var WPAL=['#FF6B8A','#FFB23F','#FFE14D','#5FD97A','#43C6E8','#5A7CFF','#B27BFF','#FF8AD4'];
     for(var k=0;k<N;k++){
-      var it=(k===S?winner:pickItem(c,total))||winner,t=tm[it.t]||{color:'#8F98C4'},col=safeColor(t.color,'#8F98C4');
+      var it=(k===S?winner:pickItem(c,total))||winner;
+      var col=WPAL[(k*5)%WPAL.length];
       var a0=(k*SEG-90-SEG/2)*Math.PI/180,a1=((k+1)*SEG-90-SEG/2)*Math.PI/180;
       var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
-      parts+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+col+'" fill-opacity="'+(k%2?0.9:0.72)+'" stroke="#0b1020" stroke-width="1.5"/>';
+      parts+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+col+'" fill-opacity="0.92" stroke="#0b1020" stroke-width="2"/>';
       var am=(k*SEG-90)*Math.PI/180,ir=r*0.64,ix=cx+ir*Math.cos(am),iy=cy+ir*Math.sin(am);
-      var nm=String(it.n||'').slice(0,10).replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]});
-      parts+='<text x="'+ix.toFixed(1)+'" y="'+iy.toFixed(1)+'" font-size="12" font-weight="700" fill="#0b1020" text-anchor="middle" dominant-baseline="central" transform="rotate('+(k*SEG)+' '+ix.toFixed(1)+' '+iy.toFixed(1)+')">'+nm+'</text>';
+      var rawn=String(it.n||''),nm=rawn.slice(0,8).replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]})+(rawn.length>8?'…':'');
+      parts+='<text x="'+ix.toFixed(1)+'" y="'+iy.toFixed(1)+'" font-size="9.5" font-weight="700" fill="#0b1020" text-anchor="middle" dominant-baseline="central" transform="rotate('+(k*SEG)+' '+ix.toFixed(1)+' '+iy.toFixed(1)+')">'+nm+'</text>';
     }
     var wrap=h('div',{class:'wheelwrap'});
-    wrap.innerHTML='<div class="ptr"></div><svg viewBox="0 0 280 280" class="wheel">'+parts+'</svg><div class="whub"></div>';
+    wrap.innerHTML='<div class="ptr"></div><svg viewBox="0 0 280 280" class="wheel">'+parts+'</svg><div class="whub"><img src="icon-192.png" alt="LA101" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>';
     box.append(wrap);
     var wh=wrap.querySelector('.wheel'),spins=reduce?2:6,target=360*spins-S*SEG;
     wh.style.transition='transform '+dur+'ms cubic-bezier(.12,.72,.08,1)';
@@ -4078,13 +4080,14 @@ async function openCrate(){
 }
 
 /* crate editor */
-async function addCrate(){
+async function addCrate(style){
   if(!db)return;
+  var isWheel=style==='wheel';
   var t1={id:'t'+uid5(),name:'ธรรมดา',color:'#4F8CFF'},t2={id:'t'+uid5(),name:'หายาก',color:'#8B5CF6'},t3={id:'t'+uid5(),name:'ตำนาน',color:'#F5C451'};
   try{
-    var ref=await db.collection('crates').add({name:'กล่องใหม่',tag:'',color:'#FF2D55',order:Date.now(),tiers:[t1,t2,t3],items:[{n:'ของรางวัล 1',icon:'',t:t1.id,p:80},{n:'ของรางวัล 2',icon:'',t:t2.id,p:17},{n:'ของรางวัล 3',icon:'',t:t3.id,p:3}]});
-    curCrateId=ref.id;draftId=null;draftDirty=false;renderCrates();renderCrateAdmin();toast('สร้างกล่องแล้ว แก้ไขรายละเอียดด้านล่าง')
-  }catch(e){toast('สร้างกล่องไม่สำเร็จ')}}
+    var ref=await db.collection('crates').add({name:isWheel?'วงล้อใหม่':'กล่องใหม่',tag:'',color:'#FF2D55',order:Date.now(),style:isWheel?'wheel':'reel',tiers:[t1,t2,t3],items:[{n:'ของรางวัล 1',icon:'',t:t1.id,p:80},{n:'ของรางวัล 2',icon:'',t:t2.id,p:17},{n:'ของรางวัล 3',icon:'',t:t3.id,p:3}]});
+    curCrateId=ref.id;draftId=null;draftDirty=false;crateMode=isWheel?'wheel':'box';renderCrates();renderCrateAdmin();toast(isWheel?'สร้างวงล้อแล้ว แก้ไขรายละเอียดด้านล่าง':'สร้างกล่องแล้ว แก้ไขรายละเอียดด้านล่าง')
+  }catch(e){toast(isWheel?'สร้างวงล้อไม่สำเร็จ':'สร้างกล่องไม่สำเร็จ')}}
 /* ---------- ตัวแก้กล่องสุ่มแบบการ์ด ---------- */
 var dcRoles=null,dcRolesBusy=false,dcRolesErr='';
 async function loadDcRoles(force){
@@ -4216,7 +4219,7 @@ function renderCrateAdmin(){
       h('span',{class:'cthumb'}),h('span',{class:'ctx'},h('b',{text:c.name||'กล่อง'}),h('small',{text:c.items.length+' รางวัล'})),c.tag?h('span',{class:'cp',text:c.tag}):null);
     b.querySelector('.cthumb').innerHTML=crateSvg(c.color).replace('<svg ','<svg width="34" height="34" ');
     tabs.append(b)});
-  if(can('e:crates'))tabs.append(h('button',{type:'button',class:'ctab add',text:'+ เพิ่มกล่อง',onclick:addCrate}));
+  if(can('e:crates')){tabs.append(h('button',{type:'button',class:'ctab add',text:'+ สร้างกล่อง',onclick:function(){addCrate('reel')}}));tabs.append(h('button',{type:'button',class:'ctab add',text:'+ สร้างวงล้อ',onclick:function(){addCrate('wheel')}}));}
   if(!curCrateId&&crates.length)curCrateId=crates[0].id;
   renderCrateEditor();
 }
