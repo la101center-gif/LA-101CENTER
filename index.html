@@ -3649,7 +3649,7 @@ async function savePost(){
     toast('บันทึกประกาศแล้ว');closePostForm();
   }catch(e){toast('บันทึกไม่สำเร็จ')}}
 
-var FORCE_LOCK=true;
+var FORCE_LOCK=false;
 function renderLockdown(){
   var sc=$('lockScreen'),bn=$('lockBanner');if(!sc)return;
   var on=FORCE_LOCK||!!(settings&&settings.lockdown);
