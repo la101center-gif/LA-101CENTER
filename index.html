@@ -3654,7 +3654,7 @@ function renderLockdown(){
   var sc=$('lockScreen'),bn=$('lockBanner');if(!sc)return;
   var on=FORCE_LOCK||!!(settings&&settings.lockdown);
   if(!on){sc.hidden=true;sc.replaceChildren();if(bn){bn.hidden=true;bn.replaceChildren()}document.documentElement.style.overflow='';return}
-  if(isOwner){sc.hidden=true;sc.replaceChildren();document.documentElement.style.overflow='';if(bn){bn.hidden=false;bn.replaceChildren(h('span',{text:'โหมดล็อกดาวน์เปิดอยู่ — เฉพาะคุณ (เจ้าของ) ที่เห็นเว็บ'}),h('button',{type:'button',text:'ปลดล็อก',onclick:function(){setLockdown(false)}}))}return}
+  if(isOwner||myRank<=0){sc.hidden=true;sc.replaceChildren();document.documentElement.style.overflow='';if(bn){bn.hidden=false;bn.replaceChildren(h('span',{text:'โหมดล็อกดาวน์เปิดอยู่ — เฉพาะคุณ (เจ้าของ) ที่เห็นเว็บ'}),h('button',{type:'button',text:'ปลดล็อก',onclick:function(){setLockdown(false)}}))}return}
   if(bn){bn.hidden=true;bn.replaceChildren()}
   sc.hidden=false;document.documentElement.style.overflow='hidden';
   var msg=String(settings.lockMsg||'ขณะนี้เว็บปิดชั่วคราวเพื่อดูแลระบบ กรุณากลับมาใหม่ภายหลัง').slice(0,300);
@@ -4337,7 +4337,7 @@ function applyRole(){
   document.querySelector('[data-tab="admin"]').hidden=!canAdmin();
   $('editWrap').hidden=!(anyPerm('e:')&&db);
   document.querySelectorAll('.admtab').forEach(function(b){b.hidden=!tabOk(b.dataset.t)});
-  renderHome();renderSidebar();renderCrates();renderAcct();route();
+  renderHome();renderSidebar();renderCrates();renderAcct();renderLockdown();route();
 }
 function initial(){
   decorateTabs();buildAdmin();$('newPost').addEventListener('click',function(){openPostForm(null)});
