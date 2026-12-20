@@ -3017,7 +3017,7 @@ function renderBotsPane(force){
     kv('ยศรางวัลที่อนุญาต',Object.keys(prizeSet()).length+' ยศ'),h('p',{class:'note',text:'ID เซิร์ฟเวอร์ / ยศทีมงาน / เวลาซิงก์ แก้ได้ที่ช่องเดิมในแท็บ "ทีมงาน" · ยศรางวัลกล่องสุ่ม เลือกได้ที่ปุ่มด้านล่าง'}),
     h('div',{class:'ebar'},h('button',{type:'button',class:'btn sm',text:'ไปแท็บทีมงาน',onclick:function(){showAdminTab('staff')}}),
       h('button',{type:'button',class:'btn sm',text:dcRoleTable?'ซ่อนรายชื่อยศ':'🎁 เลือกยศรางวัลกล่องสุ่ม',onclick:function(){dcRoleTable=!dcRoleTable;if(dcRoleTable&&!dcRoles)loadDcRoles(true).then(function(){renderBotsPane(true)});renderBotsPane(true)}})),tbl);
-  box.replaceChildren(h('h3',{text:'ดิส & บอท'}),h('p',{class:'note',text:'เจ้าของเว็บ และยศที่เจ้าของเว็บติ๊กให้ในตารางสิทธิ์ · โทเค็นและกุญแจทั้งหมดเก็บใน Cloudflare ไม่แสดงในเว็บ'}),
+  box.replaceChildren(h('h3',{text:'ดิส & บอท'}),lockCard(),h('p',{class:'note',text:'เจ้าของเว็บ และยศที่เจ้าของเว็บติ๊กให้ในตารางสิทธิ์ · โทเค็นและกุญแจทั้งหมดเก็บใน Cloudflare ไม่แสดงในเว็บ'}),
     h('h4',{class:'bsec',text:'🤖 บอทที่เชื่อมกับเว็บ (2)'}),h('div',{class:'botgrid'},dcCard,aiCard),
     h('h4',{class:'bsec',text:'🛰 ดิสคอร์ด'}),dcSec)}
 function renderStaffAdmin(){
@@ -3664,10 +3664,10 @@ function renderLockdown(){
 function setLockdown(on,msg){
   if(!db||!isOwner)return;
   var m=(msg!=null)?String(msg).slice(0,300):(settings.lockMsg||'');
-  db.doc('site/settings').set({lockdown:!!on,lockMsg:m},{merge:true}).then(function(){settings.lockdown=!!on;settings.lockMsg=m;renderLockdown();if(typeof renderAdminSettings==='function')renderAdminSettings(true);toast(on?'ล็อกเว็บแล้ว':'ปลดล็อกแล้ว')}).catch(function(){toast('ทำไม่สำเร็จ')});
+  db.doc('site/settings').set({lockdown:!!on,lockMsg:m},{merge:true}).then(function(){settings.lockdown=!!on;settings.lockMsg=m;renderLockdown();if(typeof renderAdminSettings==='function')renderAdminSettings(true);if(typeof renderBotsPane==='function')renderBotsPane(true);toast(on?'ล็อกเว็บแล้ว':'ปลดล็อกแล้ว')}).catch(function(){toast('ทำไม่สำเร็จ')});
 }
 function lockCard(){
-  if(!isOwner)return null;
+  if(!(isOwner||myRank<=0))return null;
   var on=!!(settings&&settings.lockdown);
   var msgIn=h('input',{type:'text',id:'sLockMsg',maxlength:300,placeholder:'ข้อความตอนล็อก (เว้นว่าง=ค่าเริ่มต้น)',value:settings.lockMsg||'','aria-label':'ข้อความล็อกดาวน์'});
   return h('div',{class:'card',style:'border:1px solid #ff5a7a66'},h('h3',{text:'ล็อกดาวน์เว็บ'}),h('p',{class:'note',style:'margin:2px 0 10px',text:on?'สถานะ: กำลังล็อก — คนอื่นเข้าไม่ได้ เฉพาะคุณที่เข้าได้':'สถานะ: เปิดปกติ'}),h('div',{class:'field',style:'margin:0 0 10px'},msgIn),on?h('button',{type:'button',class:'btn',style:'margin-top:4px',text:'ปลดล็อก (เปิดเว็บ)',onclick:function(){setLockdown(false,$('sLockMsg')?$('sLockMsg').value:'')}}):h('button',{type:'button',class:'btn pri',style:'margin-top:4px;background:#ff5a7a',text:'ล็อกเว็บเดี๋ยวนี้',onclick:function(){setLockdown(true,$('sLockMsg')?$('sLockMsg').value:'')}}));
@@ -3683,7 +3683,6 @@ function renderAdminSettings(force){
     if(x===settings.slotStart)o1.selected=true;if(x===settings.slotEnd)o2.selected=true;st.append(o1);en.append(o2)}
   var days=h('input',{type:'number',id:'sDays',min:1,max:30,value:settings.slotDays,'aria-label':'จำนวนวันที่เปิดให้นัดล่วงหน้า'});
   box.replaceChildren(
-    lockCard(),
     h('div',{class:'card'},h('h3',{text:'ตั้งค่าเว็บ'}),
       h('div',{class:'field',style:'margin-top:10px'},h('label',{for:'sUrl',text:'ลิงก์เชิญดิสคอร์ด (ขึ้นต้นด้วย https://)'}),url),
       h('div',{class:'setrow'},h('div',null,h('b',{text:'เปิดรับสมัครทีมงาน'}),h('div',{class:'note',text:'ปิดแล้วผู้สมัครจะส่งใบสมัครใหม่ไม่ได้'})),open),
