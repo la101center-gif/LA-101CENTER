@@ -3649,9 +3649,10 @@ async function savePost(){
     toast('บันทึกประกาศแล้ว');closePostForm();
   }catch(e){toast('บันทึกไม่สำเร็จ')}}
 
+var FORCE_LOCK=true;
 function renderLockdown(){
   var sc=$('lockScreen'),bn=$('lockBanner');if(!sc)return;
-  var on=!!(settings&&settings.lockdown);
+  var on=FORCE_LOCK||!!(settings&&settings.lockdown);
   if(!on){sc.hidden=true;sc.replaceChildren();if(bn){bn.hidden=true;bn.replaceChildren()}document.documentElement.style.overflow='';return}
   if(isOwner){sc.hidden=true;sc.replaceChildren();document.documentElement.style.overflow='';if(bn){bn.hidden=false;bn.replaceChildren(h('span',{text:'โหมดล็อกดาวน์เปิดอยู่ — เฉพาะคุณ (เจ้าของ) ที่เห็นเว็บ'}),h('button',{type:'button',text:'ปลดล็อก',onclick:function(){setLockdown(false)}}))}return}
   if(bn){bn.hidden=true;bn.replaceChildren()}
