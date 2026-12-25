@@ -1533,7 +1533,7 @@ function renderHome(){
 }
 function renderHomeRoles(){
   var hr=$('homeRoles');hr.replaceChildren();
-  roles.forEach(function(r){if(r.hide)return;
+  roles.forEach(function(r){if(r.hide||!r.open)return;
     hr.append(h('li',null,h('div',{class:'rowlink'},
       h('span',{class:'dot',style:'--c:'+safeColor(r.color)}),
       h('span',{class:'code',text:r.code}),
