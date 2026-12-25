@@ -3091,7 +3091,7 @@ function roleLabel(code){var r=roleOf(code);return r?r.code+' · '+r.name:code}
 function renderRoleGrid(){
   var keep={};document.querySelectorAll('#roleGrid input:checked').forEach(function(c){keep[c.value]=1});
   var g=$('roleGrid');g.replaceChildren();
-  roles.forEach(function(r,i){if(r.hide)return;
+  roles.forEach(function(r,i){if(r.hide||!r.open)return;
     var inp=h('input',{type:'checkbox',value:r.code,id:'role'+i,disabled:!r.open});
     if(keep[r.code]&&r.open)inp.checked=true;
     g.append(h('label',{class:'rc',style:'--c:'+safeColor(r.color)},inp,
